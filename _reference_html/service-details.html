@@ -1,0 +1,1289 @@
+<!DOCTYPE html>
+<html lang="en" id="html-root" dir="ltr">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Service Details | Metal Plus India</title>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- FontAwesome Icons -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet">
+
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+  </style>
+</head>
+
+<body class="bg-slate-50 text-slate-800 antialiased selection:bg-teal-600 selection:text-white">
+
+  <!-- ================= TOP BAR ================= -->
+  <div
+    class="bg-gradient-to-r from-gray-900 via-gray-800 to-gray-900 text-slate-200 text-sm py-2 px-6 border-b border-slate-700 sticky top-0 z-50 backdrop-blur-md">
+    <div class="max-w-7xl mx-auto flex justify-between items-center">
+      <div class="flex items-center gap-4 text-xs text-slate-300">
+        <a href="tel:+919302455550" class="hover:text-amber-400 transition flex items-center gap-1.5">
+          <i class="fa-solid fa-phone text-amber-400"></i> +91 93024 55550
+        </a>
+        <a href="mailto:info@metalplusindia.com"
+          class="hidden sm:flex hover:text-amber-400 transition items-center gap-1.5">
+          <i class="fa-solid fa-envelope text-amber-400"></i> info@metalplusindia.com
+        </a>
+      </div>
+
+      <div class="flex items-center gap-3">
+        <span class="text-[11px] font-bold text-slate-400 uppercase tracking-wider hidden sm:flex items-center gap-1">
+          <i class="fa-solid fa-certificate text-amber-400"></i> ISO 9001:2015 Certified
+        </span>
+        <span class="hidden sm:inline text-slate-600">|</span>
+        <a href="https://wa.me/919302455550" target="_blank"
+          class="text-emerald-400 hover:text-emerald-300 text-xs font-bold flex items-center gap-1">
+          <i class="fa-brands fa-whatsapp text-sm"></i> WhatsApp Us
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= NAVBAR ================= -->
+  <header class="bg-white/95 backdrop-blur-md sticky top-[37px] z-40 border-b border-slate-200 shadow-md">
+    <div class="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between">
+
+      <!-- Logo -->
+      <a href="metalplus-motion-autoplay-video.html" class="flex items-center gap-3 group">
+        <div class="h-11 w-11 flex items-center justify-center">
+          <svg viewBox="0 0 100 100" class="w-full h-full drop-shadow">
+            <defs>
+              <linearGradient id="shieldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#64748b" />
+                <stop offset="100%" stop-color="#0f172a" />
+              </linearGradient>
+            </defs>
+            <path d="M50 8 L84 22 V50 C84 72 50 92 50 92 C50 92 16 72 16 50 V22 Z" fill="none" stroke="url(#shieldGrad)"
+              stroke-width="7" stroke-linejoin="round" />
+            <path d="M50 24 V34 M45 29 H55" stroke="#334155" stroke-width="4.5" stroke-linecap="round" />
+            <path d="M30 65 V38 L42 52 L50 42 L58 52 V65 M58 42 H68 C73 42 75 45 75 49 C75 54 71 56 66 56 H58"
+              fill="none" stroke="#0f172a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </div>
+        <div>
+          <span
+            class="block text-2xl sm:text-3xl font-black tracking-tight text-slate-950 group-hover:text-teal-700 transition">METAL
+            PLUS</span>
+          <span class="block text-[10px] font-bold tracking-[0.3em] text-slate-500 uppercase -mt-1">INDIA</span>
+        </div>
+      </a>
+
+      <!-- Navigation -->
+      <nav class="hidden lg:flex items-center gap-8 font-semibold text-sm text-slate-700">
+        <a href="metalplus-motion-autoplay-video.html#home" class="hover:text-teal-700 transition">Home</a>
+        <a href="metalplus-motion-autoplay-video.html#about" class="hover:text-teal-700 transition">About Us</a>
+        <a href="metalplus-motion-autoplay-video.html#services" class="text-teal-700 font-bold transition">Our
+          Services</a>
+        <a href="metalplus-motion-autoplay-video.html#gallery" class="hover:text-teal-700 transition">Gallery</a>
+        <a href="metalplus-motion-autoplay-video.html#contact" class="hover:text-teal-700 transition">Contact Us</a>
+      </nav>
+
+      <!-- CTA -->
+      <div class="flex items-center gap-3">
+        <button onclick="openRfqModal()"
+          class="bg-teal-700 hover:bg-teal-800 text-white px-4 sm:px-5 py-2.5 rounded-xl font-bold text-xs uppercase tracking-wider transition shadow flex items-center gap-2">
+          <span>REQUEST A QUOTE</span> <i class="fa-solid fa-arrow-right text-[10px]"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= BREADCRUMBS & BACK BAR ================= -->
+  <div class="bg-slate-100 border-b border-slate-200 py-3.5 px-4">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3 text-xs">
+
+      <!-- Breadcrumb path -->
+      <nav aria-label="Breadcrumb" class="flex items-center gap-2 text-slate-500 font-medium">
+        <a href="metalplus-motion-autoplay-video.html" class="hover:text-teal-700 transition flex items-center gap-1">
+          <i class="fa-solid fa-house text-slate-400"></i> Home
+        </a>
+        <i class="fa-solid fa-chevron-right text-[9px] text-slate-400"></i>
+        <a href="metalplus-motion-autoplay-video.html#services" class="hover:text-teal-700 transition">
+          Services
+        </a>
+        <i class="fa-solid fa-chevron-right text-[9px] text-slate-400"></i>
+        <span id="breadcrumbCategory" class="text-slate-600 font-semibold">Category</span>
+        <i class="fa-solid fa-chevron-right text-[9px] text-slate-400"></i>
+        <span id="breadcrumbService" class="text-teal-800 font-bold">Service Details</span>
+      </nav>
+
+      <!-- Back button -->
+      <a href="metalplus-motion-autoplay-video.html#services"
+        class="inline-flex items-center gap-2 text-xs font-bold text-slate-700 hover:text-teal-700 bg-white hover:bg-slate-50 border border-slate-300 px-3.5 py-1.5 rounded-lg shadow-2xs transition">
+        <i class="fa-solid fa-arrow-left text-[11px]"></i>
+        <span>Back to All Services</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- ================= SERVICE HERO BANNER ================= -->
+  <section
+    class="bg-gradient-to-b from-slate-900 via-slate-950 to-slate-900 text-white py-12 lg:py-16 relative overflow-hidden">
+    <!-- Ambient glow decorative spots -->
+    <div class="absolute -right-24 -top-24 w-96 h-96 bg-teal-500/15 rounded-full blur-3xl pointer-events-none"></div>
+    <div class="absolute -left-24 -bottom-24 w-96 h-96 bg-amber-500/10 rounded-full blur-3xl pointer-events-none"></div>
+
+    <div class="max-w-7xl mx-auto px-4 relative z-10">
+      <div class="max-w-3xl space-y-4">
+
+        <!-- Category Badge -->
+        <div class="inline-flex items-center gap-2">
+          <span id="heroCategoryBadge"
+            class="bg-teal-700/90 border border-teal-500/40 text-white text-xs font-extrabold px-3.5 py-1.5 rounded-full shadow flex items-center gap-2 uppercase tracking-wider">
+            <i id="heroCategoryIcon" class="fa-solid fa-fire-extinguisher"></i>
+            <span id="heroCategoryName">Fire Fighting</span>
+          </span>
+          <span
+            class="bg-slate-800/80 border border-white/15 text-slate-300 text-xs font-mono font-bold px-3 py-1.5 rounded-full shadow">
+            ISO 9001:2015
+          </span>
+        </div>
+
+        <!-- Service Title -->
+        <h1 id="heroServiceTitle"
+          class="text-3xl sm:text-4xl lg:text-5xl font-black text-white tracking-tight leading-tight">
+          Service Name
+        </h1>
+
+        <!-- Subtitle -->
+        <p id="heroServiceSubtitle" class="text-slate-300 text-sm sm:text-base leading-relaxed max-w-2xl">
+          Engineered industrial solutions manufactured to exact specifications in Indore, Madhya Pradesh, India.
+        </p>
+
+        <!-- CTA Buttons -->
+        <div class="pt-2 flex flex-wrap items-center gap-3">
+          <button onclick="openRfqModal()"
+            class="bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-slate-950 font-black text-xs uppercase px-6 py-3.5 rounded-xl transition shadow-lg shadow-amber-500/25 flex items-center gap-2">
+            <span>Request Custom RFQ</span> <i class="fa-solid fa-paper-plane text-[11px]"></i>
+          </button>
+          <a href="tel:+919302455550"
+            class="border border-slate-700 bg-slate-800/80 hover:border-teal-400 hover:bg-slate-800 text-white text-xs font-bold uppercase px-5 py-3.5 rounded-xl transition flex items-center gap-2">
+            <i class="fa-solid fa-phone text-amber-400"></i> +91 93024 55550
+          </a>
+          <a href="https://wa.me/919302455550?text=Hello%20Metal%20Plus%20India%2C%20I%20am%20interested%20in%20an%20engineering%20quotation."
+            target="_blank"
+            class="border border-emerald-600/60 bg-emerald-950/60 hover:bg-emerald-900/80 text-emerald-300 text-xs font-bold uppercase px-5 py-3.5 rounded-xl transition flex items-center gap-2">
+            <i class="fa-brands fa-whatsapp text-emerald-400 text-sm"></i> WhatsApp
+          </a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= MAIN DETAIL CONTENT ================= -->
+  <main class="max-w-7xl mx-auto px-4 py-12 lg:py-16">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+
+      <!-- LEFT COLUMN: Image, Overview, Specs, Highlights (8 Cols) -->
+      <div class="lg:col-span-8 space-y-10">
+
+        <!-- Featured Media Container -->
+        <div class="bg-white rounded-3xl overflow-hidden border border-slate-200/90 shadow-md">
+          <div class="h-1.5 w-full bg-gradient-to-r from-teal-600 via-amber-400 to-teal-600"></div>
+          <div class="relative h-80 sm:h-96 md:h-[420px] bg-slate-950 overflow-hidden">
+            <img id="detailHeroImage" src="/images/fire-hydrant.png"
+              onerror="if(this.src.indexOf('public/')===-1){this.src='public/images/fire-hydrant.png';}"
+              alt="Service Image" class="w-full h-full object-cover">
+
+            <div class="absolute bottom-4 left-6 right-6 flex items-center justify-between text-xs text-white">
+              <span id="detailImageCaption" class="font-bold text-amber-300 drop-shadow">
+                Turnkey Engineering & Manufacture
+              </span>
+              <!-- <span
+                class="bg-slate-950/80 border border-white/20 text-slate-300 px-3 py-1 rounded-full text-[11px] font-mono">
+                Factory Certified
+              </span> -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Technical Overview Section -->
+        <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200/90 shadow-sm space-y-5">
+          <div class="flex items-center gap-2.5 text-xs font-black text-teal-700 uppercase tracking-widest">
+            <i class="fa-solid fa-layer-group text-sm"></i>
+            <span>Engineering Overview</span>
+          </div>
+
+          <h2 id="overviewTitle" class="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">
+            Comprehensive Specification & Capabilities
+          </h2>
+
+          <div id="overviewParagraphs" class="space-y-4 text-slate-600 text-sm sm:text-base leading-relaxed">
+            <!-- Dynamic overview paragraphs injected here -->
+          </div>
+        </div>
+
+        <!-- Key Engineering Highlights (4 Grid Cards) -->
+        <div class="space-y-4">
+          <h3 class="text-lg font-black text-slate-900 tracking-tight flex items-center gap-2">
+            <i class="fa-solid fa-award text-amber-500"></i>
+            <span>Key Engineering Highlights</span>
+          </h3>
+
+          <div id="highlightsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <!-- Dynamic highlights injected here -->
+          </div>
+        </div>
+
+        <!-- Core System Components & Assemblies -->
+        <div id="componentsContainer"
+          class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200/90 shadow-sm space-y-5">
+          <div class="flex items-center gap-2.5 text-xs font-black text-teal-700 uppercase tracking-widest">
+            <i class="fa-solid fa-cubes-stacked text-sm"></i>
+            <span>System Components & Hardware Assemblies</span>
+          </div>
+          <h3 class="text-xl font-black text-slate-900 tracking-tight">
+            Integrated Fire Protection Infrastructure
+          </h3>
+          <div id="componentsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <!-- Dynamic components injected here -->
+          </div>
+        </div>
+
+        <!-- Technical Specs Matrix -->
+        <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200/90 shadow-sm space-y-5">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2.5 text-xs font-black text-teal-700 uppercase tracking-widest">
+              <i class="fa-solid fa-sliders text-sm"></i>
+              <span>Technical Data Matrix</span>
+            </div>
+            <span class="text-[11px] font-mono text-slate-400 bg-slate-100 px-2.5 py-1 rounded-full">
+              Reference Standards
+            </span>
+          </div>
+
+          <h3 class="text-xl font-black text-slate-900 tracking-tight">
+            Manufacturing & Operating Parameters
+          </h3>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-xs sm:text-sm border-collapse">
+              <tbody id="specsTableBody" class="divide-y divide-slate-100">
+                <!-- Dynamic rows injected here -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Industrial Applications Grid -->
+        <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200/90 shadow-sm space-y-4">
+          <h3 class="text-lg font-black text-slate-900 tracking-tight flex items-center gap-2">
+            <i class="fa-solid fa-industry text-teal-700"></i>
+            <span>Industrial & Commercial Applications</span>
+          </h3>
+          <p class="text-slate-500 text-xs sm:text-sm">
+            Proven installations across diverse mission-critical environments nationwide:
+          </p>
+          <div id="applicationsList" class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+            <!-- Dynamic applications injected here -->
+          </div>
+        </div>
+
+      </div>
+
+      <!-- RIGHT COLUMN: Sidebar (RFQ Card, Service Switcher, Contact Desk) (4 Cols) -->
+      <aside class="lg:col-span-4 space-y-6 lg:sticky lg:top-28">
+
+        <!-- Direct RFQ Action Box -->
+        <div
+          class="bg-gradient-to-b from-slate-900 to-slate-950 text-white rounded-3xl p-6 sm:p-7 border border-slate-800 shadow-xl relative overflow-hidden space-y-5">
+          <div class="absolute -right-10 -bottom-10 w-40 h-40 bg-teal-500/10 rounded-full blur-2xl pointer-events-none">
+          </div>
+
+          <div
+            class="inline-flex items-center gap-1.5 text-[10px] font-extrabold uppercase tracking-wider text-teal-300 bg-teal-950/80 border border-teal-500/40 px-2.5 py-0.5 rounded-full">
+            <i class="fa-solid fa-bolt"></i> Send Inquiry
+          </div>
+
+          <div>
+            <h4 class="text-xl font-black text-white tracking-tight">Need a Quotation?</h4>
+            <p class="text-xs text-slate-300 mt-1 leading-relaxed">
+              Send us your project opening dimensions, bill of quantities, or blueprints for immediate factory pricing.
+            </p>
+          </div>
+
+          <button onclick="openRfqModal()"
+            class="w-full bg-gradient-to-r from-teal-500 to-teal-700 hover:from-teal-400 hover:to-teal-600 text-white font-extrabold text-xs uppercase tracking-wider py-3.5 rounded-xl transition shadow-lg shadow-teal-900/40 flex items-center justify-center gap-2">
+            <span>Request Fast Quote</span> <i class="fa-solid fa-arrow-right text-[10px]"></i>
+          </button>
+
+          <div class="pt-2 border-t border-slate-800/80 space-y-2 text-xs">
+            <div class="flex items-center justify-between text-slate-400">
+              <span>Engineering Cell:</span>
+              <span class="text-white font-bold">Indore, MP, India</span>
+            </div>
+            <div class="flex items-center justify-between text-slate-400">
+              <span>Phone / WhatsApp:</span>
+              <a href="tel:+919302455550" class="text-amber-400 font-bold hover:underline">+91 93024 55550</a>
+            </div>
+            <div class="flex items-center justify-between text-slate-400">
+              <span>Email:</span>
+              <a href="mailto:info@metalplusindia.com" class="text-teal-400 hover:underline">info@metalplusindia.com</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- All Other Services Interactive Explorer -->
+        <div class="bg-white rounded-3xl p-6 border border-slate-200/90 shadow-sm space-y-4">
+          <div class="flex items-center justify-between">
+            <h4 class="text-sm font-black text-slate-900 uppercase tracking-wider">
+              Explore All Services
+            </h4>
+            <span
+              class="text-[10px] font-mono text-teal-700 font-bold bg-teal-50 border border-teal-200/60 px-2 py-0.5 rounded">
+              11 Services
+            </span>
+          </div>
+
+          <div id="sidebarServicesList" class="space-y-1.5 text-xs max-h-[460px] overflow-y-auto pr-1">
+            <!-- Injected service links -->
+          </div>
+        </div>
+
+        <!-- External Reference Link Box -->
+        <div class="bg-slate-100 rounded-2xl p-4 border border-slate-200 text-xs text-slate-600 space-y-2">
+          <div class="font-bold text-slate-800 flex items-center justify-between">
+            <span>Official Web Reference</span>
+            <i class="fa-solid fa-globe text-teal-600"></i>
+          </div>
+          <p class="text-[11px] text-slate-500">
+            For further corporate details or official publications on metalplusindia.com:
+          </p>
+          <a id="externalSiteLink" href="https://metalplusindia.com/" target="_blank"
+            class="text-teal-700 hover:text-teal-900 font-extrabold flex items-center justify-between hover:underline pt-1">
+            <span id="externalSiteText">Visit metalplusindia.com</span>
+            <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+          </a>
+        </div>
+
+      </aside>
+
+    </div>
+  </main>
+
+  <!-- ================= ENGINEERING CONSULTATION STRIP ================= -->
+  <section class="max-w-7xl mx-auto px-4 pb-16">
+    <div
+      class="bg-gradient-to-r from-[#041122] via-[#091b33] to-[#041122] text-white rounded-3xl p-8 sm:p-12 border border-slate-800 shadow-2xl relative overflow-hidden flex flex-col lg:flex-row items-center justify-between gap-8">
+      <div class="absolute -right-20 -bottom-20 w-96 h-96 bg-teal-500/15 rounded-full blur-3xl pointer-events-none">
+      </div>
+      <div class="absolute -left-20 -top-20 w-80 h-80 bg-amber-500/10 rounded-full blur-3xl pointer-events-none"></div>
+
+      <div class="space-y-3 text-center lg:text-left relative z-10 max-w-2xl">
+        <div
+          class="inline-flex items-center gap-2 bg-amber-400/15 border border-amber-400/30 text-amber-300 text-[11px] font-extrabold px-3 py-1 rounded-full uppercase tracking-wider">
+          <i class="fa-solid fa-headset text-amber-400"></i> Technical Consultation Desk
+        </div>
+        <h4 class="text-2xl sm:text-3xl font-black text-white tracking-tight leading-snug">
+          Custom Fabrication Drawings or Exact Estimation?
+        </h4>
+        <p class="text-xs sm:text-sm text-slate-300 leading-relaxed max-w-xl">
+          Our engineering cell in Indore reviews CAD drawings (.dwg, .step, .pdf) for rolling shutters, certified fire
+          doors, fire hydrant setups, pressure vessels, and piping networks.
+        </p>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-center gap-3 relative z-10">
+        <button onclick="openRfqModal()"
+          class="bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-xs uppercase px-6 py-3.5 rounded-xl transition shadow-xl shadow-amber-500/25 flex items-center gap-2">
+          <span>Request Fast Quote</span> <i class="fa-solid fa-arrow-right"></i>
+        </button>
+        <a href="metalplus-motion-autoplay-video.html#services"
+          class="border border-slate-700 bg-slate-800/80 hover:border-teal-400 hover:bg-slate-800 text-white text-xs font-bold uppercase px-5 py-3.5 rounded-xl transition flex items-center gap-2">
+          <i class="fa-solid fa-list text-amber-400"></i> View All Services
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FOOTER ================= -->
+  <footer
+    class="bg-gradient-to-r from-gray-900 via-gray-950 to-gray-900 text-slate-300 text-sm pt-16 pb-12 border-t border-slate-700">
+    <div class="max-w-7xl mx-auto px-4 grid grid-cols-1 md:grid-cols-4 gap-10 mb-12">
+      <div class="space-y-4">
+        <span class="text-2xl font-bold text-white tracking-wider">METAL PLUS INDIA</span>
+        <p class="text-xs text-slate-400 leading-relaxed">
+          A premier destination for top-quality metal products, fire fighting solutions, certified fire doors,
+          industrial rolling shutters, sliding gates, tanks, and pipelines.
+        </p>
+        <div class="text-xs text-slate-400">
+          <span class="text-amber-400 font-bold uppercase tracking-wider">ISO 9001:2015</span> Certified Company
+        </div>
+      </div>
+      <div>
+        <h4 class="text-white font-semibold mb-4 text-xs uppercase tracking-wider">Quick Navigation</h4>
+        <ul class="space-y-2 text-xs">
+          <li><a href="metalplus-motion-autoplay-video.html#home" class="hover:text-white transition">Home</a></li>
+          <li><a href="metalplus-motion-autoplay-video.html#about" class="hover:text-white transition">About Us</a></li>
+          <li><a href="metalplus-motion-autoplay-video.html#services" class="hover:text-white transition">Our
+              Services</a></li>
+          <li><a href="metalplus-motion-autoplay-video.html#gallery" class="hover:text-white transition">Gallery</a>
+          </li>
+          <li><a href="metalplus-motion-autoplay-video.html#contact" class="hover:text-white transition">Contact Us</a>
+          </li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="text-white font-semibold mb-4 text-xs uppercase tracking-wider">Our Services</h4>
+        <ul class="space-y-2 text-xs">
+          <li><a href="service-details.html?service=fire-hydrant&category=fire" class="hover:text-white transition">Fire
+              Hydrant Systems</a></li>
+          <li><a href="service-details.html?service=fire-sprinklers&category=fire"
+              class="hover:text-white transition">Fire Sprinklers</a></li>
+          <li><a href="service-details.html?service=industrial-rolling-shutters&category=shutters"
+              class="hover:text-white transition">Industrial Rolling Shutters</a></li>
+          <li><a href="service-details.html?service=certified-fire-rated-doors&category=doors"
+              class="hover:text-white transition">Certified Fire Rated Doors</a></li>
+          <li><a href="service-details.html?service=scientific-clean-room-doors&category=doors"
+              class="hover:text-white transition">Clean Room & Scientific Doors</a></li>
+          <li><a href="service-details.html?service=ms-ss-industrial-tanks&category=tanks"
+              class="hover:text-white transition">MS & SS Storage Tanks</a></li>
+          <li><a href="service-details.html?service=pipelines-pipe-fabrication&category=tanks"
+              class="hover:text-white transition">Pipelines & Pipe Fabrication</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="text-white font-semibold mb-4 text-xs uppercase tracking-wider">Corporate Office</h4>
+        <p class="text-xs leading-relaxed">
+          Metal Plus India,<br>
+          Indore, Madhya Pradesh, India.<br>
+          <strong>Phone:</strong> <a href="tel:+919302455550" class="hover:text-white">+91 93024 55550</a><br>
+          <strong>Email:</strong> <a href="mailto:info@metalplusindia.com"
+            class="hover:text-white">info@metalplusindia.com</a><br>
+          <strong>Website:</strong> <a href="https://metalplusindia.com/" target="_blank"
+            class="text-teal-400 hover:underline">metalplusindia.com</a>
+        </p>
+      </div>
+    </div>
+    <div
+      class="max-w-7xl mx-auto px-4 border-t border-slate-900 pt-6 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-3">
+      <div>&copy; 2026 Metal Plus India. All rights reserved.</div>
+      <div>Reference: <a href="https://metalplusindia.com/" target="_blank"
+          class="text-teal-400 hover:underline">https://metalplusindia.com/</a></div>
+    </div>
+  </footer>
+
+  <!-- ================= INTERACTIVE QUICK RFQ MODAL ================= -->
+  <div id="rfqModal"
+    class="fixed inset-0 z-50 hidden bg-slate-950/80 backdrop-blur-md flex items-center justify-center p-4">
+    <div
+      class="relative w-full max-w-lg bg-slate-900 border border-slate-700/90 rounded-3xl shadow-2xl p-6 sm:p-8 text-white overflow-hidden">
+      <!-- Glow ambient background -->
+      <div class="absolute -right-16 -top-16 w-48 h-48 bg-teal-500/15 rounded-full blur-2xl pointer-events-none"></div>
+
+      <!-- Modal Close Button -->
+      <button onclick="closeRfqModal()"
+        class="absolute top-5 right-5 text-slate-400 hover:text-white bg-slate-800/80 hover:bg-slate-700 w-9 h-9 rounded-full flex items-center justify-center transition">
+        <i class="fa-solid fa-xmark text-sm"></i>
+      </button>
+
+      <!-- Modal Header -->
+      <div class="mb-5">
+        <div
+          class="inline-flex items-center gap-1.5 text-[10px] font-extrabold uppercase tracking-wider text-teal-300 bg-teal-950/80 border border-teal-500/40 px-2.5 py-0.5 rounded-full mb-2">
+          <i class="fa-solid fa-file-contract"></i> Direct Factory RFQ
+        </div>
+        <h3 class="text-xl sm:text-2xl font-black text-white tracking-tight">Request Quotation</h3>
+        <p class="text-xs text-slate-300 mt-1">
+          Inquiring for: <span id="rfqModalServiceName" class="text-teal-400 font-bold">Service Name</span>
+        </p>
+      </div>
+
+      <!-- Success Notification State -->
+      <div id="rfqSuccessMsg" class="hidden py-8 text-center space-y-3">
+        <div
+          class="w-14 h-14 bg-teal-500/20 border border-teal-400/50 rounded-full flex items-center justify-center text-teal-400 mx-auto text-2xl animate-bounce">
+          <i class="fa-solid fa-circle-check"></i>
+        </div>
+        <h4 class="text-lg font-bold text-white">Quotation Request Received!</h4>
+        <p class="text-xs text-slate-300 max-w-xs mx-auto leading-relaxed">
+          Thank you! Our engineering team at Metal Plus India will review your specifications and contact you shortly.
+        </p>
+      </div>
+
+      <!-- RFQ Form -->
+      <form id="rfqForm" onsubmit="submitRfqForm(event)" class="space-y-3.5">
+        <input type="hidden" id="rfqInputService" value="Industrial Service">
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-[11px] font-semibold text-slate-300 mb-1">Your Name *</label>
+            <input type="text" id="rfqName" required placeholder="e.g. Rahul Sharma"
+              class="w-full bg-slate-800/90 border border-slate-700 rounded-xl px-3.5 py-2.5 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-teal-400">
+          </div>
+          <div>
+            <label class="block text-[11px] font-semibold text-slate-300 mb-1">Phone / WhatsApp *</label>
+            <input type="tel" id="rfqPhone" required placeholder="+91 98765 43210"
+              class="w-full bg-slate-800/90 border border-slate-700 rounded-xl px-3.5 py-2.5 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-teal-400">
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-[11px] font-semibold text-slate-300 mb-1">Business Email *</label>
+          <input type="email" id="rfqEmail" required placeholder="name@company.com"
+            class="w-full bg-slate-800/90 border border-slate-700 rounded-xl px-3.5 py-2.5 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-teal-400">
+        </div>
+
+        <div>
+          <label class="block text-[11px] font-semibold text-slate-300 mb-1">Dimensions / Quantities /
+            Requirements</label>
+          <textarea id="rfqNotes" rows="2.5"
+            placeholder="Specify opening dimensions, fire rating, steel gauge, or drawings..."
+            class="w-full bg-slate-800/90 border border-slate-700 rounded-xl px-3.5 py-2.5 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-teal-400"></textarea>
+        </div>
+
+        <div class="pt-2 flex flex-col sm:flex-row gap-2.5">
+          <button type="submit"
+            class="flex-1 bg-gradient-to-r from-teal-500 to-teal-700 hover:from-teal-400 hover:to-teal-600 text-white font-extrabold text-xs uppercase tracking-wider py-3 rounded-xl transition shadow-lg shadow-teal-900/40 flex items-center justify-center gap-2">
+            <span>Submit Quotation Request</span> <i class="fa-solid fa-paper-plane text-[10px]"></i>
+          </button>
+          <a href="https://wa.me/919302455550?text=Hello%20Metal%20Plus%20India%2C%20I%20am%20interested%20in%20an%20engineering%20quotation."
+            target="_blank"
+            class="bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-xs uppercase px-4 py-3 rounded-xl transition flex items-center justify-center gap-1.5">
+            <i class="fa-brands fa-whatsapp text-sm"></i> WhatsApp
+          </a>
+        </div>
+
+        <div class="text-[10px] text-slate-400 text-center pt-1">
+          <i class="fa-solid fa-lock text-teal-400"></i> Direct factory engineering response from Indore, MP, India.
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ================= DYNAMIC DETAILS DATA & LOGIC ================= -->
+  <script>
+    // COMPREHENSIVE SERVICE DATA ENGINE (All 11 Services)
+    const servicesData = {
+      "fire-hydrant": {
+        id: "fire-hydrant",
+        category: "fire",
+        categoryName: "Fire Fighting",
+        categoryIcon: "fa-solid fa-fire-extinguisher",
+        badgeColor: "bg-red-600",
+        title: "Fire Hydrant System",
+        shortName: "Fire Hydrant System",
+        subtitle: "High-pressure internal wet risers and external yard fire hydrant networks engineered with IS 5290 certified landing valves, heavy-duty standposts, and turnkey pump room integration for rapid industrial life-safety protection.",
+        image: "/images/fire-hydrant.png",
+        imageCaption: "IS 5290 & IS 3844 Certified Turnkey Fire Hydrant Infrastructure",
+        externalUrl: "https://metalplusindia.com/fire-fighting/",
+        rfqName: "Fire Hydrant System",
+        overview: [
+          "Metal Plus India provides turnkey design, engineering, precision fabrication, installation, and testing of high-capacity Fire Hydrant Systems. Tailored for heavy manufacturing complexes, warehousing parks, high-risk chemical processing plants, and commercial towers, our hydrant networks establish an active, continuous water suppression defense connected directly to dedicated underground or overhead fire water reservoirs and automated pump rooms.",
+          "For internal floor-by-floor protection, our wet riser systems incorporate IS 5290 certified single and double oblique landing valves manufactured from corrosion-resistant Leaded Tin Bronze (Gunmetal LTB-2) and Stainless Steel (SS304/SS316). Each valve is fitted with 63mm instantaneous female couplings, blank caps with chains, and ergonomically designed handwheels. Internal stations are paired with IS 884 swinging first-aid hose reel drums featuring 30m high-pressure kink-resistant semi-rigid hoses for swift deployment during localized emergencies.",
+          "Our external yard hydrant networks are fabricated using heavy-gauge seamless and ERW carbon steel piping (conforming to IS 1239 / IS 3589 / ASTM A106 Gr. B) laid in looped underground or above-ground configurations. Standposts feature dual landing valve assemblies, sectional isolation butterfly valves, and kinetic air release valves to prevent hydraulic hammering and maintain uninterrupted water delivery across expansive sites. Each outdoor post is equipped with a weatherproof dual-compartment hose box housing Type-A/B RRL fire hoses, short branch pipes, and multi-purpose fog nozzles.",
+          "Every component and fabricated pipeline assembly undergoes rigorous factory quality assurance and 100% on-site hydrostatic pressure testing up to 21 kg/cm² (300 PSI) with zero gland or seat leakage. Our engineering adheres strictly to Bureau of Indian Standards (IS 3844, IS 5290, IS 13039, IS 903), Tariff Advisory Committee (TAC) regulations, and the National Building Code (NBC 2016 Part 4), ensuring effortless statutory approval and Fire Department NOC clearance."
+        ],
+        highlights: [
+          { icon: "fa-solid fa-circle-check", title: "Instantaneous 63mm Coupling", desc: "IS 901 compliant 63mm instantaneous female quick-connect landing valve couplings with positive spring-loaded brass cam catches." },
+          { icon: "fa-solid fa-gauge-high", title: "21 Bar Hydrostatic Tested", desc: "100% factory and field hydro-tested up to 21 kg/cm² (300 PSI) body pressure and 14 kg/cm² seat pressure for zero-leakage assurance." },
+          { icon: "fa-solid fa-shield-halved", title: "Gunmetal & SS304 Metallurgy", desc: "Corrosion-resistant Leaded Tin Bronze (IS 318 LTB-2) and Stainless Steel SS304/SS316 internal components for harsh industrial atmospheres." },
+          { icon: "fa-solid fa-network-wired", title: "Heavy-Duty Ring Main Piping", desc: "Underground and above-ground looped carbon steel pipelines with sectional isolation valves to eliminate pressure drop across facilities." },
+          { icon: "fa-solid fa-box-archive", title: "Weatherproof Hose Cabinets", desc: "Heavy 16/18 SWG CRCA or SS304 dual-compartment hose boxes with UV-resistant epoxy red powder coating and break-glass emergency locks." },
+          { icon: "fa-solid fa-cogs", title: "Turnkey Pump Room Integration", desc: "Seamless coupling with main electric centrifugal fire pumps, standby diesel engines, and automated jockey pressurization pumps." }
+        ],
+        components: [
+          { icon: "fa-solid fa-faucet-drip", title: "Yard Standpost & Landing Valves", desc: "IS 5290 single and double oblique landing valves with 63mm female instantaneous couplings, blank caps, and cast iron/carbon steel standpost risers." },
+          { icon: "fa-solid fa-rotate", title: "First-Aid Fire Hose Reel Drums", desc: "IS 884 swinging 180° wall-mounted drums fitted with 30m/40m high-pressure kink-proof semi-rigid thermoplastic hose (20mm/25mm ID) and rotary shut-off nozzle." },
+          { icon: "fa-solid fa-tape", title: "Reinforced Rubber Lined (RRL) Hoses", desc: "IS 636 Type-A and Type-B circular woven synthetic jacket fire hoses lined with vulcanized rubber, tested to 35 kg/cm² burst pressure in 15m and 30m lengths." },
+          { icon: "fa-solid fa-boxes-stacked", title: "Dual-Compartment Hose Storage Cabinets", desc: "Heavy 16/18 SWG CRCA or SS304 weatherproof enclosures with toughened glass viewing panels, housing hoses, nozzles, and spanner keys." },
+          { icon: "fa-solid fa-truck-droplet", title: "Fire Brigade Inlet Connection (Siamese)", desc: "2-way, 3-way, or 4-way collector breeching heads conforming to IS 904 with built-in non-return valves for direct municipal fire engine pumping." },
+          { icon: "fa-solid fa-sliders", title: "Sectional Isolation & Control Valves", desc: "Wafer-type butterfly isolation valves, dual-plate check valves, kinetic air release valves, and pressure-reducing valves for uniform hydraulic control." }
+        ],
+        specs: [
+          { label: "System Architecture", value: "Internal Wet Riser System, External Yard Hydrant Network, Pressurized Ring Main" },
+          { label: "Landing Valve Standards", value: "IS 5290:1993 (Single / Double Outlet Oblique Pattern)" },
+          { label: "Coupling & Outlet Size", value: "63 mm (2.5\") Instantaneous Female Outlet conforming to IS 901 with Quick-Lock Lugs" },
+          { label: "Inlet Flange Connection", value: "75 mm (3\") / 100 mm (4\") NB Flanged to IS 1538 / ANSI B16.5 Class 150#" },
+          { label: "Hydraulic Test Pressure", value: "Body Test: 21 kg/cm² (300 PSI); Seat Test: 14 kg/cm² (200 PSI) for 2 minutes" },
+          { label: "Operating Working Pressure", value: "7.0 to 12.0 kg/cm² (Minimum 3.5 kg/cm² residual nozzle pressure at furthest post)" },
+          { label: "Water Flow Capacity", value: "Minimum 900 Liters/min (LPM) discharge per hydrant outlet at 7 kg/cm² pressure" },
+          { label: "Materials of Construction", value: "Gunmetal (IS 318 Gr. LTB-2) / Stainless Steel (ASTM A351 CF8/CF8M) / Cast Iron (IS 210)" },
+          { label: "Hose Specifications", value: "IS 636 Type-A / Type-B Rubberized Fabric Lined (RRL) Hose, 63mm dia in 15m/30m coils" },
+          { label: "Branch Pipe & Nozzle", value: "IS 903 Gunmetal / SS Short Branch Pipe with 16mm/19mm Bore Nozzle & Jet/Spray Fog Nozzles" },
+          { label: "Hose Reel Assemblies", value: "IS 884 Swinging 180° Drum with 30m x 20mm/25mm Thermoplastic Semi-Rigid Hose" },
+          { label: "Applicable Codes & Compliance", value: "IS 3844, IS 5290, IS 13039, NBC 2016 (Part 4), TAC Norms & State Fire Department NOC" }
+        ],
+        applications: [
+          "Heavy Manufacturing Plants, Assembly Bays & Foundry Shops",
+          "High-Bay Warehousing, Logistics Parks & E-Commerce Hubs",
+          "Chemical Processing Plants, Solvent Storage & Tank Farms",
+          "Commercial High-Rise Towers, IT Parks & Shopping Malls",
+          "Pharmaceutical Formulation Units & Cleanroom Utility Corridors",
+          "Automotive Manufacturing & Heavy Machining Facilities",
+          "Textile Mills, Paper Processing & Packaging Manufacturing",
+          "Thermal Power Stations, Transformer Yards & Substation Complexes"
+        ]
+      },
+
+      "fire-sprinklers": {
+        id: "fire-sprinklers",
+        category: "fire",
+        categoryName: "Fire Fighting",
+        categoryIcon: "fa-solid fa-fire-extinguisher",
+        badgeColor: "bg-red-600",
+        title: "Automatic Fire Sprinkler Systems",
+        shortName: "Fire Sprinklers",
+        subtitle: "Rapid-response thermal deluge and wet-pipe sprinkler networks for 24/7 autonomous facility protection.",
+        image: "https://plus.unsplash.com/premium_photo-1661490258326-7b7af12e3dee?fm=jpg&q=80&w=1200&auto=format&fit=crop",
+        imageCaption: "Automatic Heat-Activated Quartzoid Bulb Sprinkler Grids",
+        externalUrl: "https://metalplusindia.com/fire-fighting/",
+        rfqName: "Fire Sprinklers",
+        overview: [
+          "Metal Plus India delivers custom-engineered automatic fire sprinkler systems designed to autonomously detect and suppress fires before flashover occurs. Using fast-response quartzoid bulb technology and calibrated fusible links, our sprinkler heads activate individually in direct response to heat, discharging pressurized water directly over the combustion zone.",
+          "Our turnkey engineering covers wet pipe systems, dry pipe setups for freezing environments, pre-action configurations for sensitive electrical data rooms, and deluge systems for severe petrochemical risks. All piping grids, riser manifolds, flow switches, and alarm check valves are hydraulically calculated to maximize discharge density and comply fully with NFPA 13 and NBC standards.",
+          "Fabricated with heavy-gauge ERW carbon steel piping and precision grooved or welded couplings, our sprinkler networks provide seamless protection for high-value warehouse storage racks, production halls, and commercial complexes."
+        ],
+        highlights: [
+          { icon: "fa-solid fa-temperature-arrow-up", title: "Quartzoid Bulb Sensors", desc: "Rapid thermal response calibrated from 68°C to 141°C for localized activation." },
+          { icon: "fa-solid fa-droplet", title: "Optimized K-Factor", desc: "Standard K-5.6, K-8.0, and large-orifice K-11.2 options for exact flow distribution." },
+          { icon: "fa-solid fa-bell", title: "Automatic Alarm Check", desc: "Integrated water motor gong and electronic flow switches trigger immediate facility alarms." },
+          { icon: "fa-solid fa-certificate", title: "NFPA 13 Compliance", desc: "Hydraulically balanced pipe network design engineered to international fire codes." }
+        ],
+        specs: [
+          { label: "Sprinkler Types", value: "Pendent, Upright, Sidewall & Concealed Ceiling Heads" },
+          { label: "Activation Temp", value: "68°C (Red Bulb), 79°C (Yellow), 93°C (Green), 141°C (Blue)" },
+          { label: "K-Factor Ratings", value: "K 5.6 (80 LPM), K 8.0 (115 LPM), K 11.2 (160 LPM)" },
+          { label: "System Types", value: "Wet Pipe, Dry Pipe, Pre-Action, and High-Hazard Deluge" },
+          { label: "Piping Material", value: "Heavy-Gauge ERW Carbon Steel / Galvanized GI (IS 1239)" },
+          { label: "Working Pressure", value: "Rated up to 12 bar (175 PSI) with 20 bar Hydrostatic Test" },
+          { label: "Code Standards", value: "NFPA 13, IS 15105, NBC Part 4 & UL/FM Guidelines" }
+        ],
+        applications: [
+          "Automated high-rack warehousing and distribution facilities",
+          "Industrial assembly lines, paint shops, and fabrication hangars",
+          "Data centers, server rooms, and telecommunication switch centers",
+          "Shopping malls, hotels, institutions, and multi-tenant offices"
+        ]
+      },
+
+      "fire-fighting-solutions": {
+        id: "fire-fighting-solutions",
+        category: "tanks",
+        categoryName: "Tanks & Piping",
+        categoryIcon: "fa-solid fa-fire-extinguisher",
+        badgeColor: "bg-teal-700",
+        title: "Fire Fighting Solutions & Gas Suppression Systems",
+        shortName: "Fire Fighting Solutions",
+        subtitle: "Active industrial fire fitting systems, automated Gas Suppression Systems, and certified Gas Bank LOT Systems.",
+        image: "https://i0.wp.com/metalplusindia.com/wp-content/uploads/2024/03/fire-fighting.jpg?fit=740%2C493&ssl=1",
+        imageCaption: "Turnkey Fire Fitting & High-Pressure Gas Bank LOT Infrastructure",
+        externalUrl: "https://metalplusindia.com/fire-fighting/",
+        rfqName: "Fire Fighting Solutions",
+        overview: [
+          "Metal Plus India provides comprehensive turnkey active fire protection installations, clean agent Gas Suppression Systems, and certified Liquid Off-Take (LOT) gas bank piping manifolds. Specifically engineered for severe industrial hazards, server rooms, and heavy manufacturing complexes, our solutions suppress critical fires without leaving water damage or toxic chemical residues.",
+          "From complete pump room header fabrication and FM200/NOVEC 1230 gas flooding systems to CO2 suppression skids and LPG/PNG distribution banks, our certified engineering crew handles design, fabrication, on-site erection, pressure testing, and municipal fire NOC compliance.",
+          "Our gas bank installations feature heavy-gauge manifold headers, dual-stage pressure regulators, blast-resistant blast walls, and safety relief valves conforming strictly to PESO guidelines and IS 6044 norms."
+        ],
+        highlights: [
+          { icon: "fa-solid fa-shield-virus", title: "Residue-Free Clean Agent", desc: "FM200 and NOVEC 1230 gas suppression safe for electronic servers and machinery." },
+          { icon: "fa-solid fa-cubes-stacked", title: "Gas Bank LOT Systems", desc: "Engineered multi-cylinder LPG/gas manifold systems with automatic changeover." },
+          { icon: "fa-solid fa-fire-burner", title: "High-Pressure Welds", desc: "Seamless ASTM A106 carbon steel pipe manifolds with 100% radiographic inspection." },
+          { icon: "fa-solid fa-certificate", title: "PESO & NBC Norms", desc: "Full statutory compliance, safety relief valves, and fire authority NOC documentation." }
+        ],
+        specs: [
+          { label: "Suppression Media", value: "FM200 (HFC-227ea), NOVEC 1230, CO2 Total Flooding" },
+          { label: "LOT Manifolds", value: "2x2 up to 2x10 Cylinder Gas Banks with Regulators" },
+          { label: "Piping Standard", value: "ASTM A106 Grade B Seamless Carbon Steel / SS304" },
+          { label: "Test Pressure", value: "300 bar Manifold Hydro-Test / 25-50 bar Flooding Test" },
+          { label: "Standards", value: "NFPA 2001, NFPA 12, IS 6044, OISD & PESO Compliant" },
+          { label: "Actuation", value: "Autonomous Heat/Smoke Cross-Zoned Solenoid Actuation" }
+        ],
+        applications: [
+          "Industrial furnace rooms, gas storage facilities, and cylinder banks",
+          "Control rooms, MCC panels, electrical substations, and transformers",
+          "Pharmaceutical solvent storage rooms and research laboratories",
+          "Server hubs, critical telecom infrastructure, and archival vaults"
+        ]
+      },
+
+      "industrial-rolling-shutters": {
+        id: "industrial-rolling-shutters",
+        category: "shutters",
+        categoryName: "Rolling Shutters",
+        categoryIcon: "fa-solid fa-warehouse",
+        badgeColor: "bg-teal-700",
+        title: "Industrial Rolling Shutters & Motorized Access",
+        shortName: "Industrial Rolling Shutters",
+        subtitle: "Custom-crafted rolling shutters engineered for high security, smooth automated operation, and extreme resistance to harsh industrial wear.",
+        image: "https://i0.wp.com/metalplusindia.com/wp-content/uploads/2024/03/Rolling-Shutter-1.jpg?fit=768%2C576&ssl=1",
+        imageCaption: "Heavy Gauge Interlocking Slat Motorized Industrial Shutters",
+        externalUrl: "https://metalplusindia.com/rolling-shutters/",
+        rfqName: "Industrial Rolling Shutters",
+        overview: [
+          "Metal Plus India manufactures custom heavy-duty industrial rolling shutters engineered to secure oversized factory openings, loading bays, and commercial entrances. Fabricated from premium Cold Rolled Close Annealed (CRCA) steel or hot-dip galvanized steel, our interlocking slat curtain system provides maximum resistance against forced entry, cyclonic wind loads, and industrial environmental wear.",
+          "Equipped with advanced heavy-torque motorized drive units, emergency manual hand chain overrides, and integrated safety brake systems, these shutters deliver smooth, dependable high-cycle operation. Available in single-skin, double-skin insulated, and perforated profile designs customized to project architectural specifications.",
+          "All guide channels and bottom rails feature heavy structural steel angles with rubber weather-stripping to block industrial dust, pests, and water ingress."
+        ],
+        highlights: [
+          { icon: "fa-solid fa-shield", title: "Heavy Gauge Steel", desc: "0.8 mm to 1.6 mm thick cold-rolled galvanized steel interlocking slats." },
+          { icon: "fa-solid fa-bolt", title: "High-Torque Drives", desc: "Motorized side-mount gear drives supporting up to 2,000 kg shutter weight." },
+          { icon: "fa-solid fa-wind", title: "Wind-Resistant Profile", desc: "Deep guide channels and storm wind-lock clips resist gale-force wind loads." },
+          { icon: "fa-solid fa-key", title: "Emergency Overrides", desc: "Manual hand chain mechanism ensures uninterrupted egress during power outages." }
+        ],
+        specs: [
+          { label: "Steel Profile", value: "CRCA / Hot-Dip Galvanized GI Steel (0.8 mm to 1.6 mm)" },
+          { label: "Span Capacity", value: "Widths up to 12 meters; Heights up to 10 meters" },
+          { label: "Drive System", value: "Motorized High-Torque Side/Center Drive with Safety Brake" },
+          { label: "Operating Speed", value: "0.15 m/s to 0.25 m/s Smooth Controlled Ascent" },
+          { label: "Wind Resistance", value: "Class 3 / Class 4 High Wind Load Certified (120 km/h)" },
+          { label: "Finish Options", value: "Zinc Plated, Polyurethane Coated, or Powder Coated" }
+        ],
+        applications: [
+          "Factory main gates, logistics bays, and container loading docks",
+          "Heavy industrial manufacturing facilities and steel plants",
+          "Commercial retail fronts, storage yards, and aviation hangars",
+          "Underground parking structures and distribution warehouses"
+        ]
+      },
+
+      "flexible-visibility-doors": {
+        id: "flexible-visibility-doors",
+        category: "doors",
+        categoryName: "Doors",
+        categoryIcon: "fa-solid fa-door-open",
+        badgeColor: "bg-teal-700",
+        title: "Flexible & Visibility High-Speed Roll-Up Doors",
+        shortName: "Flexible & Visibility Doors",
+        subtitle: "Space-efficient roll-up doors meticulously built for tight factory corridors. Includes transparent vision panels for safety and high-speed operation.",
+        image: "https://i0.wp.com/metalplusindia.com/wp-content/uploads/2024/03/Rollup-Door.jpg?fit=768%2C768&ssl=1",
+        imageCaption: "High-Speed Rapid Roll-Up Door with Transparent PVC Windows",
+        externalUrl: "https://metalplusindia.com/flexible-visibility-doors/",
+        rfqName: "Flexible & Visibility Doors",
+        overview: [
+          "Engineered for fast-paced logistics hubs, temperature-controlled facilities, and internal factory dividing corridors, Metal Plus India’s Flexible & Visibility Doors deliver high opening velocities with full visual awareness. Featuring heavy-duty tear-resistant PVC fabric curtains integrated with transparent vision panels, these doors minimize collision hazards for forklift operators and personnel.",
+          "The dynamic frequency-inverter drive enables ultra-rapid cycles of up to 1.5 m/s, sharply curbing energy loss and air drafts between climate-controlled zones. Integrated self-repairing zipper guides automatically re-feed the curtain back into the tracks if accidentally impacted by equipment, virtually eliminating operational downtime.",
+          "The modular frame is manufactured from cold-formed galvanized steel or satin-finish Stainless Steel 304, fitted with multi-point infrared safety sensors."
+        ],
+        highlights: [
+          { icon: "fa-solid fa-eye", title: "Panoramic Visibility", desc: "Clear PVC window panels provide uninterrupted line-of-sight for forklift drivers." },
+          { icon: "fa-solid fa-gauge-high", title: "Rapid 1.5 m/s Velocity", desc: "Variable frequency drive reduces door open duration and temperature loss." },
+          { icon: "fa-solid fa-arrows-rotate", title: "Self-Realigning Curtain", desc: "Automatically re-inserts into track if dislodged by vehicle impact." },
+          { icon: "fa-solid fa-snowflake", title: "Thermal & Dust Seal", desc: "Tight side brush seals maintain cleanroom pressure and humidity boundaries." }
+        ],
+        specs: [
+          { label: "Operating Speed", value: "Opening up to 1.5 m/s; Closing at 0.6 m/s (Inverter Driven)" },
+          { label: "Curtain Material", value: "900 g/m² Heavy Duty Industrial PVC Fabric" },
+          { label: "Vision Windows", value: "Full-Width High-Clarity Transparent PVC (2.0 mm thick)" },
+          { label: "Wind Rating", value: "Class 1 / Class 2 with internal aluminum wind-bars" },
+          { label: "Safety Controls", value: "Dual Infrared Safety Photoeyes & Wireless Reversing Edge" },
+          { label: "Cycle Rating", value: "Over 500,000 High-Frequency Operations" }
+        ],
+        applications: [
+          "Food processing, FMCG, and cold storage transition zones",
+          "Automotive assembly lines and internal warehouse thoroughfares",
+          "Pharmaceutical packaging halls and clean staging airlocks",
+          "High-throughput loading docks and logistics sorting facilities"
+        ]
+      },
+
+      "certified-fire-rated-doors": {
+        id: "certified-fire-rated-doors",
+        category: "doors",
+        categoryName: "Doors",
+        categoryIcon: "fa-solid fa-door-open",
+        badgeColor: "bg-teal-700",
+        title: "Certified Fire Rated Steel Doors (Up to 240 Mins)",
+        shortName: "Certified Fire Rated Doors",
+        subtitle: "Certified fire containment steel doors engineered to withstand 60 to 240 minutes of intense fire exposure. Fitted with certified panic exit push bars.",
+        image: "https://i0.wp.com/metalplusindia.com/wp-content/uploads/2024/03/fire-rated-doors.jpg?fit=314%2C350&ssl=1",
+        imageCaption: "Tested Fire Containment Assembly with Panic Exit Hardware",
+        externalUrl: "https://metalplusindia.com/fire-doors/",
+        rfqName: "Fire Rated Doors (Up to 240 Mins)",
+        overview: [
+          "Metal Plus India manufactures certified fire containment steel doors engineered to withstand 60, 120, and 240 minutes of intense fire and thermal exposure. Tested in accordance with IS 3614 Part II and BS 476 Part 22 standards by accredited laboratories, our fire doors compartmentalize fire zones, stopping the spread of lethal smoke, flames, and radiant heat along critical egress paths.",
+          "Fabricated from hot-dip galvanized steel sheets with high-density rockwool / ceramic insulation core, each door set is completed with UL-listed emergency panic exit push bars, heavy-duty ball-bearing hinges, fire-rated vision glass panels, and heat-expanding intumescent acoustic seals that expand up to 25 times their volume under elevated temperatures.",
+          "Doors are available in single leaf and double leaf configurations, finished with polyurethane enamel or powder coating in any RAL shade to integrate with architectural designs."
+        ],
+        highlights: [
+          { icon: "fa-solid fa-fire-shield", title: "Up to 240 Mins Fire Rated", desc: "Rigorous thermal resistance verified under IS 3614 & BS 476 testing." },
+          { icon: "fa-solid fa-lock", title: "UL Panic Hardware", desc: "UL-listed emergency exit crash bars for rapid, fail-safe building evacuation." },
+          { icon: "fa-solid fa-shield-virus", title: "Intumescent Smoke Seals", desc: "Expands 25x under heat to seal door perimeter against smoke and gases." },
+          { icon: "fa-solid fa-cubes", title: "Rockwool Infill Core", desc: "96-120 kg/m³ high-density non-combustible mineral wool thermal core." }
+        ],
+        specs: [
+          { label: "Fire Ratings", value: "60 Mins, 120 Mins, 180 Mins & 240 Mins Fire Tested" },
+          { label: "Standards", value: "IS 3614 Part 2, BS 476 Part 22 & CBRI Tested" },
+          { label: "Door Leaf", value: "1.2 mm / 1.6 mm Galvanized GI Steel Double Skin" },
+          { label: "Frame Profile", value: "1.6 mm / 2.0 mm Welded/Knock-Down Box Frame Profile" },
+          { label: "Infill Core", value: "High-Density Mineral Rockwool (96-120 kg/m³)" },
+          { label: "Vision Glass", value: "Fire-Resistant Borosilicate / Clear Pyrostop Glass" }
+        ],
+        applications: [
+          "Emergency exit stairwells, fire escape corridors, and elevator lobbies",
+          "Transformer yards, generator rooms, and electrical switchgear vaults",
+          "Hospitals, shopping complexes, universities, and commercial towers",
+          "Petrochemical facilities, refinery offices, and hazardous plants"
+        ]
+      },
+
+      "scientific-clean-room-doors": {
+        id: "scientific-clean-room-doors",
+        category: "doors",
+        categoryName: "Doors",
+        categoryIcon: "fa-solid fa-door-open",
+        badgeColor: "bg-teal-700",
+        title: "Scientific & Clean Room Flush Doors",
+        shortName: "Scientific & Clean Room Doors",
+        subtitle: "Groundbreaking hygiene and airtight containment standards for pharma facilities, micro-electronics, and surgical labs. Built completely flush.",
+        image: "https://i0.wp.com/metalplusindia.com/wp-content/uploads/2024/03/Scientific-Door.jpg?fit=684%2C1024&ssl=1",
+        imageCaption: "Seamless Flush Cleanroom Door with Double Glazed View Lite",
+        externalUrl: "https://metalplusindia.com/scientific-clean-room-doors/",
+        rfqName: "Clean Room Doors",
+        overview: [
+          "Engineered for sterile pharmaceutical plants, micro-electronics manufacturing, and surgical healthcare facilities, Metal Plus India's Scientific Clean Room Doors meet stringent cGMP, WHO, and FDA containment standards. Constructed with completely seamless, flush surfaces without crevices, ledges, or exposed fasteners, our doors eliminate bacterial growth and dust accumulation.",
+          "Each door features concealed stainless steel hinges, double-glazed flush view panels with silica gel desiccant to prevent condensation, and automated concealed bottom drop seals that engage upon closing to establish an airtight room seal. Fully compatible with interlocking door release management systems and electronic access controls.",
+          "The door skin is available in high-grade Stainless Steel (SS304 / SS316) or pre-coated galvanized steel with antimicrobial epoxy powder coating."
+        ],
+        highlights: [
+          { icon: "fa-solid fa-shield-virus", title: "cGMP Seamless Flush", desc: "100% flush construction with zero dust-trapping grooves or horizontal ledges." },
+          { icon: "fa-solid fa-arrow-down", title: "Automatic Drop Seal", desc: "Airtight bottom seal drops automatically upon closing to preserve pressure." },
+          { icon: "fa-solid fa-microchip", title: "Interlock Compatible", desc: "Factory provision for magnetic locks, push buttons, and airlock sequencing." },
+          { icon: "fa-solid fa-eye", title: "Flush Double Glazing", desc: "Double glass vision panel flush with both faces, with desiccant drying agent." }
+        ],
+        specs: [
+          { label: "Hygiene Class", value: "ISO Class 3 to Class 8 / cGMP & WHO Compliant" },
+          { label: "Door Materials", value: "Galvanized GI (1.0 mm) / SS 304 / SS 316 (0.8-1.2 mm)" },
+          { label: "Insulation Core", value: "High-Density Polyurethane Foam (PUF) / Honeycomb" },
+          { label: "Airtight Seals", value: "Four-Sided Silicone Gaskets with Automatic Drop-Down Seal" },
+          { label: "View Panel", value: "Double Glazed Flush Safety Glass with Silica Gel Desiccant" },
+          { label: "Hardware", value: "SS 304 Concealed Heavy Hinges, D-Handles & Maglock Ready" }
+        ],
+        applications: [
+          "Pharmaceutical manufacturing facilities (sterile injectables & OSD)",
+          "Biotechnology labs, genomics centers, and life science research",
+          "Semiconductor fabrication plants and precision optical clean rooms",
+          "Hospital operating theaters, isolation wards, and ICU suites"
+        ]
+      },
+
+      "shaft-doors-duct-doors": {
+        id: "shaft-doors-duct-doors",
+        category: "doors",
+        categoryName: "Doors",
+        categoryIcon: "fa-solid fa-door-open",
+        badgeColor: "bg-teal-700",
+        title: "Shaft Doors & Duct Access Doors",
+        shortName: "Shaft Doors & Duct Doors",
+        subtitle: "Precision-fabricated metal access doors designed for plumbing risers, electrical duct shafts, and HVAC inspection cavities with secure key locks.",
+        image: "https://i0.wp.com/metalplusindia.com/wp-content/uploads/2024/03/Shaft-Door.jpg?fit=740%2C1024&ssl=1",
+        imageCaption: "Concealed Pivot Access Door for MEP Utility Risers",
+        externalUrl: "https://metalplusindia.com/shaft-door-duct-door/",
+        rfqName: "Shaft & Duct Doors",
+        overview: [
+          "Metal Plus India manufactures precision-fabricated metal shaft and duct doors designed to provide secure, flush access to plumbing risers, electrical conduits, fire dampers, and HVAC inspection cavities. Engineered to blend seamlessly into interior masonry and drywall partitions, these access panels maintain acoustic privacy and fire barriers while permitting authorized maintenance access.",
+          "Equipped with tamper-resistant master-keyed cam locks, heavy-duty concealed pivot hinges, and acoustic perimeter rubber gaskets, our shaft doors prevent smoke and draft transmission between floors during fire emergencies. Available in single and double-leaf configurations with custom finishes to match building interiors.",
+          "Heavy steel frames with bend anchoring tabs allow rapid, rigid installation into structural blockwork or gypsum partition walls."
+        ],
+        highlights: [
+          { icon: "fa-solid fa-key", title: "Master-Keyed Cam Locks", desc: "Flush keyed cam lock restricts unauthorized access while simplifying maintenance." },
+          { icon: "fa-solid fa-door-closed", title: "Concealed Pivot Hinges", desc: "Internal heavy-gauge pivot hardware preserves sleek flush architectural sightlines." },
+          { icon: "fa-solid fa-shield-halved", title: "Fire Barrier Integrity", desc: "Blocks vertical smoke spread and drafts between building service risers." },
+          { icon: "fa-solid fa-vector-square", title: "Custom MEP Dimensions", desc: "Manufactured to exact MEP consultant structural shaft drawing dimensions." }
+        ],
+        specs: [
+          { label: "Frame Material", value: "1.2 mm to 1.6 mm Galvanized GI Steel with Anchoring Lugs" },
+          { label: "Door Shutter", value: "0.8 mm to 1.2 mm Galvanized Steel with Honeycomb/Rockwool" },
+          { label: "Lock Mechanism", value: "Flush Master-Keyed Cam Lock / Quarter-Turn Allen Key" },
+          { label: "Hinges", value: "Concealed Heavy Pivot Hinges with 180° Opening Sweep" },
+          { label: "Fire Resistance", value: "Optional 60 / 120 Minutes Fire Resistance Construction" },
+          { label: "Frame Profile", value: "Plaster Flange / Architrave Frame for Masonry & Drywall" }
+        ],
+        applications: [
+          "Electrical riser shafts and telecom distribution closets",
+          "Plumbing and sanitary drainage duct inspection points",
+          "HVAC air handling unit (AHU) rooms and fire damper cavities",
+          "Commercial high-rise utility risers and hotel corridor access points"
+        ]
+      },
+
+      "foundation-bolts-plates": {
+        id: "foundation-bolts-plates",
+        category: "bolts",
+        categoryName: "Foundation Bolts",
+        categoryIcon: "fa-solid fa-screwdriver-wrench",
+        badgeColor: "bg-amber-600",
+        title: "Heavy Foundation Bolts & Base Plates",
+        shortName: "Foundation Bolts & Plates",
+        subtitle: "Fabricated with precision high-tensile carbon alloy steel to anchor massive industrial presses, heavy machinery, and steel columns securely.",
+        image: "https://i0.wp.com/metalplusindia.com/wp-content/uploads/2024/03/Foundation-Bolt.jpg?fit=1000%2C821&ssl=1",
+        imageCaption: "Grade 8.8 / 10.9 CNC Thread Cut Foundation Anchors & Base Plates",
+        externalUrl: "https://metalplusindia.com/foundation-bolts-plates/",
+        rfqName: "Foundation Bolts & Plates",
+        overview: [
+          "Metal Plus India specializes in the manufacture of heavy-duty structural foundation bolts, embedment assemblies, and precision-cut base plates for critical industrial infrastructure. Machined from high-tensile carbon alloy steel and stainless steel grades, our anchors securely anchor massive stamping presses, vibrating mills, chemical vessels, and pre-engineered building (PEB) columns to concrete footings.",
+          "Fabricated in L-Type, J-Type, Plate-Type, and Straight Eye configurations up to M100 diameters, all bolts undergo precision CNC thread cutting to prevent galling and ensure full load distribution. Base plates are plasma and CNC flame cut with precision drilled anchor slots according to structural civil engineering specifications.",
+          "Surface treatments include hot-dip galvanizing conforming to IS 2629 / ASTM A153 with a minimum 80-micron zinc coating for superior outdoor durability."
+        ],
+        highlights: [
+          { icon: "fa-solid fa-weight-hanging", title: "Extreme Tensile Strength", desc: "Manufactured in high-tensile Grades 4.6, 5.6, 8.8, and 10.9 alloy steel." },
+          { icon: "fa-solid fa-screwdriver-wrench", title: "CNC Precision Threading", desc: "Precision CNC cut/rolled threads eliminate galling and maximize grip." },
+          { icon: "fa-solid fa-cubes", title: "Custom Anchor Shapes", desc: "Available in L-Type, J-Type, Plate Welded, and Eye Bolt configurations." },
+          { icon: "fa-solid fa-shield", title: "Hot-Dip Galvanized", desc: "80+ micron zinc protective coating prevents corrosion in concrete footings." }
+        ],
+        specs: [
+          { label: "Anchor Types", value: "L-Type, J-Type, Plate-Welded, Eye Type, and Wedge Anchors" },
+          { label: "Steel Grades", value: "High Tensile Grade 4.6, 5.6, 8.8, 10.9 & EN8 / EN19 Carbon Alloy" },
+          { label: "Diameter Range", value: "M12 to M100 Metric (1/2\" to 4\" Imperial)" },
+          { label: "Length Capacity", value: "Custom Fabricated up to 3000 mm (3 Meters)" },
+          { label: "Surface Finish", value: "Hot-Dip Galvanized (HDG), Black Phosphate, Zinc Plated, Bare" },
+          { label: "Base Plates", value: "Mild Steel IS 2062 Gr. B / Hardox Plates up to 100 mm Thickness" }
+        ],
+        applications: [
+          "Heavy industrial stamping presses, forging hammers, and rolling mills",
+          "Pre-Engineered Building (PEB) structural steel column footings",
+          "Bridge piers, gantry crane rails, and transmission tower anchorages",
+          "Chemical reactor foundations, pressure vessel saddles, and storage tanks"
+        ]
+      },
+
+      "ms-ss-industrial-tanks": {
+        id: "ms-ss-industrial-tanks",
+        category: "tanks",
+        categoryName: "Tanks & Piping",
+        categoryIcon: "fa-solid fa-database",
+        badgeColor: "bg-teal-700",
+        title: "MS & SS Industrial Process Tanks & Vessels",
+        shortName: "MS & SS Industrial Tanks",
+        subtitle: "Extremely robust Mild Steel and Stainless Steel process tanks for chemicals, food grade liquids, and emergency water reservoirs.",
+        image: "https://i0.wp.com/metalplusindia.com/wp-content/uploads/2024/03/MS-Tank.jpg?fit=1000%2C741&ssl=1",
+        imageCaption: "Submerged Arc Welded Pressure Vessels & Process Storage Tanks",
+        externalUrl: "https://metalplusindia.com/tanks/",
+        rfqName: "MS & SS Tanks",
+        overview: [
+          "Metal Plus India designs, fabricates, and tests heavy-gauge Mild Steel (MS) and Stainless Steel (SS) process storage tanks, mixing vessels, and emergency water reservoirs. Engineered to withstand high hydrostatic pressure, corrosive chemical fluids, and severe outdoor weathering, our vessels serve chemical plants, food and beverage processing, firefighting reserves, and industrial wastewater treatment.",
+          "Utilizing computerized plate rolling machines, submerged arc welding (SAW), and automatic TIG/MIG welding lines, our vessels feature full penetration welds verified by ultrasonic and non-destructive dye-penetrant testing. Each completed vessel is hydrostatically pressure tested to 1.5 times working design pressure and certified prior to factory dispatch.",
+          "Vessels can be equipped with custom internal baffles, heating/cooling dimple jackets, agitator mounting bridges, manholes, sight glasses, and level monitoring sensors."
+        ],
+        highlights: [
+          { icon: "fa-solid fa-droplet-slash", title: "100% Hydro-Tested", desc: "Factory pressure tested to 1.5x design pressure with zero-leakage certification." },
+          { icon: "fa-solid fa-flask", title: "Chemical Resistant", desc: "Available in SS 304, SS 316L, and MS with chemical-resistant epoxy or FRP lining." },
+          { icon: "fa-solid fa-atom", title: "Submerged Arc Welded", desc: "Automated SAW welding produces high-integrity structural seams." },
+          { icon: "fa-solid fa-gears", title: "Custom Accessories", desc: "Supplied complete with level gauges, manholes, nozzles, and access ladders." }
+        ],
+        specs: [
+          { label: "Storage Capacity", value: "500 Liters up to 100,000+ Liters (Custom Sizes)" },
+          { label: "Core Materials", value: "Mild Steel IS 2062 Grade B / SS 304 / SS 316 / SS 316L" },
+          { label: "Orientation", value: "Vertical Cylindrical, Horizontal Saddle, and Rectangular Skids" },
+          { label: "Welding Process", value: "Submerged Arc Welding (SAW) & Automated TIG/MIG Lines" },
+          { label: "Pressure Testing", value: "100% Hydrostatic Test at 1.5x Working Design Pressure" },
+          { label: "Design Codes", value: "ASME Sec VIII Div 1, API 650 & IS 2825 Guidelines" }
+        ],
+        applications: [
+          "Industrial firefighting dedicated water reservoirs and suction sumps",
+          "Chemical processing, acid storage, and solvent blending plants",
+          "Food, dairy, brewery, and edible oil sanitary liquid processing",
+          "Effluent treatment plants (ETP), sewage treatment (STP), and water works"
+        ]
+      },
+
+      "pipelines-pipe-fabrication": {
+        id: "pipelines-pipe-fabrication",
+        category: "tanks",
+        categoryName: "Tanks & Piping",
+        categoryIcon: "fa-solid fa-network-wired",
+        badgeColor: "bg-teal-700",
+        title: "Industrial Pipelines & Turnkey Pipe Fabrication",
+        shortName: "Pipelines & Pipe Fabrication",
+        subtitle: "Industrial pipe fabrication work services in Indore and nationwide. Covering high-pressure steam distribution, chemical fluids, and industrial gas networks.",
+        image: "https://i0.wp.com/metalplusindia.com/wp-content/uploads/2024/03/Pipeline-02.jpg?fit=1000%2C667&ssl=1",
+        imageCaption: "High-Pressure ASME Process Piping & Spool Fabrication",
+        externalUrl: "https://metalplusindia.com/pipelines/",
+        rfqName: "Pipelines & Pipe Fabrication",
+        overview: [
+          "Metal Plus India provides precision industrial pipe fabrication work and on-site erection services across Indore and nationwide. Covering high-pressure superheated steam distribution, toxic chemical transfer lines, compressed air grids, and industrial gas manifolds, our certified piping teams deliver robust utility infrastructure engineered to ASME B31.3 and B31.1 process piping standards.",
+          "From shop spool fabrication with CNC pipe profiling and bevelling to radiographic weld inspection and site hydro-testing, we manage the entire project lifecycle. Our certified welder teams (6G/TIG certified) work with carbon steel, stainless steel, alloy steel, and galvanized pipe grades, delivering zero-leakage fluid and steam conveyance systems.",
+          "We fabricate and erect turnkey pipe bridges, expansion loops, pressure reducing stations (PRV), steam headers, and pump manifold connections."
+        ],
+        highlights: [
+          { icon: "fa-solid fa-wrench", title: "6G Certified Welders", desc: "TIG root and arc cap welds tested to ASME Section IX boiler standards." },
+          { icon: "fa-solid fa-diagram-project", title: "Shop Spool Fabrication", desc: "Prefabricated spool segments drastically cut down site erection downtime." },
+          { icon: "fa-solid fa-camera-rotate", title: "Radiographic Testing", desc: "Non-destructive radiographic and ultrasonic weld inspection reports provided." },
+          { icon: "fa-solid fa-file-contract", title: "ASME B31.3 Compliant", desc: "Engineered strictly to process and power piping international safety codes." }
+        ],
+        specs: [
+          { label: "Design Codes", value: "ASME B31.3 (Process Piping) & ASME B31.1 (Power Piping)" },
+          { label: "Pipe Sizes", value: "1/2\" NB up to 48\" NB (Nominal Bore)" },
+          { label: "Materials", value: "ASTM A106 Gr. B (Carbon), A312 TP304/316 (SS), Alloy Steel" },
+          { label: "Pressure Classes", value: "Class 150#, 300#, 600#, 900# & 1500# Flanged Systems" },
+          { label: "Testing Methods", value: "Radiographic Testing (RT), Ultrasonic (UT) & Hydrostatic Testing" },
+          { label: "Surface Prep", value: "Grit Blasting to Sa 2.5, High-Heat Primer, Epoxy Finish" }
+        ],
+        applications: [
+          "High-pressure boiler steam lines and condensate return networks",
+          "Chemical and petrochemical process distribution corridors",
+          "Industrial compressed air, chilled water, and cooling tower headers",
+          "Petroleum and industrial gas utility distribution pipelines"
+        ]
+      }
+    };
+
+    // ALIAS MAPPING FOR RESILIENCE
+    const slugAliases = {
+      "fire-fighting": "fire-fighting-solutions",
+      "fire-fighting-solutions": "fire-fighting-solutions",
+      "rolling-shutters": "industrial-rolling-shutters",
+      "industrial-rolling-shutters": "industrial-rolling-shutters",
+      "sliding-gates": "fire-hydrant",
+      "fire-hydrant": "fire-hydrant",
+      "fire-sprinklers": "fire-sprinklers",
+      "sprinklers": "fire-sprinklers",
+      "flexible-visibility-doors": "flexible-visibility-doors",
+      "fire-doors": "certified-fire-rated-doors",
+      "certified-fire-rated-doors": "certified-fire-rated-doors",
+      "scientific-clean-room-doors": "scientific-clean-room-doors",
+      "clean-room-doors": "scientific-clean-room-doors",
+      "shaft-door-duct-door": "shaft-doors-duct-doors",
+      "shaft-doors-duct-doors": "shaft-doors-duct-doors",
+      "foundation-bolts-plates": "foundation-bolts-plates",
+      "foundation-bolts": "foundation-bolts-plates",
+      "tanks": "ms-ss-industrial-tanks",
+      "ms-ss-industrial-tanks": "ms-ss-industrial-tanks",
+      "pipelines": "pipelines-pipe-fabrication",
+      "pipelines-pipe-fabrication": "pipelines-pipe-fabrication"
+    };
+
+    // RENDER FUNCTION
+    function renderService(slug) {
+      const canonicalKey = slugAliases[slug] || (servicesData[slug] ? slug : "fire-hydrant");
+      const service = servicesData[canonicalKey] || servicesData["fire-hydrant"];
+
+      // Update document title
+      document.title = `${service.title} | Metal Plus India`;
+
+      // Update Breadcrumbs
+      const bcCat = document.getElementById('breadcrumbCategory');
+      const bcServ = document.getElementById('breadcrumbService');
+      if (bcCat) bcCat.innerText = service.categoryName;
+      if (bcServ) bcServ.innerText = service.shortName;
+
+      // Update Hero Banner
+      const heroTitle = document.getElementById('heroServiceTitle');
+      const heroSubtitle = document.getElementById('heroServiceSubtitle');
+      const heroCatName = document.getElementById('heroCategoryName');
+      const heroCatIcon = document.getElementById('heroCategoryIcon');
+      const heroCatBadge = document.getElementById('heroCategoryBadge');
+
+      if (heroTitle) heroTitle.innerText = service.title;
+      if (heroSubtitle) heroSubtitle.innerText = service.subtitle;
+      if (heroCatName) heroCatName.innerText = service.categoryName;
+      if (heroCatIcon) heroCatIcon.className = service.categoryIcon;
+      if (heroCatBadge) {
+        heroCatBadge.className = `${service.badgeColor} border border-white/20 text-white text-xs font-extrabold px-3.5 py-1.5 rounded-full shadow flex items-center gap-2 uppercase tracking-wider`;
+      }
+
+      // Update Main Media
+      const heroImg = document.getElementById('detailHeroImage');
+      const imgCaption = document.getElementById('detailImageCaption');
+      if (heroImg) {
+        heroImg.onerror = function () {
+          if (this.src.indexOf('public/') === -1 && service.image && service.image.startsWith('/images/')) {
+            this.src = 'public' + service.image;
+          }
+        };
+        heroImg.src = service.image;
+        heroImg.alt = service.title;
+      }
+      if (imgCaption) {
+        if (service.imageCaption && service.imageCaption.trim() !== '') {
+          imgCaption.innerText = service.imageCaption;
+          imgCaption.style.display = 'inline-block';
+        } else {
+          imgCaption.style.display = 'none';
+        }
+      }
+
+      // Update Overview Paragraphs
+      const pContainer = document.getElementById('overviewParagraphs');
+      if (pContainer) {
+        pContainer.innerHTML = service.overview.map(p => `<p>${p}</p>`).join('');
+      }
+
+      // Update Key Highlights
+      const hContainer = document.getElementById('highlightsGrid');
+      if (hContainer) {
+        hContainer.innerHTML = service.highlights.map(item => `
+          <div class="p-4 bg-slate-50 border border-slate-200/90 rounded-2xl flex items-start gap-3.5 hover:border-teal-500/50 transition group">
+            <div class="w-9 h-9 rounded-xl bg-teal-50 text-teal-700 border border-teal-200/60 flex items-center justify-center shrink-0 text-sm group-hover:scale-110 transition-transform">
+              <i class="${item.icon}"></i>
+            </div>
+            <div>
+              <h4 class="font-bold text-slate-900 text-xs sm:text-sm group-hover:text-teal-700 transition-colors">${item.title}</h4>
+              <p class="text-[11px] sm:text-xs text-slate-500 mt-0.5 leading-relaxed">${item.desc}</p>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      // Update System Components
+      const compWrap = document.getElementById('componentsContainer');
+      const compGrid = document.getElementById('componentsGrid');
+      if (compWrap && compGrid) {
+        if (service.components && service.components.length > 0) {
+          compWrap.style.display = 'block';
+          compGrid.innerHTML = service.components.map(c => `
+            <div class="p-4 bg-slate-50 border border-slate-200/90 rounded-2xl flex items-start gap-3.5 hover:border-teal-500/50 hover:bg-white transition group">
+              <div class="w-9 h-9 rounded-xl bg-red-50 text-red-600 border border-red-200/60 flex items-center justify-center shrink-0 text-sm group-hover:scale-110 transition-transform">
+                <i class="${c.icon || 'fa-solid fa-shield-halved'}"></i>
+              </div>
+              <div>
+                <h4 class="font-bold text-slate-900 text-xs sm:text-sm group-hover:text-teal-700 transition-colors">${c.title}</h4>
+                <p class="text-[11px] sm:text-xs text-slate-600 mt-1 leading-relaxed">${c.desc}</p>
+              </div>
+            </div>
+          `).join('');
+        } else {
+          compWrap.style.display = 'none';
+        }
+      }
+
+      // Update Specs Table
+      const tBody = document.getElementById('specsTableBody');
+      if (tBody) {
+        tBody.innerHTML = service.specs.map((item, idx) => `
+          <tr class="${idx % 2 === 0 ? 'bg-white' : 'bg-slate-50/70'} hover:bg-teal-50/40 transition">
+            <td class="py-3 px-4 font-bold text-slate-900 w-1/3 border-r border-slate-100 flex items-center gap-2">
+              <i class="fa-solid fa-angle-right text-[10px] text-teal-600"></i> ${item.label}
+            </td>
+            <td class="py-3 px-4 text-slate-600 font-medium">
+              ${item.value}
+            </td>
+          </tr>
+        `).join('');
+      }
+
+      // Update Applications List
+      const aList = document.getElementById('applicationsList');
+      if (aList) {
+        aList.innerHTML = service.applications.map(app => `
+          <div class="flex items-start gap-2.5 text-xs text-slate-700 bg-slate-50 p-2.5 rounded-xl border border-slate-200/80">
+            <i class="fa-solid fa-circle-check text-emerald-600 text-xs mt-0.5 shrink-0"></i>
+            <span class="leading-relaxed">${app}</span>
+          </div>
+        `).join('');
+      }
+
+      // Update External Link
+      const extLink = document.getElementById('externalSiteLink');
+      const extText = document.getElementById('externalSiteText');
+      if (extLink) extLink.href = service.externalUrl;
+      if (extText) extText.innerText = `metalplusindia.com / ${service.id}`;
+
+      // Update RFQ default service name
+      currentServiceName = service.rfqName;
+      const modalName = document.getElementById('rfqModalServiceName');
+      const inputService = document.getElementById('rfqInputService');
+      if (modalName) modalName.innerText = service.rfqName;
+      if (inputService) inputService.value = service.rfqName;
+
+      // Update Sidebar Active Item Highlighting
+      renderSidebarList(service.id);
+    }
+
+    // RENDER SIDEBAR SERVICE LIST
+    function renderSidebarList(currentId) {
+      const container = document.getElementById('sidebarServicesList');
+      if (!container) return;
+
+      const keys = Object.keys(servicesData);
+      container.innerHTML = keys.map(k => {
+        const s = servicesData[k];
+        const isActive = s.id === currentId;
+        return `
+          <a href="service-details.html?service=${s.id}&category=${s.category}"
+            onclick="switchService(event, '${s.id}', '${s.category}')"
+            class="flex items-center justify-between p-2.5 rounded-xl border transition ${isActive
+            ? 'bg-teal-700 text-white font-bold border-teal-700 shadow-sm'
+            : 'bg-white hover:bg-slate-50 text-slate-700 border-slate-200/90'
+          }">
+            <div class="flex items-center gap-2.5 truncate">
+              <i class="${s.categoryIcon} text-xs ${isActive ? 'text-amber-300' : 'text-teal-600'} shrink-0"></i>
+              <span class="truncate">${s.shortName}</span>
+            </div>
+            <i class="fa-solid fa-chevron-right text-[9px] ${isActive ? 'text-white' : 'text-slate-400'}"></i>
+          </a>
+        `;
+      }).join('');
+    }
+
+    // IN-PAGE SWITCH HELPER (Smooth transition without full refresh)
+    function switchService(event, slug, category) {
+      if (event) event.preventDefault();
+      const newUrl = `service-details.html?service=${slug}&category=${category}`;
+      window.history.pushState({ service: slug }, '', newUrl);
+      renderService(slug);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // MODAL CONTROL FUNCTIONS
+    let currentServiceName = 'Industrial Engineering Service';
+
+    function openRfqModal(name) {
+      const modal = document.getElementById('rfqModal');
+      const titleSpan = document.getElementById('rfqModalServiceName');
+      const inputService = document.getElementById('rfqInputService');
+      const form = document.getElementById('rfqForm');
+      const successMsg = document.getElementById('rfqSuccessMsg');
+
+      const targetName = name || currentServiceName;
+      if (titleSpan) titleSpan.innerText = targetName;
+      if (inputService) inputService.value = targetName;
+      if (form) form.classList.remove('hidden');
+      if (successMsg) successMsg.classList.add('hidden');
+      if (modal) {
+        modal.classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+      }
+    }
+
+    function closeRfqModal() {
+      const modal = document.getElementById('rfqModal');
+      if (modal) {
+        modal.classList.add('hidden');
+        document.body.style.overflow = '';
+      }
+    }
+
+    function submitRfqForm(e) {
+      e.preventDefault();
+      const form = document.getElementById('rfqForm');
+      const successMsg = document.getElementById('rfqSuccessMsg');
+
+      if (form) form.classList.add('hidden');
+      if (successMsg) successMsg.classList.remove('hidden');
+
+      setTimeout(() => {
+        closeRfqModal();
+      }, 3500);
+    }
+
+    // INITIALIZATION ON DOM READY
+    window.addEventListener('DOMContentLoaded', () => {
+      const params = new URLSearchParams(window.location.search);
+      const requestedService = params.get('service') || params.get('id') || params.get('slug') || 'fire-hydrant';
+      renderService(requestedService);
+    });
+
+    // LISTEN FOR BROWSER BACK / FORWARD NAVIGATION
+    window.addEventListener('popstate', (e) => {
+      const params = new URLSearchParams(window.location.search);
+      const requestedService = params.get('service') || params.get('id') || params.get('slug') || 'fire-hydrant';
+      renderService(requestedService);
+    });
+  </script>
+
+</body>
+
+</html>

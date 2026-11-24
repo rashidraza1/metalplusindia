@@ -1,0 +1,2209 @@
+<!DOCTYPE html>
+<html lang="en" id="html-root" dir="ltr">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Metal Plus India | Precision Metal Manufacturing</title>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- FontAwesome Icons -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet">
+
+  <style>
+    :root {
+      /* Dynamic calculated baseline: Top Bar (~38px) + Navbar (~73px) = ~111px */
+      --header-height: 111px;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    /* Video Hero Cover Styling */
+    /* Clean, Sharp Video Background */
+    .hero-video-wrap {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      z-index: 0;
+      background-color: #030712;
+    }
+
+    .hero-video-wrap video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      /* Sare blur aur extra dark filters hata diye hain taaki video crisp dikhe */
+      filter: none;
+    }
+
+    /* Hero Section Exact Viewport Height Fit */
+    #home {
+      height: calc(100vh - var(--header-height, 111px));
+      height: calc(100dvh - var(--header-height, 111px));
+      min-height: 0;
+      max-height: calc(100vh - var(--header-height, 111px));
+      max-height: calc(100dvh - var(--header-height, 111px));
+    }
+  </style>
+</head>
+
+<body class="bg-slate-50 text-slate-800 antialiased selection:bg-teal-600 selection:text-white">
+
+  <!-- ================= TOP BAR (With Horizontal Language Switcher) ================= -->
+  <div
+    class="bg-gradient-to-r from-gray-900 via-gray-800 to-gray-900 text-slate-200 text-sm py-0 px-6 border-b border-slate-700 sticky top-0 z-50 backdrop-blur-md"
+    style="padding-top: 0; padding-bottom: 0;">
+    <div class="max-w-7xl mx-auto flex justify-center md:justify-end items-center py-0">
+
+      <!-- Contact Info matching metalplusindia.com (Hidden as requested: mobile, email, location) -->
+      <div class="hidden" style="display: none;" aria-hidden="true">
+        <span class="flex items-center gap-2 text-slate-300"><i class="fa-solid fa-phone text-amber-400"></i> +91 93024
+          55550</span>
+        <span class="flex items-center gap-2 text-slate-300"><i class="fa-solid fa-envelope text-amber-400"></i>
+          info@metalplusindia.com</span>
+        <span class="hidden lg:flex items-center gap-2 text-slate-300"><i
+            class="fa-solid fa-location-dot text-amber-400"></i> Indore, MP, India</span>
+      </div>
+
+      <!-- HORIZONTAL LANGUAGE BUTTONS -->
+      <div class="flex items-center gap-2">
+        <span class="text-[11px] font-bold text-slate-400 uppercase tracking-wider flex items-center gap-1 mr-1">
+          <i class="fa-solid fa-globe text-amber-400"></i> Language:
+        </span>
+
+        <div
+          class="flex items-center bg-slate-800 border border-slate-600/80 rounded-lg p-1 shadow-inner backdrop-blur-md">
+          <button onclick="setLanguage('en')" id="lang-btn-en"
+            class="lang-pill px-3 py-1 text-sm font-bold rounded-md bg-teal-600 text-white transition shadow-sm">
+            EN
+          </button>
+          <button onclick="setLanguage('hi')" id="lang-btn-hi"
+            class="lang-pill px-3 py-1 text-sm font-bold rounded-md text-slate-400 hover:text-white transition">
+            हिन्दी
+          </button>
+          <button onclick="setLanguage('de')" id="lang-btn-de"
+            class="lang-pill px-3 py-1 text-sm font-bold rounded-md text-slate-400 hover:text-white transition">
+            DE
+          </button>
+          <button onclick="setLanguage('es')" id="lang-btn-es"
+            class="lang-pill px-3 py-1 text-sm font-bold rounded-md text-slate-400 hover:text-white transition">
+            ES
+          </button>
+          <button onclick="setLanguage('ar')" id="lang-btn-ar"
+            class="lang-pill px-3 py-1 text-sm font-bold rounded-md text-slate-400 hover:text-white transition">
+            العربية
+          </button>
+        </div>
+        <a href="#" class="hover:text-amber-500 transition ml-2"><i class="fa-brands fa-linkedin"></i></a>
+        <a href="#" class="hover:text-amber-500 transition"><i class="fa-brands fa-facebook"></i></a>
+        <a href="#" class="hover:text-amber-500 transition"><i class="fa-brands fa-whatsapp"></i></a>
+        <span class="hidden sm:inline text-slate-600 mx-1">|</span>
+        <!-- <span class="hidden sm:inline text-amber-400 font-bold uppercase tracking-wider text-[11px]">ISO
+          9001:2015</span> -->
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ================= NAVBAR ================= -->
+  <header class="bg-white/90 backdrop-blur-md sticky top-[37px] z-40 border-b border-slate-200 shadow-lg">
+    <div class="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between">
+
+      <!-- Shield Logo -->
+      <a href="https://metalplusindia.com/" class="flex items-center gap-3 group">
+        <div class="h-12 w-12 flex items-center justify-center">
+          <svg viewBox="0 0 100 100" class="w-full h-full drop-shadow">
+            <defs>
+              <linearGradient id="shieldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#64748b" />
+                <stop offset="100%" stop-color="#0f172a" />
+              </linearGradient>
+            </defs>
+            <path d="M50 8 L84 22 V50 C84 72 50 92 50 92 C50 92 16 72 16 50 V22 Z" fill="none" stroke="url(#shieldGrad)"
+              stroke-width="7" stroke-linejoin="round" />
+            <path d="M50 24 V34 M45 29 H55" stroke="#334155" stroke-width="4.5" stroke-linecap="round" />
+            <path d="M30 65 V38 L42 52 L50 42 L58 52 V65 M58 42 H68 C73 42 75 45 75 49 C75 54 71 56 66 56 H58"
+              fill="none" stroke="#0f172a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </div>
+        <div>
+          <span
+            class="block text-3xl font-black tracking-tight text-slate-950 group-hover:text-teal-700 transition">METAL
+            PLUS</span>
+          <span class="block text-[11px] font-bold tracking-[0.3em] text-slate-500 uppercase -mt-1">INDIA</span>
+        </div>
+      </a>
+
+      <!-- Menu Navigation matching metalplusindia.com -->
+      <nav class="hidden lg:flex items-center gap-8 font-semibold text-base text-slate-700">
+        <a href="#home" id="nav-home" class="text-teal-700 hover:text-teal-900 transition">Home</a>
+        <a href="#about" id="nav-about" class="hover:text-teal-700 transition">About Us</a>
+
+        <!-- OUR SERVICES MEGA DROPDOWN (Reference metalplusindia.com) -->
+        <div class="relative group py-2">
+          <a href="#services" id="nav-products"
+            class="hover:text-teal-700 transition flex items-center gap-1.5 cursor-pointer">
+            <span>Our Services</span> <i
+              class="fa-solid fa-chevron-down text-[10px] text-slate-400 group-hover:text-teal-700 transition duration-200 group-hover:rotate-180"></i>
+          </a>
+          <!-- Dropdown Menu -->
+          <div
+            class="absolute right-0 top-full pt-2 w-80 opacity-0 pointer-events-none group-hover:opacity-100 group-hover:pointer-events-auto transition-all duration-200 z-50">
+            <div class="bg-white rounded-xl shadow-2xl border border-slate-200/80 p-3 space-y-1">
+              <div class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400 px-3 py-1">Services from
+                metalplusindia.com</div>
+              <a href="#services" onclick="filterServices('doors')"
+                class="flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-teal-50 transition text-slate-700 hover:text-teal-800 text-xs font-semibold">
+                <i class="fa-solid fa-door-open text-teal-600 w-4"></i> Gates & Doors (Sliding, Fire, Clean Room)
+              </a>
+              <a href="#services" onclick="filterServices('shutters')"
+                class="flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-teal-50 transition text-slate-700 hover:text-teal-800 text-xs font-semibold">
+                <i class="fa-solid fa-warehouse text-teal-600 w-4"></i> Industrial Rolling Shutters
+              </a>
+              <a href="#services" onclick="filterServices('fire')"
+                class="flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-teal-50 transition text-slate-700 hover:text-teal-800 text-xs font-semibold">
+                <i class="fa-solid fa-fire-extinguisher text-amber-500 w-4"></i> Fire Fighting & Gas Suppression
+              </a>
+              <a href="#services" onclick="filterServices('tanks')"
+                class="flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-teal-50 transition text-slate-700 hover:text-teal-800 text-xs font-semibold">
+                <i class="fa-solid fa-database text-teal-600 w-4"></i> MS & SS Tanks and Pipelines
+              </a>
+              <a href="#services" onclick="filterServices('bolts')"
+                class="flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-teal-50 transition text-slate-700 hover:text-teal-800 text-xs font-semibold">
+                <i class="fa-solid fa-screwdriver-wrench text-teal-600 w-4"></i> Foundation Bolts & Plates
+              </a>
+              <div class="border-t border-slate-100 my-1 pt-1.5 px-3">
+                <a href="https://metalplusindia.com/" target="_blank"
+                  class="flex items-center justify-between text-[11px] font-bold text-teal-700 hover:text-teal-900 transition">
+                  <span>Visit metalplusindia.com</span> <i
+                    class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <a href="#gallery" id="nav-gallery" class="hover:text-teal-700 transition">Gallery</a>
+        <!-- <a href="#clients" id="nav-clients" class="hover:text-teal-700 transition">Clients</a> -->
+        <a href="#contact" id="nav-contact" class="hover:text-teal-700 transition">Contact Us</a>
+      </nav>
+
+      <!-- CTA -->
+      <div>
+        <a href="#contact" id="btn-quote"
+          class="bg-teal-700 hover:bg-teal-800 text-white px-5 py-2.5 rounded font-bold text-xs uppercase tracking-wider transition shadow flex items-center gap-2">
+          <span>REQUEST A QUOTE</span> <i class="fa-solid fa-arrow-right"></i>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <script>
+    (function () {
+      try {
+        var h = document.querySelector('header');
+        var t = h ? h.previousElementSibling : null;
+        if (h && t) {
+          var total = Math.round(t.getBoundingClientRect().height + h.getBoundingClientRect().height);
+          if (total > 0) document.documentElement.style.setProperty('--header-height', total + 'px');
+        }
+      } catch (e) { }
+    })();
+  </script>
+
+  <!-- ================= HERO SECTION (ACTIVE MOTION VIDEO BACKGROUND) ================= -->
+  <section id="home"
+    class="relative bg-slate-950 text-white h-[calc(100vh-var(--header-height,111px))] max-h-[calc(100vh-var(--header-height,111px))] overflow-hidden flex items-center">
+
+    <!-- Motion Video Background (Local Public Video) -->
+    <div class="hero-video-wrap">
+      <video id="bgMotionVideo" autoplay muted loop playsinline preload="auto">
+        <source src="public/video/RR-PLAST-FRONT-PAGE-SLIDE-DESKTOP.mp4" type="video/mp4">
+        Your browser does not support the video tag.
+      </video>
+    </div>
+
+    <!-- Clean, Transparent Overlay for Crystal-Clear Video Visibility -->
+    <div class="absolute inset-0 bg-slate-950/20 z-10 pointer-events-none">
+    </div>
+    <div
+      class="absolute inset-0 bg-gradient-to-t from-slate-950/40 via-transparent to-slate-950/20 z-10 pointer-events-none">
+    </div>
+
+    <!-- Hero Content Overlay with Specs Card on the Right -->
+    <div class="max-w-7xl mx-auto px-4 py-20 relative z-20 w-full flex justify-end items-center">
+
+      <!-- Hidden Hero Text Section (Hidden as requested) -->
+      <div class="hidden" style="display: none;" aria-hidden="true">
+        <div
+          class="inline-flex items-center gap-2 bg-slate-900/60 border border-teal-400/50 px-3.5 py-1.5 rounded-full text-teal-300 text-xs font-bold uppercase tracking-wider shadow-sm">
+          <span class="w-2.5 h-2.5 rounded-full bg-teal-400 animate-ping"></span> Live Automated Manufacturing
+        </div>
+        <h1 id="hero-title-1"
+          class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight drop-shadow-[0_4px_12px_rgba(0,0,0,0.85)]">
+          High Performance <br><span
+            class="text-transparent bg-clip-text bg-gradient-to-r from-teal-400 to-amber-300">Metal Fabrication &</span>
+          Turned Components
+        </h1>
+        <p id="hero-desc-1"
+          class="text-white text-base sm:text-lg max-w-2xl leading-relaxed font-medium drop-shadow-[0_2px_8px_rgba(0,0,0,0.9)]">
+          Delivering high-tolerance custom sheet metal, CNC precision components, and heavy engineering solutions
+          designed to exceed global industrial standards.
+        </p>
+        <div class="flex flex-wrap gap-4 pt-2">
+          <a href="#products" id="btn-hero-1"
+            class="bg-amber-500 hover:bg-amber-600 text-slate-950 font-extrabold px-8 py-3.5 rounded text-xs uppercase tracking-wider transition shadow-xl shadow-amber-500/20">
+            Explore Products
+          </a>
+          <a href="#about" id="btn-hero-2"
+            class="border border-white/60 bg-slate-950/40 hover:border-teal-400 hover:bg-teal-900/40 text-white font-semibold px-8 py-3.5 rounded text-xs uppercase tracking-wider transition flex items-center gap-2 shadow-lg">
+            Company Profile <i class="fa-solid fa-circle-play text-amber-400"></i>
+          </a>
+        </div>
+      </div>
+
+      <!-- Quick Manufacturing Specs Card (Crisp Glass HUD Design Aligned to Right) (Hidden as requested) -->
+      <div class="hidden w-full sm:max-w-md" style="display: none;" aria-hidden="true">
+        <div
+          class="bg-slate-950/75 border border-teal-500/30 hover:border-teal-400/60 p-7 rounded-3xl shadow-[0_20px_50px_rgba(0,0,0,0.6),0_0_30px_rgba(20,184,166,0.15)] backdrop-blur-md transition-all duration-300">
+
+          <!-- Card Header with Live Status -->
+          <div class="flex items-center justify-between border-b border-slate-800 pb-4 mb-5">
+            <div class="space-y-1">
+              <div
+                class="inline-flex items-center gap-1.5 text-[10px] font-extrabold uppercase tracking-wider text-teal-300 bg-teal-950/80 border border-teal-500/40 px-2.5 py-0.5 rounded-full">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping"></span> Live Manufacturing
+              </div>
+              <h3 class="text-xl font-black text-white tracking-tight">Our Core Services</h3>
+              <p class="text-[11px] text-slate-300">ISO 9001:2015 Precision Engineering</p>
+            </div>
+            <div
+              class="w-12 h-12 rounded-2xl bg-gradient-to-br from-teal-500/20 to-teal-900/40 border border-teal-400/30 flex items-center justify-center text-teal-300 shadow-inner">
+              <i class="fa-solid fa-shield-halved text-2xl"></i>
+            </div>
+          </div>
+
+          <!-- Service Highlights with Icon Pills (Clickable to Filter & Scroll) -->
+          <ul class="space-y-3 text-xs text-slate-200">
+            <li onclick="filterAndScroll('fire')"
+              class="flex items-center justify-between p-2.5 rounded-xl bg-slate-900/70 border border-slate-800/80 hover:border-teal-400/80 hover:bg-slate-900/95 transition-all group cursor-pointer shadow-sm hover:scale-[1.02]">
+              <div class="flex items-center gap-3">
+                <div
+                  class="w-8 h-8 rounded-lg bg-red-500/20 border border-red-500/30 flex items-center justify-center text-red-400 group-hover:scale-110 transition-transform">
+                  <i class="fa-solid fa-fire-extinguisher text-xs"></i>
+                </div>
+                <div>
+                  <div class="font-bold text-slate-100 group-hover:text-teal-300 transition-colors">Fire Fighting & Gas
+                    Suppression</div>
+                  <div class="text-[10px] text-slate-400">Turnkey active fire fitting & LOT systems</div>
+                </div>
+              </div>
+              <i
+                class="fa-solid fa-chevron-right text-[10px] text-slate-500 group-hover:text-teal-400 group-hover:translate-x-1 transition-transform"></i>
+            </li>
+            <li onclick="filterAndScroll('shutters')"
+              class="flex items-center justify-between p-2.5 rounded-xl bg-slate-900/70 border border-slate-800/80 hover:border-teal-400/80 hover:bg-slate-900/95 transition-all group cursor-pointer shadow-sm hover:scale-[1.02]">
+              <div class="flex items-center gap-3">
+                <div
+                  class="w-8 h-8 rounded-lg bg-teal-500/20 border border-teal-500/30 flex items-center justify-center text-teal-300 group-hover:scale-110 transition-transform">
+                  <i class="fa-solid fa-warehouse text-xs"></i>
+                </div>
+                <div>
+                  <div class="font-bold text-slate-100 group-hover:text-teal-300 transition-colors">Rolling Shutters &
+                    Sliding Gates</div>
+                  <div class="text-[10px] text-slate-400">Motorized heavy-gauge steel automation</div>
+                </div>
+              </div>
+              <i
+                class="fa-solid fa-chevron-right text-[10px] text-slate-500 group-hover:text-teal-400 group-hover:translate-x-1 transition-transform"></i>
+            </li>
+            <li onclick="filterAndScroll('doors')"
+              class="flex items-center justify-between p-2.5 rounded-xl bg-slate-900/70 border border-slate-800/80 hover:border-teal-400/80 hover:bg-slate-900/95 transition-all group cursor-pointer shadow-sm hover:scale-[1.02]">
+              <div class="flex items-center gap-3">
+                <div
+                  class="w-8 h-8 rounded-lg bg-amber-500/20 border border-amber-500/30 flex items-center justify-center text-amber-400 group-hover:scale-110 transition-transform">
+                  <i class="fa-solid fa-door-closed text-xs"></i>
+                </div>
+                <div>
+                  <div class="font-bold text-slate-100 group-hover:text-teal-300 transition-colors">Certified Fire &
+                    Clean Room Doors</div>
+                  <div class="text-[10px] text-slate-400">Up to 240 mins rating & pharma finish</div>
+                </div>
+              </div>
+              <i
+                class="fa-solid fa-chevron-right text-[10px] text-slate-500 group-hover:text-teal-400 group-hover:translate-x-1 transition-transform"></i>
+            </li>
+            <li onclick="filterAndScroll('tanks')"
+              class="flex items-center justify-between p-2.5 rounded-xl bg-slate-900/70 border border-slate-800/80 hover:border-teal-400/80 hover:bg-slate-900/95 transition-all group cursor-pointer shadow-sm hover:scale-[1.02]">
+              <div class="flex items-center gap-3">
+                <div
+                  class="w-8 h-8 rounded-lg bg-cyan-500/20 border border-cyan-500/30 flex items-center justify-center text-cyan-300 group-hover:scale-110 transition-transform">
+                  <i class="fa-solid fa-database text-xs"></i>
+                </div>
+                <div>
+                  <div class="font-bold text-slate-100 group-hover:text-teal-300 transition-colors">MS & SS Tanks &
+                    Industrial Pipelines</div>
+                  <div class="text-[10px] text-slate-400">Pressure vessels & utility distribution</div>
+                </div>
+              </div>
+              <i
+                class="fa-solid fa-chevron-right text-[10px] text-slate-500 group-hover:text-teal-400 group-hover:translate-x-1 transition-transform"></i>
+            </li>
+          </ul>
+
+          <!-- Card Footer CTA -->
+          <div class="mt-5 pt-4 border-t border-slate-800/80 flex items-center justify-between gap-3">
+            <a href="#services"
+              class="w-full bg-gradient-to-r from-teal-600 via-teal-700 to-teal-800 hover:from-teal-500 hover:to-teal-700 text-white font-extrabold text-xs uppercase tracking-wider py-3 px-4 rounded-xl text-center shadow-lg shadow-teal-950/50 transition flex items-center justify-center gap-2 group">
+              <span>Explore All 10 Services</span> <i
+                class="fa-solid fa-arrow-down text-[10px] group-hover:translate-y-0.5 transition-transform"></i>
+            </a>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= METRIC COUNTERS: EXPANDED INDUSTRIAL SHOWCASE ================= -->
+  <section
+    class="py-16 bg-gradient-to-b from-slate-900 via-slate-950 to-slate-900 text-white relative z-20 overflow-hidden border-y border-slate-800 shadow-2xl">
+    <!-- Ambient Glow Orbs -->
+    <div class="absolute -top-24 left-1/4 w-96 h-96 bg-teal-500/10 rounded-full blur-3xl pointer-events-none"></div>
+    <div class="absolute -bottom-24 right-1/4 w-96 h-96 bg-amber-500/10 rounded-full blur-3xl pointer-events-none">
+    </div>
+    <!-- Industrial Dot Matrix Pattern -->
+    <div
+      class="absolute inset-0 bg-[radial-gradient(#334155_1px,transparent_1px)] [background-size:24px_24px] opacity-40 pointer-events-none">
+    </div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 relative z-10">
+
+      <!-- Top Section Kicker -->
+      <div class="text-center max-w-2xl mx-auto mb-10">
+        <div
+          class="inline-flex items-center gap-2 bg-slate-800/80 border border-teal-500/30 px-4 py-1.5 rounded-full text-teal-300 text-[11px] font-extrabold uppercase tracking-widest shadow-inner">
+          <span class="w-2 h-2 rounded-full bg-teal-400 animate-ping"></span>
+          <span>PROVEN INDUSTRIAL BENCHMARKS & VERIFIED TRACK RECORD</span>
+        </div>
+      </div>
+
+      <!-- 4 High-Impact Metric Cards Grid -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+
+        <!-- Stat Card 1: 25+ Years of Excellence -->
+        <div
+          class="group bg-slate-900/85 hover:bg-slate-900 border border-slate-800 hover:border-amber-400/60 rounded-3xl p-7 shadow-lg hover:shadow-2xl hover:shadow-amber-500/10 transition-all duration-300 hover:-translate-y-2 flex flex-col justify-between relative overflow-hidden">
+          <div
+            class="h-1 w-full bg-gradient-to-r from-amber-500 to-amber-300 absolute top-0 left-0 opacity-80 group-hover:opacity-100 transition-opacity">
+          </div>
+
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <div
+                class="w-12 h-12 rounded-2xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-amber-400 text-xl group-hover:scale-110 transition-transform">
+                <i class="fa-solid fa-award"></i>
+              </div>
+              <span
+                class="text-[10px] font-mono font-bold uppercase tracking-wider text-amber-300/80 bg-amber-950/60 border border-amber-500/30 px-2 py-0.5 rounded-full">
+                Since 1999
+              </span>
+            </div>
+
+            <div
+              class="text-4xl sm:text-5xl lg:text-6xl font-black text-transparent bg-clip-text bg-gradient-to-r from-amber-300 via-amber-400 to-yellow-500 tracking-tight leading-none mb-2">
+              25+
+            </div>
+
+            <h3 id="stat-1"
+              class="text-base font-extrabold text-white group-hover:text-amber-300 transition-colors tracking-tight uppercase">
+              Years of Excellence
+            </h3>
+
+            <p class="text-xs text-slate-400 mt-2.5 leading-relaxed font-normal">
+              Over two decades of precision metal engineering, rolling shutter innovations, and certified life-safety
+              manufacturing across India.
+            </p>
+          </div>
+
+          <div
+            class="mt-5 pt-4 border-t border-slate-800/80 flex items-center justify-between text-[11px] text-slate-400">
+            <span class="inline-flex items-center gap-1.5 text-amber-300 font-semibold">
+              <i class="fa-solid fa-circle-check text-[10px]"></i> Central Indore HQ
+            </span>
+            <span class="font-mono text-[10px] text-slate-500">EST. 1999</span>
+          </div>
+        </div>
+
+        <!-- Stat Card 2: 1200+ Product Catalog -->
+        <div
+          class="group bg-slate-900/85 hover:bg-slate-900 border border-slate-800 hover:border-teal-400/60 rounded-3xl p-7 shadow-lg hover:shadow-2xl hover:shadow-teal-500/10 transition-all duration-300 hover:-translate-y-2 flex flex-col justify-between relative overflow-hidden">
+          <div
+            class="h-1 w-full bg-gradient-to-r from-teal-500 to-teal-300 absolute top-0 left-0 opacity-80 group-hover:opacity-100 transition-opacity">
+          </div>
+
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <div
+                class="w-12 h-12 rounded-2xl bg-teal-500/10 border border-teal-500/30 flex items-center justify-center text-teal-400 text-xl group-hover:scale-110 transition-transform">
+                <i class="fa-solid fa-boxes-stacked"></i>
+              </div>
+              <span
+                class="text-[10px] font-mono font-bold uppercase tracking-wider text-teal-300/80 bg-teal-950/60 border border-teal-500/30 px-2 py-0.5 rounded-full">
+                10 Divisions
+              </span>
+            </div>
+
+            <div
+              class="text-4xl sm:text-5xl lg:text-6xl font-black text-transparent bg-clip-text bg-gradient-to-r from-teal-300 via-teal-400 to-emerald-400 tracking-tight leading-none mb-2">
+              1200+
+            </div>
+
+            <h3 id="stat-2"
+              class="text-base font-extrabold text-white group-hover:text-teal-300 transition-colors tracking-tight uppercase">
+              Product Catalog
+            </h3>
+
+            <p class="text-xs text-slate-400 mt-2.5 leading-relaxed font-normal">
+              Extensive portfolio of heavy-duty motorized shutters, fire doors, clean room doors, process vessels,
+              anchor bolts & specialized fabrications.
+            </p>
+          </div>
+
+          <div
+            class="mt-5 pt-4 border-t border-slate-800/80 flex items-center justify-between text-[11px] text-slate-400">
+            <span class="inline-flex items-center gap-1.5 text-teal-300 font-semibold">
+              <i class="fa-solid fa-circle-check text-[10px]"></i> Custom Profiles
+            </span>
+            <span class="font-mono text-[10px] text-slate-500">CNC TOOLING</span>
+          </div>
+        </div>
+
+        <!-- Stat Card 3: 100% Quality Assurance -->
+        <div
+          class="group bg-slate-900/85 hover:bg-slate-900 border border-slate-800 hover:border-red-400/60 rounded-3xl p-7 shadow-lg hover:shadow-2xl hover:shadow-red-500/10 transition-all duration-300 hover:-translate-y-2 flex flex-col justify-between relative overflow-hidden">
+          <div
+            class="h-1 w-full bg-gradient-to-r from-red-500 to-amber-400 absolute top-0 left-0 opacity-80 group-hover:opacity-100 transition-opacity">
+          </div>
+
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <div
+                class="w-12 h-12 rounded-2xl bg-red-500/10 border border-red-500/30 flex items-center justify-center text-red-400 text-xl group-hover:scale-110 transition-transform">
+                <i class="fa-solid fa-shield-check"></i>
+              </div>
+              <span
+                class="text-[10px] font-mono font-bold uppercase tracking-wider text-red-300/80 bg-red-950/60 border border-red-500/30 px-2 py-0.5 rounded-full">
+                ISO 9001:2015
+              </span>
+            </div>
+
+            <div
+              class="text-4xl sm:text-5xl lg:text-6xl font-black text-transparent bg-clip-text bg-gradient-to-r from-red-400 via-amber-300 to-yellow-400 tracking-tight leading-none mb-2">
+              100%
+            </div>
+
+            <h3 id="stat-3"
+              class="text-base font-extrabold text-white group-hover:text-red-300 transition-colors tracking-tight uppercase">
+              Quality Assurance
+            </h3>
+
+            <p class="text-xs text-slate-400 mt-2.5 leading-relaxed font-normal">
+              Certified quality controls, hydro-pressure testing, CMM micron verification, and fire testing up to 240
+              minutes to IS 3614 and EN 1634 standards.
+            </p>
+          </div>
+
+          <div
+            class="mt-5 pt-4 border-t border-slate-800/80 flex items-center justify-between text-[11px] text-slate-400">
+            <span class="inline-flex items-center gap-1.5 text-red-300 font-semibold">
+              <i class="fa-solid fa-circle-check text-[10px]"></i> Zero-Defect Policy
+            </span>
+            <span class="font-mono text-[10px] text-slate-500">CBRI / NABL</span>
+          </div>
+        </div>
+
+        <!-- Stat Card 4: 30+ Global Export Regions -->
+        <div
+          class="group bg-slate-900/85 hover:bg-slate-900 border border-slate-800 hover:border-cyan-400/60 rounded-3xl p-7 shadow-lg hover:shadow-2xl hover:shadow-cyan-500/10 transition-all duration-300 hover:-translate-y-2 flex flex-col justify-between relative overflow-hidden">
+          <div
+            class="h-1 w-full bg-gradient-to-r from-cyan-500 to-teal-300 absolute top-0 left-0 opacity-80 group-hover:opacity-100 transition-opacity">
+          </div>
+
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <div
+                class="w-12 h-12 rounded-2xl bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center text-cyan-400 text-xl group-hover:scale-110 transition-transform">
+                <i class="fa-solid fa-earth-americas"></i>
+              </div>
+              <span
+                class="text-[10px] font-mono font-bold uppercase tracking-wider text-cyan-300/80 bg-cyan-950/60 border border-cyan-500/30 px-2 py-0.5 rounded-full">
+                Pan-India & Global
+              </span>
+            </div>
+
+            <div
+              class="text-4xl sm:text-5xl lg:text-6xl font-black text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 via-teal-300 to-blue-400 tracking-tight leading-none mb-2">
+              30+
+            </div>
+
+            <h3 id="stat-4"
+              class="text-base font-extrabold text-white group-hover:text-cyan-300 transition-colors tracking-tight uppercase">
+              Global Export Regions
+            </h3>
+
+            <p class="text-xs text-slate-400 mt-2.5 leading-relaxed font-normal">
+              Supplying critical industrial infrastructure, pharma campuses, warehouse developments, and export
+              manufacturing sectors worldwide.
+            </p>
+          </div>
+
+          <div
+            class="mt-5 pt-4 border-t border-slate-800/80 flex items-center justify-between text-[11px] text-slate-400">
+            <span class="inline-flex items-center gap-1.5 text-cyan-300 font-semibold">
+              <i class="fa-solid fa-circle-check text-[10px]"></i> Turnkey Logistics
+            </span>
+            <span class="font-mono text-[10px] text-slate-500">WORLDWIDE</span>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ================= OUR SERVICES SECTION (Reference: https://metalplusindia.com/) ================= -->
+  <section id="services"
+    class="py-24 bg-gradient-to-b from-slate-100/90 via-slate-50 to-white relative overflow-hidden scroll-mt-16">
+    <div id="products"></div> <!-- Anchor link alias for navigation compatibility -->
+
+    <!-- Ambient Glowing Background Elements -->
+    <div class="absolute -top-36 -left-36 w-96 h-96 bg-teal-500/10 rounded-full blur-3xl pointer-events-none"></div>
+    <div class="absolute top-1/3 -right-36 w-96 h-96 bg-amber-500/10 rounded-full blur-3xl pointer-events-none"></div>
+    <div
+      class="absolute -bottom-36 left-1/3 w-[500px] h-[500px] bg-teal-600/5 rounded-full blur-3xl pointer-events-none">
+    </div>
+    <!-- Subtle Industrial Dot Matrix -->
+    <div
+      class="absolute inset-0 bg-[radial-gradient(#94a3b8_1px,transparent_1px)] [background-size:28px_28px] opacity-25 pointer-events-none">
+    </div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 relative z-10">
+
+      <!-- Section Header with In-Depth Text Content & Comprehensive Capabilities -->
+      <div class="text-center max-w-4xl mx-auto mb-14">
+        <!-- Top Authority Badge -->
+        <div
+          class="inline-flex flex-wrap items-center justify-center gap-2 bg-white/95 border border-teal-600/40 text-teal-950 text-xs font-black px-5 py-2 rounded-full uppercase tracking-wider shadow-sm backdrop-blur-sm mb-5">
+          <span class="w-2.5 h-2.5 rounded-full bg-teal-500 animate-ping"></span>
+          <span>PREMIER DESTINATION FOR ADVANCED METAL FABRICATION, FIRE PROTECTION & INDUSTRIAL AUTOMATION</span>
+        </div>
+
+        <!-- Main Heading -->
+        <h2 id="sec-title"
+          class="text-3xl sm:text-5xl lg:text-6xl font-black text-slate-950 tracking-tight leading-tight">
+          Specialized Industrial <span
+            class="text-transparent bg-clip-text bg-gradient-to-r from-teal-700 via-teal-600 to-amber-600">Services &
+            Turnkey Solutions</span>
+        </h2>
+
+        <!-- Multi-Paragraph In-Depth Text Content -->
+        <!-- <div class="mt-6 space-y-4 text-slate-600 text-sm sm:text-base leading-relaxed text-center sm:text-justify max-w-3xl mx-auto font-normal">
+          <p id="sec-subtag">
+            <strong>Metal Plus India</strong> is a recognized industry leader and a premier destination for precision metal manufacturing, turnkey architectural life-safety systems, and heavy engineering solutions. From our modern production headquarters in Indore, Madhya Pradesh, we design, fabricate, and commission high-tolerance motorized rolling shutters, rapid automated sliding gates (0.16 to 0.2 m/s), airtight clean room flush doors, and certified steel fire doors engineered to withstand 60 to 240 minutes of intense fire exposure.
+          </p>
+          <p class="text-xs sm:text-sm text-slate-500 leading-relaxed">
+            Our comprehensive engineering portfolio encompasses turnkey active fire fitting systems, automatic clean agent Gas Suppression Systems (CO2, FM200), certified Gas Bank LOT manifolds, high-tensile anchor foundation bolts, ASME-compliant mild steel (IS 2062) and stainless steel (SS 304/316) process storage tanks, and high-pressure utility pipelines. Built to strict ISO 9001:2015 quality standards with 100% hydrostatic and radiographic testing, we provide seamless project execution from 3D CAD blueprints to on-site testing across India.
+          </p>
+        </div> -->
+
+        <!-- Comprehensive Trust & Accreditation Badges -->
+        <!-- <div class="mt-8 flex flex-wrap items-center justify-center gap-2.5 text-xs font-semibold text-slate-700">
+          <span
+            class="inline-flex items-center gap-1.5 bg-white px-3.5 py-1.5 rounded-full border border-slate-200/90 shadow-sm">
+            <i class="fa-solid fa-layer-group text-teal-600"></i> 10 Core Divisions
+          </span>
+          <span
+            class="inline-flex items-center gap-1.5 bg-white px-3.5 py-1.5 rounded-full border border-slate-200/90 shadow-sm">
+            <i class="fa-solid fa-certificate text-amber-500"></i> ISO 9001:2015 Certified
+          </span>
+          <span
+            class="inline-flex items-center gap-1.5 bg-white px-3.5 py-1.5 rounded-full border border-slate-200/90 shadow-sm">
+            <i class="fa-solid fa-fire-shield text-red-500"></i> IS 3614 / EN 1634 (Up to 240 Mins Fire Retardant)
+          </span>
+          <span
+            class="inline-flex items-center gap-1.5 bg-white px-3.5 py-1.5 rounded-full border border-slate-200/90 shadow-sm">
+            <i class="fa-solid fa-industry text-teal-600"></i> Central Indore Manufacturing Plant
+          </span>
+          <span
+            class="inline-flex items-center gap-1.5 bg-white px-3.5 py-1.5 rounded-full border border-slate-200/90 shadow-sm">
+            <i class="fa-solid fa-truck-fast text-teal-600"></i> Pan-India Turnkey Delivery & Erection
+          </span>
+          <span
+            class="inline-flex items-center gap-1.5 bg-white px-3.5 py-1.5 rounded-full border border-slate-200/90 shadow-sm">
+            <i class="fa-solid fa-microchip text-amber-600"></i> Micron CNC Precision & In-House Tooling
+          </span>
+        </div> -->
+
+        <!-- Official Domain Reference Strip -->
+        <div
+          class="mt-5 inline-flex flex-wrap items-center justify-center gap-4 bg-slate-100/80 border border-slate-200/90 px-5 py-2.5 rounded-2xl text-xs text-slate-600 shadow-2xs">
+          <div class="flex items-center gap-1.5 font-medium">
+            <span class="text-slate-400">Official Portal:</span>
+            <a href="https://metalplusindia.com/" target="_blank"
+              class="text-teal-700 font-extrabold hover:text-amber-600 hover:underline inline-flex items-center gap-1 transition">
+              <span>metalplusindia.com</span> <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+            </a>
+          </div>
+          <span class="hidden sm:inline text-slate-300">|</span>
+          <div class="flex items-center gap-1.5">
+            <i class="fa-solid fa-location-dot text-teal-600"></i>
+            <span>Indore, Madhya Pradesh, India</span>
+          </div>
+          <span class="hidden sm:inline text-slate-300">|</span>
+          <div class="flex items-center gap-1.5">
+            <i class="fa-solid fa-phone text-amber-500"></i>
+            <a href="tel:+919302455550" class="font-bold hover:text-teal-700 transition">+91 93024 55550</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4-Pillar Capability Highlight Ribbon -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-14">
+        <div
+          class="bg-white/90 backdrop-blur-sm p-4 rounded-2xl border border-slate-200/80 shadow-[0_4px_20px_rgba(0,0,0,0.03)] hover:border-teal-500/50 hover:shadow-md transition group">
+          <div class="flex items-center gap-3.5">
+            <div
+              class="w-10 h-10 rounded-xl bg-teal-50 text-teal-700 border border-teal-200/60 flex items-center justify-center text-lg group-hover:scale-110 transition-transform">
+              <i class="fa-solid fa-gears"></i>
+            </div>
+            <div>
+              <div class="text-xs font-black text-slate-900 group-hover:text-teal-700 transition-colors">CNC Stamping &
+                Forming</div>
+              <div class="text-[11px] text-slate-500 mt-0.5">Heavy gauge sheet profiling</div>
+            </div>
+          </div>
+        </div>
+
+        <div
+          class="bg-white/90 backdrop-blur-sm p-4 rounded-2xl border border-slate-200/80 shadow-[0_4px_20px_rgba(0,0,0,0.03)] hover:border-teal-500/50 hover:shadow-md transition group">
+          <div class="flex items-center gap-3.5">
+            <div
+              class="w-10 h-10 rounded-xl bg-red-50 text-red-600 border border-red-200/60 flex items-center justify-center text-lg group-hover:scale-110 transition-transform">
+              <i class="fa-solid fa-fire-extinguisher"></i>
+            </div>
+            <div>
+              <div class="text-xs font-black text-slate-900 group-hover:text-red-600 transition-colors">Up to 240 Mins
+                Fire Rated</div>
+              <div class="text-[11px] text-slate-500 mt-0.5">Certified life-safety barrier doors</div>
+            </div>
+          </div>
+        </div>
+
+        <div
+          class="bg-white/90 backdrop-blur-sm p-4 rounded-2xl border border-slate-200/80 shadow-[0_4px_20px_rgba(0,0,0,0.03)] hover:border-teal-500/50 hover:shadow-md transition group">
+          <div class="flex items-center gap-3.5">
+            <div
+              class="w-10 h-10 rounded-xl bg-amber-50 text-amber-600 border border-amber-200/60 flex items-center justify-center text-lg group-hover:scale-110 transition-transform">
+              <i class="fa-solid fa-bolt"></i>
+            </div>
+            <div>
+              <div class="text-xs font-black text-slate-900 group-hover:text-amber-600 transition-colors">Motorized
+                Automation</div>
+              <div class="text-[11px] text-slate-500 mt-0.5">High-torque 0.2 m/s smart drives</div>
+            </div>
+          </div>
+        </div>
+
+        <div
+          class="bg-white/90 backdrop-blur-sm p-4 rounded-2xl border border-slate-200/80 shadow-[0_4px_20px_rgba(0,0,0,0.03)] hover:border-teal-500/50 hover:shadow-md transition group">
+          <div class="flex items-center gap-3.5">
+            <div
+              class="w-10 h-10 rounded-xl bg-cyan-50 text-cyan-700 border border-cyan-200/60 flex items-center justify-center text-lg group-hover:scale-110 transition-transform">
+              <i class="fa-solid fa-database"></i>
+            </div>
+            <div>
+              <div class="text-xs font-black text-slate-900 group-hover:text-cyan-700 transition-colors">ASME & IS
+                Tanks/Piping</div>
+              <div class="text-[11px] text-slate-500 mt-0.5">Hydrostatic test certified vessels</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Category Filter Tabs (Sleek Segmented Pill Control) -->
+      <div class="flex items-center justify-center mb-12">
+        <div
+          class="inline-flex flex-wrap items-center justify-center p-1.5 bg-slate-200/90 border border-slate-300 rounded-2xl shadow-inner gap-1.5 backdrop-blur-sm max-w-full">
+          <button onclick="filterServices('all')" id="filter-btn-all"
+            class="service-filter-btn px-4 py-2.5 text-xs font-extrabold rounded-xl bg-slate-950 text-white shadow-md transition flex items-center gap-2">
+            <i class="fa-solid fa-shapes text-teal-400"></i> <span>All Divisions</span> <span
+              class="bg-slate-800 text-teal-300 px-2 py-0.5 rounded-full text-[10px] font-mono">10</span>
+          </button>
+          <button onclick="filterServices('doors')" id="filter-btn-doors"
+            class="service-filter-btn px-4 py-2.5 text-xs font-bold rounded-xl text-slate-700 hover:text-slate-950 hover:bg-white/80 transition flex items-center gap-2">
+            <i class="fa-solid fa-door-open text-teal-600"></i> <span>Gates & Doors</span> <span
+              class="bg-slate-300/80 text-slate-800 px-2 py-0.5 rounded-full text-[10px] font-mono">5</span>
+          </button>
+          <button onclick="filterServices('shutters')" id="filter-btn-shutters"
+            class="service-filter-btn px-4 py-2.5 text-xs font-bold rounded-xl text-slate-700 hover:text-slate-950 hover:bg-white/80 transition flex items-center gap-2">
+            <i class="fa-solid fa-warehouse text-teal-600"></i> <span>Rolling Shutters</span> <span
+              class="bg-slate-300/80 text-slate-800 px-2 py-0.5 rounded-full text-[10px] font-mono">1</span>
+          </button>
+          <button onclick="filterServices('fire')" id="filter-btn-fire"
+            class="service-filter-btn px-4 py-2.5 text-xs font-bold rounded-xl text-slate-700 hover:text-slate-950 hover:bg-white/80 transition flex items-center gap-2">
+            <i class="fa-solid fa-fire-extinguisher text-red-500"></i> <span>Fire Protection</span> <span
+              class="bg-slate-300/80 text-slate-800 px-2 py-0.5 rounded-full text-[10px] font-mono">1</span>
+          </button>
+          <button onclick="filterServices('tanks')" id="filter-btn-tanks"
+            class="service-filter-btn px-4 py-2.5 text-xs font-bold rounded-xl text-slate-700 hover:text-slate-950 hover:bg-white/80 transition flex items-center gap-2">
+            <i class="fa-solid fa-database text-teal-600"></i> <span>Tanks & Piping</span> <span
+              class="bg-slate-300/80 text-slate-800 px-2 py-0.5 rounded-full text-[10px] font-mono">2</span>
+          </button>
+          <button onclick="filterServices('bolts')" id="filter-btn-bolts"
+            class="service-filter-btn px-4 py-2.5 text-xs font-bold rounded-xl text-slate-700 hover:text-slate-950 hover:bg-white/80 transition flex items-center gap-2">
+            <i class="fa-solid fa-screwdriver-wrench text-amber-600"></i> <span>Foundation Bolts</span> <span
+              class="bg-slate-300/80 text-slate-800 px-2 py-0.5 rounded-full text-[10px] font-mono">1</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Services Grid (10 Official Services from metalplusindia.com) -->
+      <div id="services-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+
+        <!-- Service 1: Fire Fighting Solutions -->
+        <div
+          class="service-card group bg-white rounded-3xl overflow-hidden border border-slate-200/90 hover:border-red-500/60 shadow-[0_4px_25px_rgba(15,23,42,0.06)] hover:shadow-[0_25px_50px_rgba(239,68,68,0.12)] hover:-translate-y-2 transition-all duration-500 flex flex-col relative"
+          data-category="fire">
+          <div class="h-1.5 w-full bg-gradient-to-r from-red-600 via-amber-500 to-red-600 opacity-90"></div>
+          <div class="h-64 relative overflow-hidden bg-slate-950">
+            <img
+              src="https://i0.wp.com/metalplusindia.com/wp-content/uploads/2024/03/fire-fighting.jpg?fit=740%2C493&ssl=1"
+              alt="Fire Fighting Solutions"
+              class="w-full h-full object-cover group-hover:scale-108 transition-transform duration-700 ease-out">
+            <div
+              class="absolute inset-0 bg-gradient-to-t from-slate-950/95 via-slate-950/30 to-transparent pointer-events-none">
+            </div>
+
+            <div class="absolute top-4 left-4">
+              <span
+                class="bg-red-600/95 backdrop-blur-md text-white text-[11px] font-extrabold px-3 py-1 rounded-full shadow-lg uppercase tracking-wider flex items-center gap-1.5">
+                <i class="fa-solid fa-fire-shield"></i> Fire Protection
+              </span>
+            </div>
+            <div class="absolute top-4 right-4">
+              <span
+                class="bg-slate-950/80 backdrop-blur-md border border-white/20 text-white text-[11px] font-bold px-2.5 py-1 rounded-full shadow">
+                ISO 9001:2015
+              </span>
+            </div>
+            <div
+              class="absolute bottom-3 left-4 right-4 flex items-center justify-between text-xs font-semibold text-amber-300 drop-shadow">
+              <span>Turnkey Fire Fitting Systems</span>
+              <span class="text-white/80 text-[10px] font-mono">LOT / FM200</span>
+            </div>
+          </div>
+          <div class="p-7 flex-1 flex flex-col justify-between">
+            <div>
+              <div
+                class="flex items-center justify-between text-[11px] font-mono font-bold tracking-widest text-slate-400 uppercase">
+                <span class="text-teal-700 font-extrabold">Division 01 / 10</span>
+                <span class="text-red-700 bg-red-50 border border-red-200/60 px-2 py-0.5 rounded font-sans">High Hazard
+                  Safety</span>
+              </div>
+              <h3 id="p1-title"
+                class="text-xl font-black text-slate-950 group-hover:text-red-600 transition-colors mt-2 tracking-tight">
+                Fire Fighting Solutions</h3>
+              <p id="p1-desc" class="text-slate-600 text-xs sm:text-sm mt-3 leading-relaxed">
+                Active industrial fire fitting systems, automated Gas Suppression Systems, and certified Gas Bank LOT
+                Systems engineered for high-risk manufacturing plants, warehousing, and commercial towers.
+              </p>
+
+              <!-- Technical Specs Matrix -->
+              <div
+                class="mt-4 p-3 bg-slate-50 rounded-xl border border-slate-200/80 text-[11px] grid grid-cols-2 gap-2 text-slate-700">
+                <div><span class="text-slate-400 font-mono block text-[10px] uppercase">Suppression</span> CO2, FM200 &
+                  Gas LOT</div>
+                <div><span class="text-slate-400 font-mono block text-[10px] uppercase">Compliance</span> NFPA & NBC
+                  Norms</div>
+              </div>
+
+              <!-- Feature Chips -->
+              <div class="mt-3.5 flex flex-wrap gap-1.5">
+                <span
+                  class="inline-flex items-center gap-1 bg-white text-slate-800 text-[11px] font-semibold px-2.5 py-1 rounded-lg border border-slate-200 shadow-2xs">
+                  <i class="fa-solid fa-circle-check text-emerald-600 text-[10px]"></i> Gas Suppression
+                </span>
+                <span
+                  class="inline-flex items-center gap-1 bg-white text-slate-800 text-[11px] font-semibold px-2.5 py-1 rounded-lg border border-slate-200 shadow-2xs">
+                  <i class="fa-solid fa-circle-check text-emerald-600 text-[10px]"></i> Gas Bank LOT
+                </span>
+                <span
+                  class="inline-flex items-center gap-1 bg-white text-slate-800 text-[11px] font-semibold px-2.5 py-1 rounded-lg border border-slate-200 shadow-2xs">
+                  <i class="fa-solid fa-circle-check text-emerald-600 text-[10px]"></i> Turnkey Setup
+                </span>
+              </div>
+            </div>
+
+            <div class="mt-6 pt-5 border-t border-slate-100 flex items-center justify-between gap-2">
+              <a href="https://metalplusindia.com/fire-fighting/" target="_blank"
+                class="inline-flex items-center gap-1.5 text-xs font-extrabold text-teal-700 hover:text-amber-600 transition uppercase tracking-wider group-hover:translate-x-1 duration-200">
+                <span>View Specs</span> <i class="fa-solid fa-arrow-right text-[10px]"></i>
+              </a>
+              <button onclick="openRfqModal('Fire Fighting Solutions')"
+                class="bg-slate-950 hover:bg-teal-700 text-white font-bold text-xs px-4 py-2 rounded-xl transition duration-200 shadow-sm flex items-center gap-1.5">
+                <span>Quick RFQ</span> <i class="fa-solid fa-paper-plane text-[10px]"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Service 2: Rolling Shutters -->
+        <div
+          class="service-card group bg-white rounded-3xl overflow-hidden border border-slate-200/90 hover:border-teal-500/60 shadow-[0_4px_25px_rgba(15,23,42,0.06)] hover:shadow-[0_25px_50px_rgba(20,184,166,0.12)] hover:-translate-y-2 transition-all duration-500 flex flex-col relative"
+          data-category="shutters">
+          <div class="h-1.5 w-full bg-gradient-to-r from-teal-600 via-amber-400 to-teal-600 opacity-90"></div>
+          <div class="h-64 relative overflow-hidden bg-slate-950">
+            <img
+              src="https://i0.wp.com/metalplusindia.com/wp-content/uploads/2024/03/Rolling-Shutter-1.jpg?fit=768%2C576&ssl=1"
+              alt="Rolling Shutters"
+              class="w-full h-full object-cover group-hover:scale-108 transition-transform duration-700 ease-out">
+            <div
+              class="absolute inset-0 bg-gradient-to-t from-slate-950/95 via-slate-950/30 to-transparent pointer-events-none">
+            </div>
+
+            <div class="absolute top-4 left-4">
+              <span
+                class="bg-teal-700/95 backdrop-blur-md text-white text-[11px] font-extrabold px-3 py-1 rounded-full shadow-lg uppercase tracking-wider flex items-center gap-1.5">
+                <i class="fa-solid fa-warehouse"></i> Industrial Shutters
+              </span>
+            </div>
+            <div class="absolute top-4 right-4">
+              <span
+                class="bg-slate-950/80 backdrop-blur-md border border-white/20 text-white text-[11px] font-bold px-2.5 py-1 rounded-full shadow">
+                Heavy Gauge Steel
+              </span>
+            </div>
+            <div
+              class="absolute bottom-3 left-4 right-4 flex items-center justify-between text-xs font-semibold text-teal-300 drop-shadow">
+              <span>Motorized & Manual Heavy Shutters</span>
+              <span class="text-white/80 text-[10px] font-mono">Wind Resistant</span>
+            </div>
+          </div>
+          <div class="p-7 flex-1 flex flex-col justify-between">
+            <div>
+              <div
+                class="flex items-center justify-between text-[11px] font-mono font-bold tracking-widest text-slate-400 uppercase">
+                <span class="text-teal-700 font-extrabold">Division 02 / 10</span>
+                <span class="text-teal-700 bg-teal-50 border border-teal-200/60 px-2 py-0.5 rounded font-sans">High
+                  Security</span>
+              </div>
+              <h3 id="p2-title"
+                class="text-xl font-black text-slate-950 group-hover:text-teal-700 transition-colors mt-2 tracking-tight">
+                Industrial Rolling Shutters</h3>
+              <p id="p2-desc" class="text-slate-600 text-xs sm:text-sm mt-3 leading-relaxed">
+                Custom-crafted rolling shutters engineered for high security, smooth automated operation, and extreme
+                resistance to harsh industrial wear, weathering, and wind loads.
+              </p>
+
+              <!-- Technical Specs Matrix -->
+              <div
+                class="mt-4 p-3 bg-slate-50 rounded-xl border border-slate-200/80 text-[11px] grid grid-cols-2 gap-2 text-slate-700">
+                <div><span class="text-slate-400 font-mono block text-[10px] uppercase">Steel Profile</span> CRCA /
+                  Galvanized GI</div>
+                <div><span class="text-slate-400 font-mono block text-[10px] uppercase">Drive</span> Motorized
+                  High-Torque / Gear</div>
+              </div>
+
+              <!-- Feature Chips -->
+              <div class="mt-3.5 flex flex-wrap gap-1.5">
+                <span
+                  class="inline-flex items-center gap-1 bg-white text-slate-800 text-[11px] font-semibold px-2.5 py-1 rounded-lg border border-slate-200 shadow-2xs">
+                  <i class="fa-solid fa-circle-check text-emerald-600 text-[10px]"></i> Motorized Drives
+                </span>
+                <span
+                  class="inline-flex items-center gap-1 bg-white text-slate-800 text-[11px] font-semibold px-2.5 py-1 rounded-lg border border-slate-200 shadow-2xs">
+                  <i class="fa-solid fa-circle-check text-emerald-600 text-[10px]"></i> Storm-Resistant
+                </span>
+                <span
+                  class="inline-flex items-center gap-1 bg-white text-slate-800 text-[11px] font-semibold px-2.5 py-1 rounded-lg border border-slate-200 shadow-2xs">
+                  <i class="fa-solid fa-circle-check text-emerald-600 text-[10px]"></i> Interlocking Slats
+                </span>
+              </div>
+            </div>
+
+            <div class="mt-6 pt-5 border-t border-slate-100 flex items-center justify-between gap-2">
+              <a href="https://metalplusindia.com/rolling-shutters/" target="_blank"
+                class="inline-flex items-center gap-1.5 text-xs font-extrabold text-teal-700 hover:text-amber-600 transition uppercase tracking-wider group-hover:translate-x-1 duration-200">
+                <span>View Specs</span> <i class="fa-solid fa-arrow-right text-[10px]"></i>
+              </a>
+              <button onclick="openRfqModal('Industrial Rolling Shutters')"
+                class="bg-slate-950 hover:bg-teal-700 text-white font-bold text-xs px-4 py-2 rounded-xl transition duration-200 shadow-sm flex items-center gap-1.5">
+                <span>Quick RFQ</span> <i class="fa-solid fa-paper-plane text-[10px]"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Service 3: Sliding Gates -->
+        <div
+          class="service-card group bg-white rounded-3xl overflow-hidden border border-slate-200/90 hover:border-teal-500/60 shadow-[0_4px_25px_rgba(15,23,42,0.06)] hover:shadow-[0_25px_50px_rgba(20,184,166,0.12)] hover:-translate-y-2 transition-all duration-500 flex flex-col relative"
+          data-category="doors">
+          <div class="h-1.5 w-full bg-gradient-to-r from-teal-600 via-amber-400 to-teal-600 opacity-90"></div>
+          <div class="h-64 relative overflow-hidden bg-slate-950">
+            <img
+              src="https://i0.wp.com/metalplusindia.com/wp-content/uploads/2024/03/Sliding-Door-1.jpg?fit=768%2C485&ssl=1"
+              alt="Sliding Gates"
+              class="w-full h-full object-cover group-hover:scale-108 transition-transform duration-700 ease-out">
+            <div
+              class="absolute inset-0 bg-gradient-to-t from-slate-950/95 via-slate-950/30 to-transparent pointer-events-none">
+            </div>
+
+            <div class="absolute top-4 left-4">
+              <span
+                class="bg-teal-800/95 backdrop-blur-md text-white text-[11px] font-extrabold px-3 py-1 rounded-full shadow-lg uppercase tracking-wider flex items-center gap-1.5">
+                <i class="fa-solid fa-door-open"></i> Automated Gates
+              </span>
+            </div>
+            <div class="absolute top-4 right-4">
+              <span
+                class="bg-slate-950/80 backdrop-blur-md border border-white/20 text-white text-[11px] font-bold px-2.5 py-1 rounded-full shadow">
+                0.16 – 0.2 m/s
+              </span>
+            </div>
+            <div
+              class="absolute bottom-3 left-4 right-4 flex items-center justify-between text-xs font-semibold text-teal-300 drop-shadow">
+              <span>Cantilever & Ground Track Systems</span>
+              <span class="text-white/80 text-[10px] font-mono">Obstacle Sensor</span>
+            </div>
+          </div>
+          <div class="p-7 flex-1 flex flex-col justify-between">
+            <div>
+              <div
+                class="flex items-center justify-between text-[11px] font-mono font-bold tracking-widest text-slate-400 uppercase">
+                <span class="text-teal-700 font-extrabold">Division 03 / 10</span>
+                <span class="text-teal-700 bg-teal-50 border border-teal-200/60 px-2 py-0.5 rounded font-sans">High
+                  Speed Gate</span>
+              </div>
+              <h3 id="p3-title"
+                class="text-xl font-black text-slate-950 group-hover:text-teal-700 transition-colors mt-2 tracking-tight">
+                Automated Sliding Gates</h3>
+              <p id="p3-desc" class="text-slate-600 text-xs sm:text-sm mt-3 leading-relaxed">
+                High-torque automated sliding gates designed for massive factory entrances. Integrated remote controls,
+                optical obstacle detection, and smooth cantilever motion.
+              </p>
+
+              <!-- Technical Specs Matrix -->
+              <div
+                class="mt-4 p-3 bg-slate-50 rounded-xl border border-slate-200/80 text-[11px] grid grid-cols-2 gap-2 text-slate-700">
+                <div><span class="text-slate-400 font-mono block text-[10px] uppercase">Speed</span> 0.16 to 0.20 m/s
+                </div>
+                <div><span class="text-slate-400 font-mono block text-[10px] uppercase">Control</span> Wireless Remote &
+                  RFID</div>
+              </div>
+
+              <!-- Feature Chips -->
+              <div class="mt-3.5 flex flex-wrap gap-1.5">
+                <span
+                  class="inline-flex items-center gap-1 bg-white text-slate-800 text-[11px] font-semibold px-2.5 py-1 rounded-lg border border-slate-200 shadow-2xs">
+                  <i class="fa-solid fa-circle-check text-emerald-600 text-[10px]"></i> 0.2 m/s Motion
+                </span>
+                <span
+                  class="inline-flex items-center gap-1 bg-white text-slate-800 text-[11px] font-semibold px-2.5 py-1 rounded-lg border border-slate-200 shadow-2xs">
+                  <i class="fa-solid fa-circle-check text-emerald-600 text-[10px]"></i> Remote Control
+                </span>
+                <span
+                  class="inline-flex items-center gap-1 bg-white text-slate-800 text-[11px] font-semibold px-2.5 py-1 rounded-lg border border-slate-200 shadow-2xs">
+                  <i class="fa-solid fa-circle-check text-emerald-600 text-[10px]"></i> Cantilever Track
+                </span>
+              </div>
+            </div>
+
+            <div class="mt-6 pt-5 border-t border-slate-100 flex items-center justify-between gap-2">
+              <a href="https://metalplusindia.com/sliding-gates/" target="_blank"
+                class="inline-flex items-center gap-1.5 text-xs font-extrabold text-teal-700 hover:text-amber-600 transition uppercase tracking-wider group-hover:translate-x-1 duration-200">
+                <span>View Specs</span> <i class="fa-solid fa-arrow-right text-[10px]"></i>
+              </a>
+              <button onclick="openRfqModal('Automated Sliding Gates')"
+                class="bg-slate-950 hover:bg-teal-700 text-white font-bold text-xs px-4 py-2 rounded-xl transition duration-200 shadow-sm flex items-center gap-1.5">
+                <span>Quick RFQ</span> <i class="fa-solid fa-paper-plane text-[10px]"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Service 4: Flexible & Visibility Doors -->
+        <div
+          class="service-card group bg-white rounded-3xl overflow-hidden border border-slate-200/90 hover:border-teal-500/60 shadow-[0_4px_25px_rgba(15,23,42,0.06)] hover:shadow-[0_25px_50px_rgba(20,184,166,0.12)] hover:-translate-y-2 transition-all duration-500 flex flex-col relative"
+          data-category="doors">
+          <div class="h-1.5 w-full bg-gradient-to-r from-teal-600 via-amber-400 to-teal-600 opacity-90"></div>
+          <div class="h-64 relative overflow-hidden bg-slate-950">
+            <img
+              src="https://i0.wp.com/metalplusindia.com/wp-content/uploads/2024/03/Rollup-Door.jpg?fit=768%2C768&ssl=1"
+              alt="Flexible & Visibility Doors"
+              class="w-full h-full object-cover group-hover:scale-108 transition-transform duration-700 ease-out">
+            <div
+              class="absolute inset-0 bg-gradient-to-t from-slate-950/95 via-slate-950/30 to-transparent pointer-events-none">
+            </div>
+
+            <div class="absolute top-4 left-4">
+              <span
+                class="bg-teal-800/95 backdrop-blur-md text-white text-[11px] font-extrabold px-3 py-1 rounded-full shadow-lg uppercase tracking-wider flex items-center gap-1.5">
+                <i class="fa-solid fa-eye"></i> Visibility Doors
+              </span>
+            </div>
+            <div class="absolute top-4 right-4">
+              <span
+                class="bg-slate-950/80 backdrop-blur-md border border-white/20 text-white text-[11px] font-bold px-2.5 py-1 rounded-full shadow">
+                Space Efficient
+              </span>
+            </div>
+            <div
+              class="absolute bottom-3 left-4 right-4 flex items-center justify-between text-xs font-semibold text-teal-300 drop-shadow">
+              <span>Rapid Rollup with Transparent Windows</span>
+              <span class="text-white/80 text-[10px] font-mono">Dust Proof</span>
+            </div>
+          </div>
+          <div class="p-7 flex-1 flex flex-col justify-between">
+            <div>
+              <div
+                class="flex items-center justify-between text-[11px] font-mono font-bold tracking-widest text-slate-400 uppercase">
+                <span class="text-teal-700 font-extrabold">Division 04 / 10</span>
+                <span class="text-teal-700 bg-teal-50 border border-teal-200/60 px-2 py-0.5 rounded font-sans">Fast
+                  Cycle</span>
+              </div>
+              <h3
+                class="text-xl font-black text-slate-950 group-hover:text-teal-700 transition-colors mt-2 tracking-tight">
+                Flexible & Visibility Doors</h3>
+              <p class="text-slate-600 text-xs sm:text-sm mt-3 leading-relaxed">
+                Space-efficient roll-up doors meticulously built for tight factory corridors. Includes transparent
+                vision panels for safety and high-speed automatic resetting.
+              </p>
+
+              <!-- Technical Specs Matrix -->
+              <div
+                class="mt-4 p-3 bg-slate-50 rounded-xl border border-slate-200/80 text-[11px] grid grid-cols-2 gap-2 text-slate-700">
+                <div><span class="text-slate-400 font-mono block text-[10px] uppercase">Curtain</span> High-Durability
+                  PVC Window</div>
+                <div><span class="text-slate-400 font-mono block text-[10px] uppercase">Cycle</span> High-Frequency
+                  Rapid Operation</div>
+              </div>
+
+              <!-- Feature Chips -->
+              <div class="mt-3.5 flex flex-wrap gap-1.5">
+                <span
+                  class="inline-flex items-center gap-1 bg-white text-slate-800 text-[11px] font-semibold px-2.5 py-1 rounded-lg border border-slate-200 shadow-2xs">
+                  <i class="fa-solid fa-circle-check text-emerald-600 text-[10px]"></i> Clear PVC Panels
+                </span>
+                <span
+                  class="inline-flex items-center gap-1 bg-white text-slate-800 text-[11px] font-semibold px-2.5 py-1 rounded-lg border border-slate-200 shadow-2xs">
+                  <i class="fa-solid fa-circle-check text-emerald-600 text-[10px]"></i> Thermal Isolation
+                </span>
+                <span
+                  class="inline-flex items-center gap-1 bg-white text-slate-800 text-[11px] font-semibold px-2.5 py-1 rounded-lg border border-slate-200 shadow-2xs">
+                  <i class="fa-solid fa-circle-check text-emerald-600 text-[10px]"></i> Self-Realigning
+                </span>
+              </div>
+            </div>
+
+            <div class="mt-6 pt-5 border-t border-slate-100 flex items-center justify-between gap-2">
+              <a href="https://metalplusindia.com/flexible-visibility-doors/" target="_blank"
+                class="inline-flex items-center gap-1.5 text-xs font-extrabold text-teal-700 hover:text-amber-600 transition uppercase tracking-wider group-hover:translate-x-1 duration-200">
+                <span>View Specs</span> <i class="fa-solid fa-arrow-right text-[10px]"></i>
+              </a>
+              <button onclick="openRfqModal('Flexible & Visibility Doors')"
+                class="bg-slate-950 hover:bg-teal-700 text-white font-bold text-xs px-4 py-2 rounded-xl transition duration-200 shadow-sm flex items-center gap-1.5">
+                <span>Quick RFQ</span> <i class="fa-solid fa-paper-plane text-[10px]"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Service 5: Fire Rated Doors -->
+        <div
+          class="service-card group bg-white rounded-3xl overflow-hidden border border-slate-200/90 hover:border-red-500/60 shadow-[0_4px_25px_rgba(15,23,42,0.06)] hover:shadow-[0_25px_50px_rgba(239,68,68,0.12)] hover:-translate-y-2 transition-all duration-500 flex flex-col relative"
+          data-category="doors">
+          <div class="h-1.5 w-full bg-gradient-to-r from-red-600 via-amber-400 to-red-600 opacity-90"></div>
+          <div class="h-64 relative overflow-hidden bg-slate-950">
+            <img
+              src="https://i0.wp.com/metalplusindia.com/wp-content/uploads/2024/03/fire-rated-doors.jpg?fit=314%2C350&ssl=1"
+              alt="Fire Rated Doors"
+              class="w-full h-full object-cover group-hover:scale-108 transition-transform duration-700 ease-out">
+            <div
+              class="absolute inset-0 bg-gradient-to-t from-slate-950/95 via-slate-950/30 to-transparent pointer-events-none">
+            </div>
+
+            <div class="absolute top-4 left-4">
+              <span
+                class="bg-red-600/95 backdrop-blur-md text-white text-[11px] font-extrabold px-3 py-1 rounded-full shadow-lg uppercase tracking-wider flex items-center gap-1.5">
+                <i class="fa-solid fa-shield-halved"></i> Certified Fire Door
+              </span>
+            </div>
+            <div class="absolute top-4 right-4">
+              <span
+                class="bg-slate-950/80 backdrop-blur-md border border-white/20 text-white text-[11px] font-bold px-2.5 py-1 rounded-full shadow">
+                Up to 240 Mins
+              </span>
+            </div>
+            <div
+              class="absolute bottom-3 left-4 right-4 flex items-center justify-between text-xs font-semibold text-amber-300 drop-shadow">
+              <span>Panic Hardware & Intumescent Seal</span>
+              <span class="text-white/80 text-[10px] font-mono">IS 3614 / EN 1634</span>
+            </div>
+          </div>
+          <div class="p-7 flex-1 flex flex-col justify-between">
+            <div>
+              <div
+                class="flex items-center justify-between text-[11px] font-mono font-bold tracking-widest text-slate-400 uppercase">
+                <span class="text-teal-700 font-extrabold">Division 05 / 10</span>
+                <span class="text-red-700 bg-red-50 border border-red-200/60 px-2 py-0.5 rounded font-sans">Life Safety
+                  Tested</span>
+              </div>
+              <h3
+                class="text-xl font-black text-slate-950 group-hover:text-red-600 transition-colors mt-2 tracking-tight">
+                Certified Fire Rated Doors</h3>
+              <p class="text-slate-600 text-xs sm:text-sm mt-3 leading-relaxed">
+                Certified fire containment steel doors engineered to withstand 60 to 240 minutes of intense fire
+                exposure. Fitted with certified panic exit push bars and vision glass.
+              </p>
+
+              <!-- Technical Specs Matrix -->
+              <div
+                class="mt-4 p-3 bg-slate-50 rounded-xl border border-slate-200/80 text-[11px] grid grid-cols-2 gap-2 text-slate-700">
+                <div><span class="text-slate-400 font-mono block text-[10px] uppercase">Fire Rating</span> 60, 120 & 240
+                  Minutes</div>
+                <div><span class="text-slate-400 font-mono block text-[10px] uppercase">Core</span> Mineral Rockwool /
+                  Honeycomb</div>
+              </div>
+
+              <!-- Feature Chips -->
+              <div class="mt-3.5 flex flex-wrap gap-1.5">
+                <span
+                  class="inline-flex items-center gap-1 bg-white text-slate-800 text-[11px] font-semibold px-2.5 py-1 rounded-lg border border-slate-200 shadow-2xs">
+                  <i class="fa-solid fa-circle-check text-emerald-600 text-[10px]"></i> 120/240 Min Tested
+                </span>
+                <span
+                  class="inline-flex items-center gap-1 bg-white text-slate-800 text-[11px] font-semibold px-2.5 py-1 rounded-lg border border-slate-200 shadow-2xs">
+                  <i class="fa-solid fa-circle-check text-emerald-600 text-[10px]"></i> Panic Exit Bars
+                </span>
+                <span
+                  class="inline-flex items-center gap-1 bg-white text-slate-800 text-[11px] font-semibold px-2.5 py-1 rounded-lg border border-slate-200 shadow-2xs">
+                  <i class="fa-solid fa-circle-check text-emerald-600 text-[10px]"></i> Smoke Gaskets
+                </span>
+              </div>
+            </div>
+
+            <div class="mt-6 pt-5 border-t border-slate-100 flex items-center justify-between gap-2">
+              <a href="https://metalplusindia.com/fire-doors/" target="_blank"
+                class="inline-flex items-center gap-1.5 text-xs font-extrabold text-teal-700 hover:text-amber-600 transition uppercase tracking-wider group-hover:translate-x-1 duration-200">
+                <span>View Specs</span> <i class="fa-solid fa-arrow-right text-[10px]"></i>
+              </a>
+              <button onclick="openRfqModal('Fire Rated Doors (Up to 240 Mins)')"
+                class="bg-slate-950 hover:bg-teal-700 text-white font-bold text-xs px-4 py-2 rounded-xl transition duration-200 shadow-sm flex items-center gap-1.5">
+                <span>Quick RFQ</span> <i class="fa-solid fa-paper-plane text-[10px]"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Service 6: Scientific & Clean Room Doors -->
+        <div
+          class="service-card group bg-white rounded-3xl overflow-hidden border border-slate-200/90 hover:border-teal-500/60 shadow-[0_4px_25px_rgba(15,23,42,0.06)] hover:shadow-[0_25px_50px_rgba(20,184,166,0.12)] hover:-translate-y-2 transition-all duration-500 flex flex-col relative"
+          data-category="doors">
+          <div class="h-1.5 w-full bg-gradient-to-r from-teal-600 via-amber-400 to-teal-600 opacity-90"></div>
+          <div class="h-64 relative overflow-hidden bg-slate-950">
+            <img
+              src="https://i0.wp.com/metalplusindia.com/wp-content/uploads/2024/03/Scientific-Door.jpg?fit=684%2C1024&ssl=1"
+              alt="Scientific & Clean Room Doors"
+              class="w-full h-full object-cover group-hover:scale-108 transition-transform duration-700 ease-out">
+            <div
+              class="absolute inset-0 bg-gradient-to-t from-slate-950/95 via-slate-950/30 to-transparent pointer-events-none">
+            </div>
+
+            <div class="absolute top-4 left-4">
+              <span
+                class="bg-teal-700/95 backdrop-blur-md text-white text-[11px] font-extrabold px-3 py-1 rounded-full shadow-lg uppercase tracking-wider flex items-center gap-1.5">
+                <i class="fa-solid fa-shield-virus"></i> Clean Room
+              </span>
+            </div>
+            <div class="absolute top-4 right-4">
+              <span
+                class="bg-slate-950/80 backdrop-blur-md border border-white/20 text-white text-[11px] font-bold px-2.5 py-1 rounded-full shadow">
+                Pharma Grade
+              </span>
+            </div>
+            <div
+              class="absolute bottom-3 left-4 right-4 flex items-center justify-between text-xs font-semibold text-teal-300 drop-shadow">
+              <span>Airtight Drop Seal & Zero Dust Retention</span>
+              <span class="text-white/80 text-[10px] font-mono">Sanitary Flush</span>
+            </div>
+          </div>
+          <div class="p-7 flex-1 flex flex-col justify-between">
+            <div>
+              <div
+                class="flex items-center justify-between text-[11px] font-mono font-bold tracking-widest text-slate-400 uppercase">
+                <span class="text-teal-700 font-extrabold">Division 06 / 10</span>
+                <span class="text-teal-700 bg-teal-50 border border-teal-200/60 px-2 py-0.5 rounded font-sans">GMP
+                  Compliant</span>
+              </div>
+              <h3
+                class="text-xl font-black text-slate-950 group-hover:text-teal-700 transition-colors mt-2 tracking-tight">
+                Scientific & Clean Room Doors</h3>
+              <p class="text-slate-600 text-xs sm:text-sm mt-3 leading-relaxed">
+                Groundbreaking hygiene and airtight containment standards for pharma facilities, micro-electronics, and
+                surgical labs. Built completely flush with zero dust-trapping grooves.
+              </p>
+
+              <!-- Technical Specs Matrix -->
+              <div
+                class="mt-4 p-3 bg-slate-50 rounded-xl border border-slate-200/80 text-[11px] grid grid-cols-2 gap-2 text-slate-700">
+                <div><span class="text-slate-400 font-mono block text-[10px] uppercase">Finish</span> Flush Seamless
+                  Galvanized / SS</div>
+                <div><span class="text-slate-400 font-mono block text-[10px] uppercase">Seals</span> Automatic Bottom
+                  Drop Down Seal</div>
+              </div>
+
+              <!-- Feature Chips -->
+              <div class="mt-3.5 flex flex-wrap gap-1.5">
+                <span
+                  class="inline-flex items-center gap-1 bg-white text-slate-800 text-[11px] font-semibold px-2.5 py-1 rounded-lg border border-slate-200 shadow-2xs">
+                  <i class="fa-solid fa-circle-check text-emerald-600 text-[10px]"></i> Seamless Flush
+                </span>
+                <span
+                  class="inline-flex items-center gap-1 bg-white text-slate-800 text-[11px] font-semibold px-2.5 py-1 rounded-lg border border-slate-200 shadow-2xs">
+                  <i class="fa-solid fa-circle-check text-emerald-600 text-[10px]"></i> Automatic Drop Seals
+                </span>
+                <span
+                  class="inline-flex items-center gap-1 bg-white text-slate-800 text-[11px] font-semibold px-2.5 py-1 rounded-lg border border-slate-200 shadow-2xs">
+                  <i class="fa-solid fa-circle-check text-emerald-600 text-[10px]"></i> Interlock Ready
+                </span>
+              </div>
+            </div>
+
+            <div class="mt-6 pt-5 border-t border-slate-100 flex items-center justify-between gap-2">
+              <a href="https://metalplusindia.com/scientific-clean-room-doors/" target="_blank"
+                class="inline-flex items-center gap-1.5 text-xs font-extrabold text-teal-700 hover:text-amber-600 transition uppercase tracking-wider group-hover:translate-x-1 duration-200">
+                <span>View Specs</span> <i class="fa-solid fa-arrow-right text-[10px]"></i>
+              </a>
+              <button onclick="openRfqModal('Clean Room Doors')"
+                class="bg-slate-950 hover:bg-teal-700 text-white font-bold text-xs px-4 py-2 rounded-xl transition duration-200 shadow-sm flex items-center gap-1.5">
+                <span>Quick RFQ</span> <i class="fa-solid fa-paper-plane text-[10px]"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Service 7: Shaft Doors & Duct Doors -->
+        <div
+          class="service-card group bg-white rounded-3xl overflow-hidden border border-slate-200/90 hover:border-teal-500/60 shadow-[0_4px_25px_rgba(15,23,42,0.06)] hover:shadow-[0_25px_50px_rgba(20,184,166,0.12)] hover:-translate-y-2 transition-all duration-500 flex flex-col relative"
+          data-category="doors">
+          <div class="h-1.5 w-full bg-gradient-to-r from-teal-600 via-amber-400 to-teal-600 opacity-90"></div>
+          <div class="h-64 relative overflow-hidden bg-slate-950">
+            <img
+              src="https://i0.wp.com/metalplusindia.com/wp-content/uploads/2024/03/Shaft-Door.jpg?fit=740%2C1024&ssl=1"
+              alt="Shaft Door Duct Door"
+              class="w-full h-full object-cover group-hover:scale-108 transition-transform duration-700 ease-out">
+            <div
+              class="absolute inset-0 bg-gradient-to-t from-slate-950/95 via-slate-950/30 to-transparent pointer-events-none">
+            </div>
+
+            <div class="absolute top-4 left-4">
+              <span
+                class="bg-teal-800/95 backdrop-blur-md text-white text-[11px] font-extrabold px-3 py-1 rounded-full shadow-lg uppercase tracking-wider flex items-center gap-1.5">
+                <i class="fa-solid fa-screwdriver"></i> MEP Access
+              </span>
+            </div>
+            <div class="absolute top-4 right-4">
+              <span
+                class="bg-slate-950/80 backdrop-blur-md border border-white/20 text-white text-[11px] font-bold px-2.5 py-1 rounded-full shadow">
+                Fire Retardant
+              </span>
+            </div>
+            <div
+              class="absolute bottom-3 left-4 right-4 flex items-center justify-between text-xs font-semibold text-teal-300 drop-shadow">
+              <span>Utility Riser & Cable Duct Access</span>
+              <span class="text-white/80 text-[10px] font-mono">Concealed Hinge</span>
+            </div>
+          </div>
+          <div class="p-7 flex-1 flex flex-col justify-between">
+            <div>
+              <div
+                class="flex items-center justify-between text-[11px] font-mono font-bold tracking-widest text-slate-400 uppercase">
+                <span class="text-teal-700 font-extrabold">Division 07 / 10</span>
+                <span
+                  class="text-teal-700 bg-teal-50 border border-teal-200/60 px-2 py-0.5 rounded font-sans">Architectural</span>
+              </div>
+              <h3
+                class="text-xl font-black text-slate-950 group-hover:text-teal-700 transition-colors mt-2 tracking-tight">
+                Shaft Doors & Duct Doors</h3>
+              <p class="text-slate-600 text-xs sm:text-sm mt-3 leading-relaxed">
+                Precision-fabricated metal access doors designed for plumbing risers, electrical duct shafts, and HVAC
+                inspection cavities with secure key locks.
+              </p>
+
+              <!-- Technical Specs Matrix -->
+              <div
+                class="mt-4 p-3 bg-slate-50 rounded-xl border border-slate-200/80 text-[11px] grid grid-cols-2 gap-2 text-slate-700">
+                <div><span class="text-slate-400 font-mono block text-[10px] uppercase">Locking</span> Master Keyed Cam
+                  Locks</div>
+                <div><span class="text-slate-400 font-mono block text-[10px] uppercase">Hinges</span> Concealed Heavy
+                  Pivot</div>
+              </div>
+
+              <!-- Feature Chips -->
+              <div class="mt-3.5 flex flex-wrap gap-1.5">
+                <span
+                  class="inline-flex items-center gap-1 bg-white text-slate-800 text-[11px] font-semibold px-2.5 py-1 rounded-lg border border-slate-200 shadow-2xs">
+                  <i class="fa-solid fa-circle-check text-emerald-600 text-[10px]"></i> Flush Cam Locks
+                </span>
+                <span
+                  class="inline-flex items-center gap-1 bg-white text-slate-800 text-[11px] font-semibold px-2.5 py-1 rounded-lg border border-slate-200 shadow-2xs">
+                  <i class="fa-solid fa-circle-check text-emerald-600 text-[10px]"></i> Concealed Hinges
+                </span>
+                <span
+                  class="inline-flex items-center gap-1 bg-white text-slate-800 text-[11px] font-semibold px-2.5 py-1 rounded-lg border border-slate-200 shadow-2xs">
+                  <i class="fa-solid fa-circle-check text-emerald-600 text-[10px]"></i> Masonry Frames
+                </span>
+              </div>
+            </div>
+
+            <div class="mt-6 pt-5 border-t border-slate-100 flex items-center justify-between gap-2">
+              <a href="https://metalplusindia.com/shaft-door-duct-door/" target="_blank"
+                class="inline-flex items-center gap-1.5 text-xs font-extrabold text-teal-700 hover:text-amber-600 transition uppercase tracking-wider group-hover:translate-x-1 duration-200">
+                <span>View Specs</span> <i class="fa-solid fa-arrow-right text-[10px]"></i>
+              </a>
+              <button onclick="openRfqModal('Shaft & Duct Doors')"
+                class="bg-slate-950 hover:bg-teal-700 text-white font-bold text-xs px-4 py-2 rounded-xl transition duration-200 shadow-sm flex items-center gap-1.5">
+                <span>Quick RFQ</span> <i class="fa-solid fa-paper-plane text-[10px]"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Service 8: Foundation Bolts & Plates -->
+        <div
+          class="service-card group bg-white rounded-3xl overflow-hidden border border-slate-200/90 hover:border-amber-500/60 shadow-[0_4px_25px_rgba(15,23,42,0.06)] hover:shadow-[0_25px_50px_rgba(245,158,11,0.12)] hover:-translate-y-2 transition-all duration-500 flex flex-col relative"
+          data-category="bolts">
+          <div class="h-1.5 w-full bg-gradient-to-r from-amber-500 via-teal-400 to-amber-500 opacity-90"></div>
+          <div class="h-64 relative overflow-hidden bg-slate-950">
+            <img
+              src="https://i0.wp.com/metalplusindia.com/wp-content/uploads/2024/03/Foundation-Bolt.jpg?fit=1000%2C821&ssl=1"
+              alt="Foundation Bolts & Plates"
+              class="w-full h-full object-cover group-hover:scale-108 transition-transform duration-700 ease-out">
+            <div
+              class="absolute inset-0 bg-gradient-to-t from-slate-950/95 via-slate-950/30 to-transparent pointer-events-none">
+            </div>
+
+            <div class="absolute top-4 left-4">
+              <span
+                class="bg-amber-600/95 backdrop-blur-md text-white text-[11px] font-extrabold px-3 py-1 rounded-full shadow-lg uppercase tracking-wider flex items-center gap-1.5">
+                <i class="fa-solid fa-bolt"></i> Heavy Fasteners
+              </span>
+            </div>
+            <div class="absolute top-4 right-4">
+              <span
+                class="bg-slate-950/80 backdrop-blur-md border border-white/20 text-white text-[11px] font-bold px-2.5 py-1 rounded-full shadow">
+                Grade 8.8 / 10.9
+              </span>
+            </div>
+            <div
+              class="absolute bottom-3 left-4 right-4 flex items-center justify-between text-xs font-semibold text-amber-300 drop-shadow">
+              <span>L-Type, J-Type & Heavy Base Plates</span>
+              <span class="text-white/80 text-[10px] font-mono">CNC Thread Cut</span>
+            </div>
+          </div>
+          <div class="p-7 flex-1 flex flex-col justify-between">
+            <div>
+              <div
+                class="flex items-center justify-between text-[11px] font-mono font-bold tracking-widest text-slate-400 uppercase">
+                <span class="text-amber-700 font-extrabold">Division 08 / 10</span>
+                <span
+                  class="text-amber-700 bg-amber-50 border border-amber-200/60 px-2 py-0.5 rounded font-sans">Structural
+                  Anchors</span>
+              </div>
+              <h3
+                class="text-xl font-black text-slate-950 group-hover:text-amber-600 transition-colors mt-2 tracking-tight">
+                Foundation Bolts & Plates</h3>
+              <p class="text-slate-600 text-xs sm:text-sm mt-3 leading-relaxed">
+                Fabricated with precision high-tensile carbon alloy steel to anchor massive industrial presses, heavy
+                machinery, and steel columns securely to foundation slabs.
+              </p>
+
+              <!-- Technical Specs Matrix -->
+              <div
+                class="mt-4 p-3 bg-slate-50 rounded-xl border border-slate-200/80 text-[11px] grid grid-cols-2 gap-2 text-slate-700">
+                <div><span class="text-slate-400 font-mono block text-[10px] uppercase">Anchor Types</span> L-Type,
+                  J-Type, Eye & Plate</div>
+                <div><span class="text-slate-400 font-mono block text-[10px] uppercase">Steel Grade</span> High Tensile
+                  4.6 / 8.8 / 10.9</div>
+              </div>
+
+              <!-- Feature Chips -->
+              <div class="mt-3.5 flex flex-wrap gap-1.5">
+                <span
+                  class="inline-flex items-center gap-1 bg-white text-slate-800 text-[11px] font-semibold px-2.5 py-1 rounded-lg border border-slate-200 shadow-2xs">
+                  <i class="fa-solid fa-circle-check text-emerald-600 text-[10px]"></i> L & J Anchor Shapes
+                </span>
+                <span
+                  class="inline-flex items-center gap-1 bg-white text-slate-800 text-[11px] font-semibold px-2.5 py-1 rounded-lg border border-slate-200 shadow-2xs">
+                  <i class="fa-solid fa-circle-check text-emerald-600 text-[10px]"></i> CNC Thread Cut
+                </span>
+                <span
+                  class="inline-flex items-center gap-1 bg-white text-slate-800 text-[11px] font-semibold px-2.5 py-1 rounded-lg border border-slate-200 shadow-2xs">
+                  <i class="fa-solid fa-circle-check text-emerald-600 text-[10px]"></i> Custom Base Plates
+                </span>
+              </div>
+            </div>
+
+            <div class="mt-6 pt-5 border-t border-slate-100 flex items-center justify-between gap-2">
+              <a href="https://metalplusindia.com/foundation-bolts-plates/" target="_blank"
+                class="inline-flex items-center gap-1.5 text-xs font-extrabold text-teal-700 hover:text-amber-600 transition uppercase tracking-wider group-hover:translate-x-1 duration-200">
+                <span>View Specs</span> <i class="fa-solid fa-arrow-right text-[10px]"></i>
+              </a>
+              <button onclick="openRfqModal('Foundation Bolts & Plates')"
+                class="bg-slate-950 hover:bg-teal-700 text-white font-bold text-xs px-4 py-2 rounded-xl transition duration-200 shadow-sm flex items-center gap-1.5">
+                <span>Quick RFQ</span> <i class="fa-solid fa-paper-plane text-[10px]"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Service 9: MS & SS Industrial Tanks -->
+        <div
+          class="service-card group bg-white rounded-3xl overflow-hidden border border-slate-200/90 hover:border-cyan-500/60 shadow-[0_4px_25px_rgba(15,23,42,0.06)] hover:shadow-[0_25px_50px_rgba(6,182,212,0.12)] hover:-translate-y-2 transition-all duration-500 flex flex-col relative"
+          data-category="tanks">
+          <div class="h-1.5 w-full bg-gradient-to-r from-teal-600 via-cyan-400 to-teal-600 opacity-90"></div>
+          <div class="h-64 relative overflow-hidden bg-slate-950">
+            <img src="https://i0.wp.com/metalplusindia.com/wp-content/uploads/2024/03/MS-Tank.jpg?fit=1000%2C741&ssl=1"
+              alt="MS & SS Tanks"
+              class="w-full h-full object-cover group-hover:scale-108 transition-transform duration-700 ease-out">
+            <div
+              class="absolute inset-0 bg-gradient-to-t from-slate-950/95 via-slate-950/30 to-transparent pointer-events-none">
+            </div>
+
+            <div class="absolute top-4 left-4">
+              <span
+                class="bg-cyan-700/95 backdrop-blur-md text-white text-[11px] font-extrabold px-3 py-1 rounded-full shadow-lg uppercase tracking-wider flex items-center gap-1.5">
+                <i class="fa-solid fa-database"></i> Heavy Vessels
+              </span>
+            </div>
+            <div class="absolute top-4 right-4">
+              <span
+                class="bg-slate-950/80 backdrop-blur-md border border-white/20 text-white text-[11px] font-bold px-2.5 py-1 rounded-full shadow">
+                MS & SS 304/316
+              </span>
+            </div>
+            <div
+              class="absolute bottom-3 left-4 right-4 flex items-center justify-between text-xs font-semibold text-teal-300 drop-shadow">
+              <span>Submerged Arc Welded Pressure Vessels</span>
+              <span class="text-white/80 text-[10px] font-mono">Hydro-Tested</span>
+            </div>
+          </div>
+          <div class="p-7 flex-1 flex flex-col justify-between">
+            <div>
+              <div
+                class="flex items-center justify-between text-[11px] font-mono font-bold tracking-widest text-slate-400 uppercase">
+                <span class="text-teal-700 font-extrabold">Division 09 / 10</span>
+                <span class="text-teal-700 bg-teal-50 border border-teal-200/60 px-2 py-0.5 rounded font-sans">Heavy
+                  Tanks</span>
+              </div>
+              <h3
+                class="text-xl font-black text-slate-950 group-hover:text-cyan-700 transition-colors mt-2 tracking-tight">
+                MS & SS Industrial Tanks</h3>
+              <p class="text-slate-600 text-xs sm:text-sm mt-3 leading-relaxed">
+                Extremely robust Mild Steel and Stainless Steel process tanks for chemicals, food grade liquids, and
+                emergency water reservoirs with hydro-test certification.
+              </p>
+
+              <!-- Technical Specs Matrix -->
+              <div
+                class="mt-4 p-3 bg-slate-50 rounded-xl border border-slate-200/80 text-[11px] grid grid-cols-2 gap-2 text-slate-700">
+                <div><span class="text-slate-400 font-mono block text-[10px] uppercase">Material</span> MS IS 2062 & SS
+                  304 / 316</div>
+                <div><span class="text-slate-400 font-mono block text-[10px] uppercase">Testing</span> 100% Hydrostatic
+                  Pressure</div>
+              </div>
+
+              <!-- Feature Chips -->
+              <div class="mt-3.5 flex flex-wrap gap-1.5">
+                <span
+                  class="inline-flex items-center gap-1 bg-white text-slate-800 text-[11px] font-semibold px-2.5 py-1 rounded-lg border border-slate-200 shadow-2xs">
+                  <i class="fa-solid fa-circle-check text-emerald-600 text-[10px]"></i> Mild Steel Cylindrical
+                </span>
+                <span
+                  class="inline-flex items-center gap-1 bg-white text-slate-800 text-[11px] font-semibold px-2.5 py-1 rounded-lg border border-slate-200 shadow-2xs">
+                  <i class="fa-solid fa-circle-check text-emerald-600 text-[10px]"></i> SS 304/316 Sanitary
+                </span>
+                <span
+                  class="inline-flex items-center gap-1 bg-white text-slate-800 text-[11px] font-semibold px-2.5 py-1 rounded-lg border border-slate-200 shadow-2xs">
+                  <i class="fa-solid fa-circle-check text-emerald-600 text-[10px]"></i> Hydro-Certified
+                </span>
+              </div>
+            </div>
+
+            <div class="mt-6 pt-5 border-t border-slate-100 flex items-center justify-between gap-2">
+              <a href="https://metalplusindia.com/tanks/" target="_blank"
+                class="inline-flex items-center gap-1.5 text-xs font-extrabold text-teal-700 hover:text-amber-600 transition uppercase tracking-wider group-hover:translate-x-1 duration-200">
+                <span>View Specs</span> <i class="fa-solid fa-arrow-right text-[10px]"></i>
+              </a>
+              <button onclick="openRfqModal('MS & SS Tanks')"
+                class="bg-slate-950 hover:bg-teal-700 text-white font-bold text-xs px-4 py-2 rounded-xl transition duration-200 shadow-sm flex items-center gap-1.5">
+                <span>Quick RFQ</span> <i class="fa-solid fa-paper-plane text-[10px]"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Service 10: Pipelines & Pipe Fabrication -->
+        <div
+          class="service-card group bg-white rounded-3xl overflow-hidden border border-slate-200/90 hover:border-teal-500/60 shadow-[0_4px_25px_rgba(15,23,42,0.06)] hover:shadow-[0_25px_50px_rgba(20,184,166,0.12)] hover:-translate-y-2 transition-all duration-500 flex flex-col relative"
+          data-category="tanks">
+          <div class="h-1.5 w-full bg-gradient-to-r from-teal-600 via-amber-400 to-teal-600 opacity-90"></div>
+          <div class="h-64 relative overflow-hidden bg-slate-950">
+            <img
+              src="https://i0.wp.com/metalplusindia.com/wp-content/uploads/2024/03/Pipeline-02.jpg?fit=1000%2C667&ssl=1"
+              alt="Pipelines"
+              class="w-full h-full object-cover group-hover:scale-108 transition-transform duration-700 ease-out">
+            <div
+              class="absolute inset-0 bg-gradient-to-t from-slate-950/95 via-slate-950/30 to-transparent pointer-events-none">
+            </div>
+
+            <div class="absolute top-4 left-4">
+              <span
+                class="bg-teal-800/95 backdrop-blur-md text-white text-[11px] font-extrabold px-3 py-1 rounded-full shadow-lg uppercase tracking-wider flex items-center gap-1.5">
+                <i class="fa-solid fa-network-wired"></i> Piping Systems
+              </span>
+            </div>
+            <div class="absolute top-4 right-4">
+              <span
+                class="bg-slate-950/80 backdrop-blur-md border border-white/20 text-white text-[11px] font-bold px-2.5 py-1 rounded-full shadow">
+                ASME Standard
+              </span>
+            </div>
+            <div
+              class="absolute bottom-3 left-4 right-4 flex items-center justify-between text-xs font-semibold text-teal-300 drop-shadow">
+              <span>Turnkey Industrial Pipe Fabrication</span>
+              <span class="text-white/80 text-[10px] font-mono">TIG/MIG Welds</span>
+            </div>
+          </div>
+          <div class="p-7 flex-1 flex flex-col justify-between">
+            <div>
+              <div
+                class="flex items-center justify-between text-[11px] font-mono font-bold tracking-widest text-slate-400 uppercase">
+                <span class="text-teal-700 font-extrabold">Division 10 / 10</span>
+                <span class="text-teal-700 bg-teal-50 border border-teal-200/60 px-2 py-0.5 rounded font-sans">Field
+                  Erection</span>
+              </div>
+              <h3
+                class="text-xl font-black text-slate-950 group-hover:text-teal-700 transition-colors mt-2 tracking-tight">
+                Pipelines & Pipe Fabrication</h3>
+              <p class="text-slate-600 text-xs sm:text-sm mt-3 leading-relaxed">
+                Industrial pipe fabrication work services in Indore and nationwide. Covering high-pressure steam
+                distribution, chemical fluids, and industrial gas networks.
+              </p>
+
+              <!-- Technical Specs Matrix -->
+              <div
+                class="mt-4 p-3 bg-slate-50 rounded-xl border border-slate-200/80 text-[11px] grid grid-cols-2 gap-2 text-slate-700">
+                <div><span class="text-slate-400 font-mono block text-[10px] uppercase">Standards</span> ASME B31.3 &
+                  ASTM Specs</div>
+                <div><span class="text-slate-400 font-mono block text-[10px] uppercase">Application</span> High Pressure
+                  Steam & Gas</div>
+              </div>
+
+              <!-- Feature Chips -->
+              <div class="mt-3.5 flex flex-wrap gap-1.5">
+                <span
+                  class="inline-flex items-center gap-1 bg-white text-slate-800 text-[11px] font-semibold px-2.5 py-1 rounded-lg border border-slate-200 shadow-2xs">
+                  <i class="fa-solid fa-circle-check text-emerald-600 text-[10px]"></i> Certified Welder Teams
+                </span>
+                <span
+                  class="inline-flex items-center gap-1 bg-white text-slate-800 text-[11px] font-semibold px-2.5 py-1 rounded-lg border border-slate-200 shadow-2xs">
+                  <i class="fa-solid fa-circle-check text-emerald-600 text-[10px]"></i> Spool Fabrication
+                </span>
+                <span
+                  class="inline-flex items-center gap-1 bg-white text-slate-800 text-[11px] font-semibold px-2.5 py-1 rounded-lg border border-slate-200 shadow-2xs">
+                  <i class="fa-solid fa-circle-check text-emerald-600 text-[10px]"></i> Hydro-Test Verified
+                </span>
+              </div>
+            </div>
+
+            <div class="mt-6 pt-5 border-t border-slate-100 flex items-center justify-between gap-2">
+              <a href="https://metalplusindia.com/pipelines/" target="_blank"
+                class="inline-flex items-center gap-1.5 text-xs font-extrabold text-teal-700 hover:text-amber-600 transition uppercase tracking-wider group-hover:translate-x-1 duration-200">
+                <span>View Specs</span> <i class="fa-solid fa-arrow-right text-[10px]"></i>
+              </a>
+              <button onclick="openRfqModal('Pipelines & Pipe Fabrication')"
+                class="bg-slate-950 hover:bg-teal-700 text-white font-bold text-xs px-4 py-2 rounded-xl transition duration-200 shadow-sm flex items-center gap-1.5">
+                <span>Quick RFQ</span> <i class="fa-solid fa-paper-plane text-[10px]"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- High-Impact Engineering Consultation Command Strip -->
+      <div
+        class="mt-16 bg-gradient-to-r from-[#041122] via-[#091b33] to-[#041122] text-white rounded-3xl p-8 sm:p-12 border border-slate-800 shadow-[0_20px_60px_rgba(0,0,0,0.4)] relative overflow-hidden flex flex-col lg:flex-row items-center justify-between gap-8">
+        <div class="absolute -right-20 -bottom-20 w-96 h-96 bg-teal-500/15 rounded-full blur-3xl pointer-events-none">
+        </div>
+        <div class="absolute -left-20 -top-20 w-80 h-80 bg-amber-500/10 rounded-full blur-3xl pointer-events-none">
+        </div>
+
+        <div class="space-y-3 text-center lg:text-left relative z-10 max-w-2xl">
+          <div
+            class="inline-flex items-center gap-2 bg-amber-400/15 border border-amber-400/30 text-amber-300 text-[11px] font-extrabold px-3 py-1 rounded-full uppercase tracking-wider">
+            <i class="fa-solid fa-headset text-amber-400"></i> Direct Engineering Consultation Desk
+          </div>
+          <h4 class="text-2xl sm:text-4xl font-black text-white tracking-tight leading-snug">
+            Need Custom Drawings or Immediate RFQ Estimation?
+          </h4>
+          <p class="text-xs sm:text-sm text-slate-300 leading-relaxed max-w-xl">
+            Our engineering cell in Indore reviews blueprints (.dwg, .step, .pdf) for rolling shutters, certified fire
+            doors, pressure vessels, and specialized piping networks with direct factory quotations.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-center gap-3 relative z-10">
+          <button onclick="openRfqModal('Custom Engineering Requirement')"
+            class="bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-xs uppercase px-7 py-4 rounded-xl transition shadow-xl shadow-amber-500/25 flex items-center gap-2 group">
+            <span>Request Fast Quote</span> <i
+              class="fa-solid fa-arrow-right group-hover:translate-x-0.5 transition-transform"></i>
+          </button>
+          <a href="tel:+919302455550"
+            class="border border-slate-700 bg-slate-800/80 hover:border-teal-400 hover:bg-slate-800 text-white text-xs font-extrabold uppercase px-6 py-4 rounded-xl transition flex items-center gap-2">
+            <i class="fa-solid fa-phone text-amber-400"></i> +91 93024 55550
+          </a>
+          <a href="https://wa.me/919302455550?text=Hello%20Metal%20Plus%20India%2C%20I%20am%20interested%20in%20an%20engineering%20quotation."
+            target="_blank"
+            class="border border-emerald-600/60 bg-emerald-950/60 hover:bg-emerald-900/80 text-emerald-300 text-xs font-extrabold uppercase px-5 py-4 rounded-xl transition flex items-center gap-2">
+            <i class="fa-brands fa-whatsapp text-emerald-400 text-base"></i> WhatsApp
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ================= ABOUT SECTION ================= -->
+  <section id="about" class="py-20 bg-white border-t border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+      <div class="space-y-6">
+        <span class="text-teal-700 font-bold uppercase tracking-widest text-xs">About Metal Plus India</span>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900">Your Trusted Partner in Engineered Metal
+          Solutions</h2>
+        <p class="text-slate-600 leading-relaxed text-sm sm:text-base">
+          Metal Plus India has built an industrial reputation for manufacturing excellence, integrating advanced CNC
+          machinery, specialized stamping presses, and rigorous laboratory quality checks.
+        </p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+          <div class="p-4 bg-slate-50 rounded-lg border-l-4 border-teal-700">
+            <h4 class="font-bold text-slate-900 text-sm">Ultra-Tight Tolerances</h4>
+            <p class="text-xs text-slate-500 mt-1">Accuracy up to microns with automated CMM verification.</p>
+          </div>
+          <div class="p-4 bg-slate-50 rounded-lg border-l-4 border-amber-500">
+            <h4 class="font-bold text-slate-900 text-sm">In-House Tool Room</h4>
+            <p class="text-xs text-slate-500 mt-1">Rapid prototyping, die maintenance, and custom tooling.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="relative bg-slate-900 rounded-2xl p-8 text-white">
+        <h3 class="text-2xl font-bold mb-4">Request a Custom Proposal</h3>
+        <p class="text-xs text-slate-300 mb-6">Send us your technical drawings (.dwg, .dxf, .step, .pdf) for instant
+          quotation.</p>
+        <form class="space-y-4">
+          <input type="text" placeholder="Full Name"
+            class="w-full bg-slate-800 border border-slate-700 rounded px-4 py-2.5 text-sm text-white focus:outline-none focus:border-teal-400">
+          <input type="email" placeholder="Business Email"
+            class="w-full bg-slate-800 border border-slate-700 rounded px-4 py-2.5 text-sm text-white focus:outline-none focus:border-teal-400">
+          <textarea rows="3" placeholder="Component Specifications or Requirement Details"
+            class="w-full bg-slate-800 border border-slate-700 rounded px-4 py-2.5 text-sm text-white focus:outline-none focus:border-teal-400"></textarea>
+          <button type="submit"
+            class="w-full bg-teal-600 hover:bg-teal-700 font-bold py-3 rounded text-xs uppercase tracking-wider transition">Send
+            Inquiry</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER matching metalplusindia.com -->
+  <footer
+    class="bg-gradient-to-r from-gray-900 via-gray-950 to-gray-900 text-slate-300 text-base pt-20 pb-12 border-t border-slate-700 backdrop-blur-md">
+    <div class="max-w-7xl mx-auto px-4 grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
+      <div class="space-y-4">
+        <span class="text-2xl font-bold text-white tracking-wider">METAL PLUS INDIA</span>
+        <p class="text-xs text-slate-400 leading-relaxed">
+          A premier destination for top-quality metal products, fire fighting solutions, certified fire doors,
+          industrial rolling shutters, sliding gates, tanks, and pipelines.
+        </p>
+        <div class="text-xs text-slate-400">
+          <span class="text-amber-400 font-bold uppercase tracking-wider">ISO 9001:2015</span> Certified Company
+        </div>
+      </div>
+      <div>
+        <h4 class="text-white font-semibold mb-4 text-sm uppercase tracking-wider">Quick Navigation</h4>
+        <ul class="space-y-2 text-xs">
+          <li><a href="#home" class="hover:text-white transition">Home</a></li>
+          <li><a href="https://metalplusindia.com/about-us/" target="_blank" class="hover:text-white transition">About
+              Us</a></li>
+          <li><a href="#services" class="hover:text-white transition">Our Services</a></li>
+          <li><a href="https://metalplusindia.com/gallery/" target="_blank"
+              class="hover:text-white transition">Gallery</a></li>
+          <li><a href="https://metalplusindia.com/clients/" target="_blank"
+              class="hover:text-white transition">Clients</a></li>
+          <li><a href="#contact" class="hover:text-white transition">Contact Us</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="text-white font-semibold mb-4 text-xs uppercase tracking-wider">Our Services</h4>
+        <ul class="space-y-2 text-xs">
+          <li><a href="https://metalplusindia.com/fire-fighting/" target="_blank"
+              class="hover:text-white transition">Fire Fighting & Gas Suppression</a></li>
+          <li><a href="https://metalplusindia.com/rolling-shutters/" target="_blank"
+              class="hover:text-white transition">Industrial Rolling Shutters</a></li>
+          <li><a href="https://metalplusindia.com/sliding-gates/" target="_blank"
+              class="hover:text-white transition">Automated Sliding Gates</a></li>
+          <li><a href="https://metalplusindia.com/fire-doors/" target="_blank"
+              class="hover:text-white transition">Certified Fire Rated Doors</a></li>
+          <li><a href="https://metalplusindia.com/scientific-clean-room-doors/" target="_blank"
+              class="hover:text-white transition">Clean Room & Scientific Doors</a></li>
+          <li><a href="https://metalplusindia.com/tanks/" target="_blank" class="hover:text-white transition">MS & SS
+              Storage Tanks</a></li>
+          <li><a href="https://metalplusindia.com/pipelines/" target="_blank"
+              class="hover:text-white transition">Pipelines & Pipe Fabrication</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="text-white font-semibold mb-4 text-xs uppercase tracking-wider">Corporate Office</h4>
+        <p class="text-xs leading-relaxed">
+          Metal Plus India,<br>
+          Indore, Madhya Pradesh, India.<br>
+          <strong>Phone:</strong> <a href="tel:+919302455550" class="hover:text-white">+91 93024 55550</a><br>
+          <strong>Email:</strong> <a href="mailto:info@metalplusindia.com"
+            class="hover:text-white">info@metalplusindia.com</a><br>
+          <strong>Website:</strong> <a href="https://metalplusindia.com/" target="_blank"
+            class="text-teal-400 hover:underline">metalplusindia.com</a>
+        </p>
+      </div>
+    </div>
+    <div
+      class="max-w-7xl mx-auto px-4 border-t border-slate-900 pt-6 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-3">
+      <div>&copy; 2026 Metal Plus India. All rights reserved.</div>
+      <div>Reference: <a href="https://metalplusindia.com/" target="_blank"
+          class="text-teal-400 hover:underline">https://metalplusindia.com/</a></div>
+    </div>
+  </footer>
+
+  <!-- ================= JAVASCRIPT: AUTOPLAY, FILTERING & TRANSLATIONS ================= -->
+  <script>
+    // GUARANTEED VIDEO AUTOPLAY LOGIC (Bypasses browser restrictions)
+    document.addEventListener('DOMContentLoaded', () => {
+      const vid = document.getElementById('bgMotionVideo');
+      if (vid) {
+        vid.muted = true;
+        vid.defaultMuted = true;
+        const playPromise = vid.play();
+        if (playPromise !== undefined) {
+          playPromise.catch(() => {
+            document.body.addEventListener('click', () => {
+              vid.play();
+            }, { once: true });
+          });
+        }
+      }
+    });
+
+    // INTERACTIVE SERVICES FILTER (Reference metalplusindia.com)
+    function filterServices(category) {
+      const cards = document.querySelectorAll('.service-card');
+      const buttons = document.querySelectorAll('.service-filter-btn');
+
+      // Update active filter button styling
+      buttons.forEach(btn => {
+        btn.classList.remove('bg-teal-700', 'text-white');
+        btn.classList.add('bg-white', 'text-slate-700', 'border', 'border-slate-300');
+      });
+      const activeBtn = document.getElementById('filter-btn-' + category);
+      if (activeBtn) {
+        activeBtn.classList.remove('bg-white', 'text-slate-700', 'border', 'border-slate-300');
+        activeBtn.classList.add('bg-teal-700', 'text-white');
+      }
+
+      // Filter cards smoothly
+      cards.forEach(card => {
+        if (category === 'all' || card.getAttribute('data-category') === category) {
+          card.style.display = 'flex';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    }
+
+    // COMPLETE TRANSLATION DICTIONARY
+    const dictionary = {
+      en: {
+        dir: "ltr",
+        navHome: "Home",
+        navAbout: "About Us",
+        navProducts: "Our Services",
+        navInfra: "Infrastructure",
+        navQuality: "Quality Policy",
+        navContact: "Contact Us",
+        btnQuote: "REQUEST A QUOTE",
+        h1Title: "High Performance <br><span class='text-transparent bg-clip-text bg-gradient-to-r from-teal-400 to-amber-300'>Metal Fabrication &</span> Turned Components",
+        h1Desc: "Delivering high-tolerance custom sheet metal, CNC precision components, and heavy engineering solutions designed to exceed global industrial standards.",
+        btnH1: "Explore Services",
+        btnH2: "Company Profile",
+        stat1: "Years of Excellence",
+        stat2: "Product Catalog",
+        stat3: "Quality Assurance",
+        stat4: "Global Export Regions",
+        secSub: "Metal Plus India is a recognized industry leader and premier destination for precision metal manufacturing, turnkey architectural life-safety systems, and heavy engineering solutions. From our Indore headquarters, we engineer high-precision motorized rolling shutters, automated sliding gates, clean room flush doors, and certified steel fire doors tested up to 240 minutes.",
+        secTitle: "Specialized Industrial <span class='text-transparent bg-clip-text bg-gradient-to-r from-teal-700 via-teal-600 to-amber-600'>Services & Turnkey Solutions</span>",
+        p1Title: "Fire Fighting Solutions",
+        p1Desc: "Comprehensive turn-key fire protection systems, active fire fitting installations, Gas Suppression Systems, and certified Gas Bank LOT Systems.",
+        p2Title: "Rolling Shutters",
+        p2Desc: "Custom-crafted motorized and manual industrial rolling shutters designed for factories, warehouses, and commercial spaces.",
+        p3Title: "Sliding Gates",
+        p3Desc: "Effortless high-torque automated sliding gates with operating speeds from 0.16 m/s to 0.2 m/s."
+      },
+      hi: {
+        dir: "ltr",
+        navHome: "मुख्य पृष्ठ",
+        navAbout: "हमारे बारे में",
+        navProducts: "हमारी सेवाएं",
+        navInfra: "इन्फ्रास्ट्रक्चर",
+        navQuality: "गुणवत्ता नीति",
+        navContact: "संपर्क करें",
+        btnQuote: "कोटेशन मांगें",
+        h1Title: "उच्च प्रदर्शन <br><span class='text-amber-400'>मेटल फैब्रिकेशन एवं</span> टर्न्ड कंपोनेंट्स",
+        h1Desc: "ऑटोमोटिव और भारी इंजीनियरिंग उद्योगों के लिए उच्च परिशुद्धता वाले ब्रास और स्टील पार्ट्स का विश्वस्तरीय निर्माण।",
+        btnH1: "सेवाएं देखें",
+        btnH2: "कंपनी प्रोफाइल",
+        stat1: "वर्षों का अनुभव",
+        stat2: "उत्पाद कैटलॉग",
+        stat3: "गुणवत्ता प्रमाणित",
+        stat4: "वैश्विक निर्यात क्षेत्र",
+        secSub: "मेटल प्लस इंडिया मेटल उत्पाद, फायर फाइटिंग सिस्टम, रोलिंग शटर, स्लाइडिंग गेट्स और हेवी इंजीनियरिंग का प्रमुख गंतव्य है।",
+        secTitle: "हमारी विशिष्ट सेवाएं एवं समाधान",
+        p1Title: "फायर फाइटिंग समाधान",
+        p1Desc: "सक्रिय फायर फिटिंग, गैस सप्रेशन सिस्टम और प्रमाणित गैस बैंक एलओटी सिस्टम।",
+        p2Title: "रोलिंग शटर",
+        p2Desc: "कारखानों, गोदामों और व्यावसायिक स्थानों के लिए निर्मित मोटराइज्ड और मैनुअल रोलिंग शटर।",
+        p3Title: "स्लाइडिंग गेट्स",
+        p3Desc: "0.16 से 0.2 मीटर/सेकंड की गति वाले स्वचालित स्लाइडिंग दरवाजे और गेट।"
+      },
+      de: {
+        dir: "ltr",
+        navHome: "Startseite",
+        navAbout: "Über Uns",
+        navProducts: "Unsere Leistungen",
+        navInfra: "Infrastruktur",
+        navQuality: "Qualitätsrichtlinie",
+        navContact: "Kontakt",
+        btnQuote: "ANGEBOT ANFORDERN",
+        h1Title: "Hochpräzise <br><span class='text-amber-400'>Metallverarbeitung &</span> Drehteile",
+        h1Desc: "Herstellung von hochpräzisen CNC-Drehteilen und Blechbearbeitung für anspruchsvolle Industriebereiche.",
+        btnH1: "Leistungen Entdecken",
+        btnH2: "Unternehmensprofil",
+        stat1: "Jahre Erfahrung",
+        stat2: "Produktkatalog",
+        stat3: "Geprüfte Qualität",
+        stat4: "Exportländer",
+        secSub: "Metal Plus India ist Ihre Top-Destination für Metallprodukte, Brandschutz, Rolltore und Rohrleitungen.",
+        secTitle: "Unsere Spezialisierten Dienstleistungen",
+        p1Title: "Brandschutzlösungen",
+        p1Desc: "Schlüsselfertige Brandschutzsysteme, Gaslöschanlagen und Gasbank-LOT-Systeme.",
+        p2Title: "Industrierolltore",
+        p2Desc: "Maßgeschneiderte motorisierte und manuelle Rolltore für Industrie und Logistik.",
+        p3Title: "Schiebetore",
+        p3Desc: "Automatische Schiebetore mit hoher Geschwindigkeit (0,16 bis 0,2 m/s)."
+      },
+      es: {
+        dir: "ltr",
+        navHome: "Inicio",
+        navAbout: "Nosotros",
+        navProducts: "Nuestros Servicios",
+        navInfra: "Infraestructura",
+        navQuality: "Calidad",
+        navContact: "Contacto",
+        btnQuote: "SOLICITAR COTIZACIÓN",
+        h1Title: "Fabricación Metálica <br><span class='text-amber-400'>de Alto Rendimiento</span> y Piezas Torneadas",
+        h1Desc: "Fabricación global de piezas CNC y gabinetes metálicos con tolerancias de precisión extrema.",
+        btnH1: "Explorar Servicios",
+        btnH2: "Perfil de Empresa",
+        stat1: "Años Experiencia",
+        stat2: "Catálogo de Productos",
+        stat3: "Calidad Auditada",
+        stat4: "Países Exportación",
+        secSub: "Metal Plus India es el destino principal para productos metálicos, sistemas contra incendios y persianas.",
+        secTitle: "Nuestros Servicios y Soluciones Especializadas",
+        p1Title: "Sistemas Contra Incendios",
+        p1Desc: "Sistemas de protección contra incendios, extinción por gas y sistemas Gas Bank LOT certificados.",
+        p2Title: "Persianas Enrollables",
+        p2Desc: "Persianas industriales motorizadas y manuales de alta resistencia.",
+        p3Title: "Puertas Correderas",
+        p3Desc: "Puertas correderas automáticas de alta velocidad (0,16 a 0,2 m/s)."
+      },
+      ar: {
+        dir: "rtl",
+        navHome: "الرئيسية",
+        navAbout: "من نحن",
+        navProducts: "خدماتنا",
+        navInfra: "البنية التحتية",
+        navQuality: "سياسة الجودة",
+        navContact: "اتصل بنا",
+        btnQuote: "طلب عرض أسعار",
+        h1Title: "تصنيع المعادن <br><span class='text-amber-400'>عالية الدقة و</span> قطع الغيار المخروطة",
+        h1Desc: "تصنيع وتصدير المكونات المعدنية المخصصة المصنوعة بدقة متناهية للصناعات العالمية الكبرى.",
+        btnH1: "استكشاف الخدمات",
+        btnH2: "الملف التعريفي",
+        stat1: "سنوات الخبرة",
+        stat2: "كتالوج المنتجات",
+        stat3: "جودة معتمدة",
+        stat4: "دول التصدير",
+        secSub: "ميتال بلس إنديا هي الوجهة الأولى لمنتجات المعادن وأنظمة مكافحة الحرائق والأبواب الصناعية.",
+        secTitle: "خدماتنا وحلولنا المتخصصة",
+        p1Title: "حلول مكافحة الحرائق",
+        p1Desc: "أنظمة متكاملة للحماية من الحرائق، أنظمة إخماد الغاز وشبكات الغاز المعتمدة.",
+        p2Title: "ستائر وشتر رول",
+        p2Desc: "شتر صناعي كهربائي ويدوي فائق المتانة للمصانع والمستودعات.",
+        p3Title: "بوابات منزلقة",
+        p3Desc: "بوابات منزلقة آلية عالية السرعة (0.16 إلى 0.2 م/ث)."
+      }
+    };
+
+    function setLanguage(lang) {
+      const data = dictionary[lang] || dictionary.en;
+      document.getElementById('html-root').setAttribute('dir', data.dir);
+
+      // Active button styling
+      document.querySelectorAll('.lang-pill').forEach(btn => {
+        btn.classList.remove('bg-teal-600', 'text-white', 'shadow-sm');
+        btn.classList.add('text-slate-400');
+      });
+      const activeBtn = document.getElementById('lang-btn-' + lang);
+      if (activeBtn) {
+        activeBtn.classList.remove('text-slate-400');
+        activeBtn.classList.add('bg-teal-600', 'text-white', 'shadow-sm');
+      }
+
+      // Update text safely
+      if (document.getElementById('nav-home')) document.getElementById('nav-home').innerText = data.navHome;
+      if (document.getElementById('nav-about')) document.getElementById('nav-about').innerText = data.navAbout;
+      if (document.getElementById('nav-products')) {
+        const span = document.getElementById('nav-products').querySelector('span');
+        if (span) span.innerText = data.navProducts;
+        else document.getElementById('nav-products').innerText = data.navProducts;
+      }
+      if (document.getElementById('nav-infra')) document.getElementById('nav-infra').innerText = data.navInfra;
+      if (document.getElementById('nav-quality')) document.getElementById('nav-quality').innerText = data.navQuality;
+      if (document.getElementById('nav-contact')) document.getElementById('nav-contact').innerText = data.navContact;
+      if (document.getElementById('btn-quote') && document.getElementById('btn-quote').querySelector('span')) {
+        document.getElementById('btn-quote').querySelector('span').innerText = data.btnQuote;
+      }
+
+      if (document.getElementById('hero-title-1')) document.getElementById('hero-title-1').innerHTML = data.h1Title;
+      if (document.getElementById('hero-desc-1')) document.getElementById('hero-desc-1').innerText = data.h1Desc;
+      if (document.getElementById('btn-hero-1')) document.getElementById('btn-hero-1').innerText = data.btnH1;
+      if (document.getElementById('btn-hero-2')) document.getElementById('btn-hero-2').innerHTML = `${data.btnH2} <i class="fa-solid fa-circle-play text-amber-400"></i>`;
+
+      if (document.getElementById('stat-1')) document.getElementById('stat-1').innerText = data.stat1;
+      if (document.getElementById('stat-2')) document.getElementById('stat-2').innerText = data.stat2;
+      if (document.getElementById('stat-3')) document.getElementById('stat-3').innerText = data.stat3;
+      if (document.getElementById('stat-4')) document.getElementById('stat-4').innerText = data.stat4;
+
+      if (document.getElementById('sec-subtag')) document.getElementById('sec-subtag').innerText = data.secSub;
+      if (document.getElementById('sec-title')) document.getElementById('sec-title').innerHTML = data.secTitle;
+      if (document.getElementById('p1-title')) document.getElementById('p1-title').innerText = data.p1Title;
+      if (document.getElementById('p1-desc')) document.getElementById('p1-desc').innerText = data.p1Desc;
+      if (document.getElementById('p2-title')) document.getElementById('p2-title').innerText = data.p2Title;
+      if (document.getElementById('p2-desc')) document.getElementById('p2-desc').innerText = data.p2Desc;
+      if (document.getElementById('p3-title')) document.getElementById('p3-title').innerText = data.p3Title;
+      if (document.getElementById('p3-desc')) document.getElementById('p3-desc').innerText = data.p3Desc;
+    }
+
+    // FILTER AND SCROLL HELPER
+    function filterAndScroll(category) {
+      filterServices(category);
+      const sec = document.getElementById('services');
+      if (sec) {
+        sec.scrollIntoView({ behavior: 'smooth' });
+      }
+    }
+
+    // MODAL CONTROL FUNCTIONS
+    function openRfqModal(serviceName) {
+      const modal = document.getElementById('rfqModal');
+      const titleSpan = document.getElementById('rfqModalServiceName');
+      const inputService = document.getElementById('rfqInputService');
+      const form = document.getElementById('rfqForm');
+      const successMsg = document.getElementById('rfqSuccessMsg');
+
+      if (titleSpan) titleSpan.innerText = serviceName || 'Industrial Fabrication Service';
+      if (inputService) inputService.value = serviceName || 'General Inquiry';
+      if (form) form.classList.remove('hidden');
+      if (successMsg) successMsg.classList.add('hidden');
+      if (modal) {
+        modal.classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+      }
+    }
+
+    function closeRfqModal() {
+      const modal = document.getElementById('rfqModal');
+      if (modal) {
+        modal.classList.add('hidden');
+        document.body.style.overflow = '';
+      }
+    }
+
+    function submitRfqForm(e) {
+      e.preventDefault();
+      const form = document.getElementById('rfqForm');
+      const successMsg = document.getElementById('rfqSuccessMsg');
+      const name = document.getElementById('rfqName')?.value || '';
+      const phone = document.getElementById('rfqPhone')?.value || '';
+      const service = document.getElementById('rfqInputService')?.value || '';
+
+      if (form) form.classList.add('hidden');
+      if (successMsg) successMsg.classList.remove('hidden');
+
+      // Auto close after 3.5 seconds
+      setTimeout(() => {
+        closeRfqModal();
+      }, 3500);
+    }
+
+    // Calculate and sync exact dynamic header/navbar height to --header-height
+    function syncHeroHeight() {
+      const header = document.querySelector('header');
+      const topBar = header ? header.previousElementSibling : null;
+      const topBarH = topBar ? topBar.getBoundingClientRect().height : 0;
+      const headerH = header ? header.getBoundingClientRect().height : 0;
+      const totalHeaderH = Math.round(topBarH + headerH);
+
+      if (totalHeaderH > 0) {
+        document.documentElement.style.setProperty('--header-height', totalHeaderH + 'px');
+      }
+    }
+
+    // Ensure video autoplay plays seamlessly and dynamic height is synced
+    window.addEventListener('DOMContentLoaded', () => {
+      syncHeroHeight();
+      const v = document.getElementById('bgMotionVideo');
+      if (v) {
+        v.muted = true;
+        v.play().catch(e => console.log('Autoplay init:', e));
+      }
+    });
+
+    window.addEventListener('load', syncHeroHeight);
+    window.addEventListener('resize', syncHeroHeight);
+    window.addEventListener('orientationchange', syncHeroHeight);
+  </script>
+
+  <!-- ================= INTERACTIVE QUICK RFQ MODAL ================= -->
+  <div id="rfqModal"
+    class="fixed inset-0 z-50 hidden bg-slate-950/80 backdrop-blur-md flex items-center justify-center p-4">
+    <div
+      class="relative w-full max-w-lg bg-slate-900 border border-slate-700/90 rounded-3xl shadow-2xl p-6 sm:p-8 text-white overflow-hidden">
+      <!-- Glow ambient background -->
+      <div class="absolute -right-16 -top-16 w-48 h-48 bg-teal-500/15 rounded-full blur-2xl pointer-events-none"></div>
+
+      <!-- Modal Close Button -->
+      <button onclick="closeRfqModal()"
+        class="absolute top-5 right-5 text-slate-400 hover:text-white bg-slate-800/80 hover:bg-slate-700 w-9 h-9 rounded-full flex items-center justify-center transition">
+        <i class="fa-solid fa-xmark text-sm"></i>
+      </button>
+
+      <!-- Modal Header -->
+      <div class="mb-5">
+        <div
+          class="inline-flex items-center gap-1.5 text-[10px] font-extrabold uppercase tracking-wider text-teal-300 bg-teal-950/80 border border-teal-500/40 px-2.5 py-0.5 rounded-full mb-2">
+          <i class="fa-solid fa-file-contract"></i> Direct Factory RFQ
+        </div>
+        <h3 class="text-xl sm:text-2xl font-black text-white tracking-tight">Request Quotation</h3>
+        <p class="text-xs text-slate-300 mt-1">
+          Inquiring for: <span id="rfqModalServiceName" class="text-teal-400 font-bold">Fire Fighting Solutions</span>
+        </p>
+      </div>
+
+      <!-- Success Notification State -->
+      <div id="rfqSuccessMsg" class="hidden py-8 text-center space-y-3">
+        <div
+          class="w-14 h-14 bg-teal-500/20 border border-teal-400/50 rounded-full flex items-center justify-center text-teal-400 mx-auto text-2xl animate-bounce">
+          <i class="fa-solid fa-circle-check"></i>
+        </div>
+        <h4 class="text-lg font-bold text-white">Quotation Request Received!</h4>
+        <p class="text-xs text-slate-300 max-w-xs mx-auto leading-relaxed">
+          Thank you! Our engineering team at Metal Plus India will review your specifications and contact you shortly.
+        </p>
+      </div>
+
+      <!-- RFQ Form -->
+      <form id="rfqForm" onsubmit="submitRfqForm(event)" class="space-y-3.5">
+        <input type="hidden" id="rfqInputService" value="Industrial Service">
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-[11px] font-semibold text-slate-300 mb-1">Your Name *</label>
+            <input type="text" id="rfqName" required placeholder="e.g. Rahul Sharma"
+              class="w-full bg-slate-800/90 border border-slate-700 rounded-xl px-3.5 py-2.5 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-teal-400">
+          </div>
+          <div>
+            <label class="block text-[11px] font-semibold text-slate-300 mb-1">Phone / WhatsApp *</label>
+            <input type="tel" id="rfqPhone" required placeholder="+91 98765 43210"
+              class="w-full bg-slate-800/90 border border-slate-700 rounded-xl px-3.5 py-2.5 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-teal-400">
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-[11px] font-semibold text-slate-300 mb-1">Business Email *</label>
+          <input type="email" id="rfqEmail" required placeholder="name@company.com"
+            class="w-full bg-slate-800/90 border border-slate-700 rounded-xl px-3.5 py-2.5 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-teal-400">
+        </div>
+
+        <div>
+          <label class="block text-[11px] font-semibold text-slate-300 mb-1">Dimensions / Quantities /
+            Requirements</label>
+          <textarea id="rfqNotes" rows="2.5"
+            placeholder="Specify opening dimensions, fire rating, steel gauge, or drawings..."
+            class="w-full bg-slate-800/90 border border-slate-700 rounded-xl px-3.5 py-2.5 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-teal-400"></textarea>
+        </div>
+
+        <div class="pt-2 flex flex-col sm:flex-row gap-2.5">
+          <button type="submit"
+            class="flex-1 bg-gradient-to-r from-teal-500 to-teal-700 hover:from-teal-400 hover:to-teal-600 text-white font-extrabold text-xs uppercase tracking-wider py-3 rounded-xl transition shadow-lg shadow-teal-900/40 flex items-center justify-center gap-2">
+            <span>Submit Quotation Request</span> <i class="fa-solid fa-paper-plane text-[10px]"></i>
+          </button>
+          <a href="https://wa.me/919302455550?text=Hello%20Metal%20Plus%20India%2C%20I%20am%20interested%20in%20an%20engineering%20quotation."
+            target="_blank"
+            class="bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-xs uppercase px-4 py-3 rounded-xl transition flex items-center justify-center gap-1.5">
+            <i class="fa-brands fa-whatsapp text-sm"></i> WhatsApp
+          </a>
+        </div>
+
+        <div class="text-[10px] text-slate-400 text-center pt-1">
+          <i class="fa-solid fa-lock text-teal-400"></i> Direct factory engineering response from Indore, MP, India.
+        </div>
+      </form>
+    </div>
+  </div>
+
+</body>
+
+</html>

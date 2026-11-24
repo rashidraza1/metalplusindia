@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="en" id="html-root" dir="ltr">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Metal Plus India | Precision Metal Manufacturing</title>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- FontAwesome Icons -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet">
+
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    .carousel-slide {
+      display: none;
+      opacity: 0;
+      transition: opacity 0.5s ease-in-out;
+    }
+
+    .carousel-slide.active {
+      display: flex;
+      opacity: 1;
+    }
+  </style>
+</head>
+
+<body class="bg-slate-50 text-slate-800 antialiased selection:bg-teal-600 selection:text-white">
+
+  <!-- ================= TOP BAR (With Horizontal Language Switcher) ================= -->
+  <div class="bg-[#080e1a] text-slate-300 text-xs py-2 px-4 border-b border-slate-800 sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-3">
+
+      <!-- Contact Info -->
+      <div class="flex items-center gap-6">
+        <span class="flex items-center gap-2 text-slate-300"><i class="fa-solid fa-phone text-amber-400"></i> +91 98765
+          43210</span>
+        <span class="flex items-center gap-2 text-slate-300"><i class="fa-solid fa-envelope text-amber-400"></i>
+          info@metalplusindia.com</span>
+        <span class="hidden lg:flex items-center gap-2 text-slate-300"><i
+            class="fa-solid fa-location-dot text-amber-400"></i> Industrial Area, India</span>
+      </div>
+
+      <!-- HORIZONTAL LANGUAGE BUTTONS (No Dropdown, Clean Line) -->
+      <div class="flex items-center gap-2">
+        <span class="text-[11px] font-bold text-slate-400 uppercase tracking-wider flex items-center gap-1 mr-1">
+          <i class="fa-solid fa-globe text-amber-400"></i> Language:
+        </span>
+
+        <div class="flex items-center bg-slate-900 border border-slate-700/80 rounded-lg p-0.5 shadow-inner">
+          <button onclick="setLanguage('en')" id="lang-btn-en"
+            class="lang-pill px-3 py-1 text-xs font-bold rounded-md bg-teal-600 text-white transition shadow-sm">
+            EN
+          </button>
+          <button onclick="setLanguage('hi')" id="lang-btn-hi"
+            class="lang-pill px-3 py-1 text-xs font-bold rounded-md text-slate-400 hover:text-white transition">
+            हिन्दी
+          </button>
+          <button onclick="setLanguage('de')" id="lang-btn-de"
+            class="lang-pill px-3 py-1 text-xs font-bold rounded-md text-slate-400 hover:text-white transition">
+            DE
+          </button>
+          <button onclick="setLanguage('es')" id="lang-btn-es"
+            class="lang-pill px-3 py-1 text-xs font-bold rounded-md text-slate-400 hover:text-white transition">
+            ES
+          </button>
+          <button onclick="setLanguage('ar')" id="lang-btn-ar"
+            class="lang-pill px-3 py-1 text-xs font-bold rounded-md text-slate-400 hover:text-white transition">
+            العربية
+          </button>
+        </div>
+        <a href="#" class="hover:text-amber-500 transition"><i class="fa-brands fa-linkedin"></i></a>
+        <a href="#" class="hover:text-amber-500 transition"><i class="fa-brands fa-facebook"></i></a>
+        <a href="#" class="hover:text-amber-500 transition"><i class="fa-brands fa-whatsapp"></i></a>
+        <span>
+
+        </span> <span class="hidden sm:inline text-slate-600 mx-1">|</span>
+        <span class="hidden sm:inline text-amber-400 font-bold uppercase tracking-wider text-[11px]">ISO
+          9001:2015</span>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ================= NAVBAR (With Screenshot Shield Logo) ================= -->
+  <header class="bg-white sticky top-[37px] z-40 border-b border-slate-200 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between">
+
+      <!-- Shield Logo (screenshot model) -->
+      <a href="#" class="flex items-center gap-3 group">
+        <div class="h-12 w-12 flex items-center justify-center">
+          <svg viewBox="0 0 100 100" class="w-full h-full drop-shadow">
+            <defs>
+              <linearGradient id="shieldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#64748b" />
+                <stop offset="100%" stop-color="#0f172a" />
+              </linearGradient>
+            </defs>
+            <!-- Shield Outline -->
+            <path d="M50 8 L84 22 V50 C84 72 50 92 50 92 C50 92 16 72 16 50 V22 Z" fill="none" stroke="url(#shieldGrad)"
+              stroke-width="7" stroke-linejoin="round" />
+            <!-- Center Plus Icon -->
+            <path d="M50 24 V34 M45 29 H55" stroke="#334155" stroke-width="4.5" stroke-linecap="round" />
+            <!-- Monogram MP -->
+            <path d="M30 65 V38 L42 52 L50 42 L58 52 V65 M58 42 H68 C73 42 75 45 75 49 C75 54 71 56 66 56 H58"
+              fill="none" stroke="#0f172a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </div>
+        <div>
+          <span
+            class="block text-2xl font-black tracking-tight text-slate-950 group-hover:text-teal-700 transition">METAL
+            PLUS</span>
+          <span class="block text-[11px] font-bold tracking-[0.3em] text-slate-500 uppercase -mt-1">INDIA</span>
+        </div>
+      </a>
+
+      <!-- Menu Navigation -->
+      <nav class="hidden lg:flex items-center gap-8 font-semibold text-sm text-slate-700">
+        <a href="#home" id="nav-home" class="text-teal-700 hover:text-teal-900 transition">Home</a>
+        <a href="#about" id="nav-about" class="hover:text-teal-700 transition">About Us</a>
+        <a href="#products" id="nav-products" class="hover:text-teal-700 transition">Products & Solutions</a>
+        <a href="#infrastructure" id="nav-infra" class="hover:text-teal-700 transition">Infrastructure</a>
+        <a href="#quality" id="nav-quality" class="hover:text-teal-700 transition">Quality Policy</a>
+        <a href="#contact" id="nav-contact" class="hover:text-teal-700 transition">Contact Us</a>
+      </nav>
+
+      <!-- CTA -->
+      <div>
+        <a href="#contact" id="btn-quote"
+          class="bg-teal-700 hover:bg-teal-800 text-white px-5 py-2.5 rounded font-bold text-xs uppercase tracking-wider transition shadow flex items-center gap-2">
+          <span>REQUEST A QUOTE</span> <i class="fa-solid fa-arrow-right"></i>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= HERO SLIDER SECTION ================= -->
+  <section id="home" class="relative bg-slate-950 text-white min-h-[570px] overflow-hidden flex items-center">
+
+    <!-- Slide 1 -->
+    <div class="carousel-slide active w-full py-16 px-4">
+      <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 items-center w-full">
+        <div class="lg:col-span-8 space-y-6">
+          <div
+            class="inline-flex items-center gap-2 bg-teal-500/10 border border-teal-500/30 px-3.5 py-1 rounded-full text-teal-300 text-xs font-bold uppercase tracking-wider">
+            <span class="w-2 h-2 rounded-full bg-teal-400 animate-ping"></span> Slide 01 • CNC Precision Works
+          </div>
+          <h1 id="hero-title-1" class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight">
+            High Performance <br><span class="text-amber-400">Metal Fabrication &</span> Turned Components
+          </h1>
+          <p id="hero-desc-1" class="text-slate-300 text-base sm:text-lg max-w-2xl leading-relaxed">
+            Delivering high-tolerance custom sheet metal, CNC precision components, and heavy engineering solutions
+            designed to exceed global industrial standards.
+          </p>
+          <div class="flex flex-wrap gap-4 pt-2">
+            <a href="#products" id="btn-hero-1"
+              class="bg-amber-500 hover:bg-amber-600 text-slate-950 font-extrabold px-7 py-3 rounded text-xs uppercase tracking-wider transition shadow-lg">Explore
+              Products</a>
+            <a href="#about" id="btn-hero-2"
+              class="border border-slate-600 hover:border-teal-400 text-white font-semibold px-7 py-3 rounded text-xs uppercase tracking-wider transition">Company
+              Profile <i class="fa-solid fa-circle-play ml-1"></i></a>
+          </div>
+        </div>
+
+        <div class="lg:col-span-4 hidden lg:block">
+          <div class="bg-slate-900/90 border border-slate-700 p-8 rounded-2xl shadow-2xl backdrop-blur">
+            <h3 class="text-lg font-bold text-white mb-2">Manufacturing Capabilities</h3>
+            <p class="text-xs text-slate-400 mb-5">High-capacity automated tooling units</p>
+            <ul class="space-y-3.5 text-sm text-slate-300">
+              <li class="flex items-center gap-2.5"><i class="fa-solid fa-check text-teal-400"></i> CNC Laser Cutting &
+                Bending</li>
+              <li class="flex items-center gap-2.5"><i class="fa-solid fa-check text-teal-400"></i> High-Speed Stamping
+                & Press Shop</li>
+              <li class="flex items-center gap-2.5"><i class="fa-solid fa-check text-teal-400"></i> Surface Treatments &
+                Powder Coating</li>
+              <li class="flex items-center gap-2.5"><i class="fa-solid fa-check text-teal-400"></i> Custom Prototype to
+                Mass Production</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slide 2 -->
+    <div class="carousel-slide w-full py-16 px-4">
+      <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 items-center w-full">
+        <div class="lg:col-span-8 space-y-6">
+          <div
+            class="inline-flex items-center gap-2 bg-amber-500/10 border border-amber-500/30 px-3.5 py-1 rounded-full text-amber-400 text-xs font-bold uppercase tracking-wider">
+            <span class="w-2 h-2 rounded-full bg-amber-400 animate-ping"></span> Slide 02 • Sheet Metal & Stampings
+          </div>
+          <h1 id="hero-title-2" class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight">
+            Heavy Stamping, Sheet Metal <br><span class="text-teal-400">& Industrial Enclosures</span>
+          </h1>
+          <p id="hero-desc-2" class="text-slate-300 text-base sm:text-lg max-w-2xl leading-relaxed">
+            Equipped with 400-Ton progressive stamping presses, laser cutting, and anti-corrosive powder coating
+            facilities for mass manufacturing.
+          </p>
+          <div class="flex flex-wrap gap-4 pt-2">
+            <a href="#products"
+              class="bg-teal-500 hover:bg-teal-600 text-slate-950 font-extrabold px-7 py-3 rounded text-xs uppercase tracking-wider transition shadow-lg">View
+              Components</a>
+            <a href="#contact"
+              class="border border-slate-600 hover:border-amber-400 text-white font-semibold px-7 py-3 rounded text-xs uppercase tracking-wider transition">Request
+              Technical RFQ</a>
+          </div>
+        </div>
+
+        <div class="lg:col-span-4 hidden lg:block">
+          <div class="bg-slate-900/90 border border-slate-700 p-8 rounded-2xl shadow-2xl backdrop-blur">
+            <h3 class="text-lg font-bold text-white mb-2">Stamping Capabilities</h3>
+            <p class="text-xs text-slate-400 mb-5">High-speed automated tooling unit</p>
+            <ul class="space-y-3.5 text-sm text-slate-300">
+              <li class="flex items-center gap-2.5"><i class="fa-solid fa-check text-amber-400"></i> Press Capacity: Up
+                to 400 Tons</li>
+              <li class="flex items-center gap-2.5"><i class="fa-solid fa-check text-amber-400"></i> Deep drawing & fine
+                blanking</li>
+              <li class="flex items-center gap-2.5"><i class="fa-solid fa-check text-amber-400"></i> In-house die
+                designing toolroom</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Navigation Arrows -->
+    <button onclick="moveSlide(-1)"
+      class="absolute left-4 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-slate-900/80 hover:bg-teal-600 text-white flex items-center justify-center border border-slate-700 transition cursor-pointer z-30">
+      <i class="fa-solid fa-arrow-left"></i>
+    </button>
+    <button onclick="moveSlide(1)"
+      class="absolute right-4 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-slate-900/80 hover:bg-teal-600 text-white flex items-center justify-center border border-slate-700 transition cursor-pointer z-30">
+      <i class="fa-solid fa-arrow-right"></i>
+    </button>
+
+    <!-- Indicators -->
+    <div class="absolute bottom-6 left-1/2 -translate-x-1/2 flex items-center gap-2 z-30">
+      <button onclick="goToSlide(0)"
+        class="slider-dot w-8 h-2 rounded-full bg-teal-400 transition cursor-pointer"></button>
+      <button onclick="goToSlide(1)"
+        class="slider-dot w-8 h-2 rounded-full bg-slate-700 transition cursor-pointer"></button>
+    </div>
+  </section>
+
+  <!-- ================= METRIC COUNTERS ================= -->
+  <!-- HIGHLIGHTS / COUNTERS (rrplast metric bar style) -->
+  <section class="bg-white border-b border-slate-200 py-10 shadow-sm relative z-20">
+    <div
+      class="max-w-7xl mx-auto px-4 grid grid-cols-2 md:grid-cols-4 gap-8 text-center divide-y md:divide-y-0 md:divide-x divide-slate-100">
+      <div class="pt-4 md:pt-0">
+        <div class="text-3xl sm:text-4xl font-black text-teal-800">25+</div>
+        <p class="text-xs uppercase font-bold text-slate-500 mt-1 tracking-wider">Years of Excellence</p>
+      </div>
+      <div class="pt-4 md:pt-0">
+        <div class="text-3xl sm:text-4xl font-black text-teal-800">1200+</div>
+        <p class="text-xs uppercase font-bold text-slate-500 mt-1 tracking-wider">Product Catalog</p>
+      </div>
+      <div class="pt-4 md:pt-0">
+        <div class="text-3xl sm:text-4xl font-black text-teal-800">100%</div>
+        <p class="text-xs uppercase font-bold text-slate-500 mt-1 tracking-wider">Quality Assurance</p>
+      </div>
+      <div class="pt-4 md:pt-0">
+        <div class="text-3xl sm:text-4xl font-black text-teal-800">30+</div>
+        <p class="text-xs uppercase font-bold text-slate-500 mt-1 tracking-wider">Global Export Regions</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRODUCT CATEGORIES SECTION (Synced with Metal Plus India Products) -->
+  <section id="products" class="py-20 bg-slate-50">
+    <div class="max-w-7xl mx-auto px-4">
+
+      <div class="text-center max-w-2xl mx-auto mb-14">
+        <span class="text-teal-700 font-bold uppercase tracking-widest text-xs">Our Engineered Portfolio</span>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 mt-2">Precision Metal Products</h2>
+        <div class="w-16 h-1 bg-amber-500 mx-auto mt-4 rounded-full"></div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+
+        <!-- Product 1 -->
+        <div
+          class="bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition border border-slate-200 group">
+          <div class="h-52 bg-slate-200 relative overflow-hidden flex items-center justify-center">
+            <i class="fa-solid fa-gears text-6xl text-slate-400 group-hover:scale-110 transition duration-300"></i>
+            <span class="absolute top-4 right-4 bg-teal-800 text-white text-[11px] font-bold px-3 py-1 rounded">Standard
+              & Custom</span>
+          </div>
+          <div class="p-6">
+            <h3 class="text-xl font-bold text-slate-900 group-hover:text-teal-700 transition">Precision Turned
+              Components</h3>
+            <p class="text-slate-600 text-sm mt-2 leading-relaxed">High precision brass, SS, and mild steel CNC
+              components engineered for automotive and electrical assemblies.</p>
+            <a href="#"
+              class="mt-4 inline-flex items-center gap-2 text-teal-700 font-semibold text-xs tracking-wider uppercase hover:text-amber-600 transition">
+              View Specs <i class="fa-solid fa-arrow-right"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- Product 2 -->
+        <div
+          class="bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition border border-slate-200 group">
+          <div class="h-52 bg-slate-200 relative overflow-hidden flex items-center justify-center">
+            <i
+              class="fa-solid fa-layer-group text-6xl text-slate-400 group-hover:scale-110 transition duration-300"></i>
+            <span class="absolute top-4 right-4 bg-teal-800 text-white text-[11px] font-bold px-3 py-1 rounded">Heavy
+              Duty</span>
+          </div>
+          <div class="p-6">
+            <h3 class="text-xl font-bold text-slate-900 group-hover:text-teal-700 transition">Sheet Metal Enclosures &
+              Stampings</h3>
+            <p class="text-slate-600 text-sm mt-2 leading-relaxed">Custom deep drawn parts, laser-cut panels, and
+              industrial enclosures tailored for electronics & machinery.</p>
+            <a href="#"
+              class="mt-4 inline-flex items-center gap-2 text-teal-700 font-semibold text-xs tracking-wider uppercase hover:text-amber-600 transition">
+              View Specs <i class="fa-solid fa-arrow-right"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- Product 3 -->
+        <div
+          class="bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition border border-slate-200 group">
+          <div class="h-52 bg-slate-200 relative overflow-hidden flex items-center justify-center">
+            <i
+              class="fa-solid fa-screwdriver-wrench text-6xl text-slate-400 group-hover:scale-110 transition duration-300"></i>
+            <span class="absolute top-4 right-4 bg-teal-800 text-white text-[11px] font-bold px-3 py-1 rounded">ISO
+              Grade</span>
+          </div>
+          <div class="p-6">
+            <h3 class="text-xl font-bold text-slate-900 group-hover:text-teal-700 transition">Industrial Fasteners &
+              Hardware</h3>
+            <p class="text-slate-600 text-sm mt-2 leading-relaxed">High tensile bolts, threaded rods, special washers,
+              and heavy structural mounting fixtures.</p>
+            <a href="#"
+              class="mt-4 inline-flex items-center gap-2 text-teal-700 font-semibold text-xs tracking-wider uppercase hover:text-amber-600 transition">
+              View Specs <i class="fa-solid fa-arrow-right"></i>
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT & INFRASTRUCTURE SECTION -->
+  <section id="about" class="py-20 bg-white border-t border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+      <div class="space-y-6">
+        <span class="text-teal-700 font-bold uppercase tracking-widest text-xs">About Metal Plus India</span>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900">Your Trusted Partner in Engineered Metal
+          Solutions</h2>
+        <p class="text-slate-600 leading-relaxed text-sm sm:text-base">
+          Metal Plus India has built an industrial reputation for manufacturing excellence, integrating advanced CNC
+          machinery, specialized stamping presses, and rigorous laboratory quality checks.
+        </p>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+          <div class="p-4 bg-slate-50 rounded-lg border-l-4 border-teal-700">
+            <h4 class="font-bold text-slate-900 text-sm">Ultra-Tight Tolerances</h4>
+            <p class="text-xs text-slate-500 mt-1">Accuracy up to microns with automated CMM verification.</p>
+          </div>
+          <div class="p-4 bg-slate-50 rounded-lg border-l-4 border-amber-500">
+            <h4 class="font-bold text-slate-900 text-sm">In-House Tool Room</h4>
+            <p class="text-xs text-slate-500 mt-1">Rapid prototyping, die maintenance, and custom tooling.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="relative bg-slate-900 rounded-2xl p-8 text-white">
+        <h3 class="text-2xl font-bold mb-4">Request a Custom Proposal</h3>
+        <p class="text-xs text-slate-300 mb-6">Send us your technical drawings (.dwg, .dxf, .step, .pdf) for instant
+          quotation.</p>
+        <form class="space-y-4">
+          <input type="text" placeholder="Full Name"
+            class="w-full bg-slate-800 border border-slate-700 rounded px-4 py-2.5 text-sm text-white focus:outline-none focus:border-teal-400">
+          <input type="email" placeholder="Business Email"
+            class="w-full bg-slate-800 border border-slate-700 rounded px-4 py-2.5 text-sm text-white focus:outline-none focus:border-teal-400">
+          <textarea rows="3" placeholder="Component Specifications or Requirement Details"
+            class="w-full bg-slate-800 border border-slate-700 rounded px-4 py-2.5 text-sm text-white focus:outline-none focus:border-teal-400"></textarea>
+          <button type="submit"
+            class="w-full bg-teal-600 hover:bg-teal-700 font-bold py-3 rounded text-xs uppercase tracking-wider transition">Send
+            Inquiry</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="bg-slate-950 text-slate-400 text-sm pt-16 pb-8 border-t border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 grid grid-cols-1 md:grid-cols-4 gap-10 mb-12">
+      <div class="space-y-4">
+        <span class="text-xl font-bold text-white tracking-wider">METAL PLUS INDIA</span>
+        <p class="text-xs text-slate-400 leading-relaxed">
+          Pioneering high-grade precision components, metal fabrications, and customized engineering services globally.
+        </p>
+      </div>
+      <div>
+        <h4 class="text-white font-semibold mb-4 text-xs uppercase tracking-wider">Quick Navigation</h4>
+        <ul class="space-y-2 text-xs">
+          <li><a href="#" class="hover:text-white transition">Home</a></li>
+          <li><a href="#" class="hover:text-white transition">Company Profile</a></li>
+          <li><a href="#" class="hover:text-white transition">Quality Testing Lab</a></li>
+          <li><a href="#" class="hover:text-white transition">R&D Capabilities</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="text-white font-semibold mb-4 text-xs uppercase tracking-wider">Products</h4>
+        <ul class="space-y-2 text-xs">
+          <li><a href="#" class="hover:text-white transition">CNC Turned Parts</a></li>
+          <li><a href="#" class="hover:text-white transition">Precision Stampings</a></li>
+          <li><a href="#" class="hover:text-white transition">Metal Hardware & Fasteners</a></li>
+          <li><a href="#" class="hover:text-white transition">Custom Fabrications</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="text-white font-semibold mb-4 text-xs uppercase tracking-wider">Corporate Office</h4>
+        <p class="text-xs leading-relaxed">
+          Metal Plus India Facility,<br>
+          Industrial Growth Zone, India.<br>
+          <strong>Phone:</strong> +91 98765 43210<br>
+          <strong>Email:</strong> sales@metalplusindia.com
+        </p>
+      </div>
+    </div>
+    <div class="max-w-7xl mx-auto px-4 border-t border-slate-900 pt-6 text-center text-xs text-slate-600">
+      &copy; 2026 Metal Plus India. All rights reserved. Designed with industrial UI standards.
+    </div>
+  </footer>
+
+  <!-- ================= JAVASCRIPT ================= -->
+  <script>
+    // 1. HERO SLIDER FUNCTIONALITY
+    let currentSlide = 0;
+    const slides = document.querySelectorAll('.carousel-slide');
+    const dots = document.querySelectorAll('.slider-dot');
+
+    function showSlide(index) {
+      slides.forEach((s, i) => {
+        s.classList.toggle('active', i === index);
+      });
+      dots.forEach((d, i) => {
+        d.classList.toggle('bg-teal-400', i === index);
+        d.classList.toggle('bg-slate-700', i !== index);
+      });
+      currentSlide = index;
+    }
+
+    function moveSlide(step) {
+      let next = currentSlide + step;
+      if (next >= slides.length) next = 0;
+      if (next < 0) next = slides.length - 1;
+      showSlide(next);
+    }
+
+    function goToSlide(idx) {
+      showSlide(idx);
+    }
+
+    setInterval(() => moveSlide(1), 6000);
+
+    // 2. HORIZONTAL LANGUAGE SWITCHER LOGIC
+    const dictionary = {
+      en: {
+        dir: "ltr",
+        navHome: "Home",
+        navAbout: "About Us",
+        navProducts: "Products & Solutions",
+        navInfra: "Infrastructure",
+        navQuality: "Quality Policy",
+        navContact: "Contact Us",
+        btnQuote: "REQUEST A QUOTE",
+        h1Title: "High Performance <br><span class='text-amber-400'>Metal Fabrication &</span> Turned Components",
+        h1Desc: "Delivering high-tolerance custom sheet metal, CNC precision components, and heavy engineering solutions designed to exceed global industrial standards.",
+        btnH1: "Explore Products",
+        btnH2: "Company Profile",
+        stat1: "Years Experience",
+        stat2: "Component Designs",
+        stat3: "Quality Audited",
+        stat4: "Export Nations",
+        secSub: "Certified Portfolio",
+        secTitle: "Precision Metal Products",
+        p1Title: "Precision Turned Parts",
+        p1Desc: "High precision brass, mild steel, and stainless steel machined CNC parts for automotive and industrial engineering.",
+        p2Title: "Sheet Metal Enclosures",
+        p2Desc: "Laser-cut, stamped, and bent metal assemblies with anti-corrosion powder coating.",
+        p3Title: "High-Tensile Fasteners",
+        p3Desc: "Industrial bolts, threaded studs, custom nuts, and structural hardware compliant with DIN / ISO norms."
+      },
+      hi: {
+        dir: "ltr",
+        navHome: "मुख्य पृष्ठ",
+        navAbout: "हमारे बारे में",
+        navProducts: "उत्पाद एवं सेवाएं",
+        navInfra: "इन्फ्रास्ट्रक्चर",
+        navQuality: "गुणवत्ता नीति",
+        navContact: "संपर्क करें",
+        btnQuote: "कोटेशन मांगें",
+        h1Title: "उच्च प्रदर्शन <br><span class='text-amber-400'>मेटल फैब्रिकेशन एवं</span> टर्न्ड कंपोनेंट्स",
+        h1Desc: "ऑटोमोटिव और भारी इंजीनियरिंग उद्योगों के लिए उच्च परिशुद्धता वाले ब्रास और स्टील पार्ट्स का विश्वस्तरीय निर्माण।",
+        btnH1: "उत्पाद देखें",
+        btnH2: "कंपनी प्रोफाइल",
+        stat1: "वर्षों का अनुभव",
+        stat2: "कंपोनेंट डिज़ाइन्स",
+        stat3: "गुणवत्ता प्रमाणित",
+        stat4: "निर्यात देश",
+        secSub: "प्रमाणित कैटलॉग",
+        secTitle: "सटीक मेटल उत्पाद",
+        p1Title: "प्रिसिजन टर्न्ड पार्ट्स",
+        p1Desc: "ऑटोमोटिव और भारी उद्योगों के लिए उच्च गुणवत्ता वाले सीएनसी कंपोनेंट्स।",
+        p2Title: "शीट मेटल एनक्लोजर्स",
+        p2Desc: "लेजर कटिंग और स्टैम्पिंग से तैयार मजबूत मेटल कैबिनेट और बॉक्स।",
+        p3Title: "हाई-टेंसिल फास्टनर्स",
+        p3Desc: "DIN और ISO गुणवत्ता मानकों के अनुसार निर्मित बोल्ट और नट्स।"
+      },
+      de: {
+        dir: "ltr",
+        navHome: "Startseite",
+        navAbout: "Über Uns",
+        navProducts: "Produkte",
+        navInfra: "Infrastruktur",
+        navQuality: "Qualitätsrichtlinie",
+        navContact: "Kontakt",
+        btnQuote: "ANGEBOT ANFORDERN",
+        h1Title: "Hochpräzise <br><span class='text-amber-400'>Metallverarbeitung &</span> Drehteile",
+        h1Desc: "Herstellung von hochpräzisen CNC-Drehteilen und Blechbearbeitung für anspruchsvolle Industriebereiche.",
+        btnH1: "Produkte Entdecken",
+        btnH2: "Unternehmensprofil",
+        stat1: "Jahre Erfahrung",
+        stat2: "Komponenten",
+        stat3: "Geprüfte Qualität",
+        stat4: "Exportländer",
+        secSub: "Zertifiziertes Portfolio",
+        secTitle: "Präzisionsmetallprodukte",
+        p1Title: "Präzisionsdrehteile",
+        p1Desc: "CNC-Drehteile für Automobil- und Industrietechnik.",
+        p2Title: "Blechgehäuse",
+        p2Desc: "Lasergeschnittene und gestanzte Baugruppen.",
+        p3Title: "Verbindungstechnik",
+        p3Desc: "Industrieschrauben und Muttern nach DIN/ISO."
+      },
+      es: {
+        dir: "ltr",
+        navHome: "Inicio",
+        navAbout: "Nosotros",
+        navProducts: "Productos",
+        navInfra: "Infraestructura",
+        navQuality: "Calidad",
+        navContact: "Contacto",
+        btnQuote: "SOLICITAR COTIZACIÓN",
+        h1Title: "Fabricación Metálica <br><span class='text-amber-400'>de Alto Rendimiento</span> y Piezas Torneadas",
+        h1Desc: "Fabricación global de piezas CNC y gabinetes metálicos con tolerancias de precisión extrema.",
+        btnH1: "Explorar Productos",
+        btnH2: "Perfil de Empresa",
+        stat1: "Años Experiencia",
+        stat2: "Diseños de Piezas",
+        stat3: "Calidad Auditada",
+        stat4: "Países Exportación",
+        secSub: "Portafolio Certificado",
+        secTitle: "Productos Metálicos de Precisión",
+        p1Title: "Piezas Torneadas CNC",
+        p1Desc: "Componentes mecanizados de alta precisión en latón y acero.",
+        p2Title: "Gabinetes Metálicos",
+        p2Desc: "Cajas metálicas cortadas por láser y pintura electrostática.",
+        p3Title: "Tornillos de Alta Resistencia",
+        p3Desc: "Pernos y tuercas industriales según normas DIN / ISO."
+      },
+      ar: {
+        dir: "rtl",
+        navHome: "الرئيسية",
+        navAbout: "من نحن",
+        navProducts: "المنتجات",
+        navInfra: "البنية التحتية",
+        navQuality: "سياسة الجودة",
+        navContact: "اتصل بنا",
+        btnQuote: "طلب عرض أسعار",
+        h1Title: "تصنيع المعادن <br><span class='text-amber-400'>عالية الدقة و</span> قطع الغيار المخروطة",
+        h1Desc: "تصنيع وتصدير المكونات المعدنية المخصصة المصنوعة بدقة متناهية للصناعات العالمية الكبرى.",
+        btnH1: "استكشاف المنتجات",
+        btnH2: "الملف التعريفي",
+        stat1: "سنوات الخبرة",
+        stat2: "تصاميم المنتجات",
+        stat3: "جودة معتمدة",
+        stat4: "دول التصدير",
+        secSub: "الكتالوج المعتمد",
+        secTitle: "منتجات معدنية دقيقة",
+        p1Title: "قطع غيار مخروطة CNC",
+        p1Desc: "مكونات معدنية دقيقة للصناعات الميكانيكية والسيارات.",
+        p2Title: "خزائن الصفائح المعدنية",
+        p2Desc: "تجميعات معدنية مقطوعة بالليزر ومطلية لمقاومة التآكل.",
+        p3Title: "مثبتات عالية القوة",
+        p3Desc: "مسامير وصواميل صناعية معتمدة دولياً."
+      }
+    };
+
+    function setLanguage(lang) {
+      const data = dictionary[lang] || dictionary.en;
+      document.getElementById('html-root').setAttribute('dir', data.dir);
+
+      // Active button styling
+      document.querySelectorAll('.lang-pill').forEach(btn => {
+        btn.classList.remove('bg-teal-600', 'text-white', 'shadow-sm');
+        btn.classList.add('text-slate-400');
+      });
+      const activeBtn = document.getElementById('lang-btn-' + lang);
+      if (activeBtn) {
+        activeBtn.classList.remove('text-slate-400');
+        activeBtn.classList.add('bg-teal-600', 'text-white', 'shadow-sm');
+      }
+
+      // Update text
+      document.getElementById('nav-home').innerText = data.navHome;
+      document.getElementById('nav-about').innerText = data.navAbout;
+      document.getElementById('nav-products').innerText = data.navProducts;
+      document.getElementById('nav-infra').innerText = data.navInfra;
+      document.getElementById('nav-quality').innerText = data.navQuality;
+      document.getElementById('nav-contact').innerText = data.navContact;
+      document.getElementById('btn-quote').querySelector('span').innerText = data.btnQuote;
+
+      document.getElementById('hero-title-1').innerHTML = data.h1Title;
+      document.getElementById('hero-desc-1').innerText = data.h1Desc;
+      document.getElementById('btn-hero-1').innerText = data.btnH1;
+      document.getElementById('btn-hero-2').innerHTML = `${data.btnH2} <i class="fa-solid fa-circle-play ml-1"></i>`;
+
+      document.getElementById('stat-1').innerText = data.stat1;
+      document.getElementById('stat-2').innerText = data.stat2;
+      document.getElementById('stat-3').innerText = data.stat3;
+      document.getElementById('stat-4').innerText = data.stat4;
+
+      document.getElementById('sec-subtag').innerText = data.secSub;
+      document.getElementById('sec-title').innerText = data.secTitle;
+      document.getElementById('p1-title').innerText = data.p1Title;
+      document.getElementById('p1-desc').innerText = data.p1Desc;
+      document.getElementById('p2-title').innerText = data.p2Title;
+      //document.getElementById('p2-desc').innerText = data.p
+
+      document.getElementById('p3-title').innerText = data.p3Title;
+      document.getElementById('p3-desc').innerText = data.p3Desc;
+    }
+  </script>
+
+</body>
+
+</html>
