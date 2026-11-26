@@ -44,7 +44,8 @@ class HomePageCMS extends FilamentPage implements HasForms
             'og_image' => $page->og_image,
 
             // Hero
-            'hero_is_active' => $hero?->is_active ?? true,
+            'hero_is_enabled' => $hero?->isEnabled() ?? true,
+            'hero_is_active' => $hero?->isEnabled() ?? true,
             'hero_badge_text' => $hero?->getSetting('badge_text', 'LIVE AUTOMATED MANUFACTURING'),
             'hero_badge_icon' => $hero?->getSetting('badge_icon', 'fa-solid fa-circle-dot'),
             'hero_title' => $hero?->title ?? 'Advanced Metal Fabrication & Turnkey Fire Protection',
@@ -59,12 +60,14 @@ class HomePageCMS extends FilamentPage implements HasForms
             'hero_button2_url' => $hero?->getSetting('button2_url', '#contact'),
 
             // Stats
-            'stats_is_active' => $stats?->is_active ?? true,
+            'stats_is_enabled' => $stats?->isEnabled() ?? true,
+            'stats_is_active' => $stats?->isEnabled() ?? true,
             'stats_kicker' => $stats?->getSetting('kicker', 'PROVEN INDUSTRIAL BENCHMARKS & VERIFIED TRACK RECORD'),
             'stats_items' => $stats?->getSetting('items', []),
 
             // Services
-            'services_is_active' => $services?->is_active ?? true,
+            'services_is_enabled' => $services?->isEnabled() ?? true,
+            'services_is_active' => $services?->isEnabled() ?? true,
             'services_badge_text' => $services?->getSetting('badge_text', 'PREMIER DESTINATION FOR ADVANCED METAL FABRICATION, FIRE PROTECTION & INDUSTRIAL AUTOMATION'),
             'services_title' => $services?->title ?? 'Specialized Industrial Services & Turnkey Solutions',
             'services_title_highlight' => $services?->getSetting('title_highlight', 'Services & Turnkey Solutions'),
@@ -75,7 +78,8 @@ class HomePageCMS extends FilamentPage implements HasForms
             'capability_ribbon' => $services?->getSetting('capability_ribbon', []),
 
             // Consultation
-            'consultation_is_active' => $consultation?->is_active ?? true,
+            'consultation_is_enabled' => $consultation?->isEnabled() ?? true,
+            'consultation_is_active' => $consultation?->isEnabled() ?? true,
             'consultation_badge_text' => $consultation?->getSetting('badge_text', 'Direct Engineering Consultation Desk'),
             'consultation_badge_icon' => $consultation?->getSetting('badge_icon', 'fa-solid fa-headset'),
             'consultation_title' => $consultation?->title ?? 'Need Custom Drawings or Immediate RFQ Estimation?',
@@ -85,7 +89,8 @@ class HomePageCMS extends FilamentPage implements HasForms
             'consultation_whatsapp' => $consultation?->getSetting('whatsapp', '+91 93024 55550'),
 
             // About Intro
-            'about_intro_is_active' => $aboutIntro?->is_active ?? true,
+            'about_intro_is_enabled' => $aboutIntro?->isEnabled() ?? true,
+            'about_intro_is_active' => $aboutIntro?->isEnabled() ?? true,
             'about_intro_badge' => $aboutIntro?->getSetting('badge', 'About Metal Plus India'),
             'about_intro_heading' => $aboutIntro?->title ?? 'Your Trusted Partner in Engineered Metal Solutions',
             'about_intro_description' => $aboutIntro?->content ?? 'Metal Plus India has built an industrial reputation for manufacturing excellence, integrating advanced CNC machinery, specialized stamping presses, and rigorous laboratory quality checks.',
@@ -106,10 +111,10 @@ class HomePageCMS extends FilamentPage implements HasForms
                         Forms\Components\Tabs\Tab::make('Hero Section')
                             ->icon('heroicon-o-presentation-chart-bar')
                             ->schema([
-                                Forms\Components\Toggle::make('hero_is_active')
-                                    ->label('Enable Hero Section')
+                                Forms\Components\Toggle::make('hero_is_enabled')
+                                    ->label('Show Hero Section on Website')
                                     ->default(true)
-                                    ->helperText('Toggle visibility of the video background and top hero banner on the homepage.')
+                                    ->helperText('Enable to display this section on the frontend.')
                                     ->columnSpanFull(),
 
                                 Forms\Components\Section::make('Hero Headlines & Call to Action')
@@ -182,10 +187,10 @@ class HomePageCMS extends FilamentPage implements HasForms
                         Forms\Components\Tabs\Tab::make('Statistics Strip')
                             ->icon('heroicon-o-chart-bar')
                             ->schema([
-                                Forms\Components\Toggle::make('stats_is_active')
-                                    ->label('Enable Statistics Strip')
+                                Forms\Components\Toggle::make('stats_is_enabled')
+                                    ->label('Show Statistics Section on Website')
                                     ->default(true)
-                                    ->helperText('Display the key metric counters section below the hero banner.')
+                                    ->helperText('Enable to display this section on the frontend.')
                                     ->columnSpanFull(),
 
                                 Forms\Components\TextInput::make('stats_kicker')
@@ -231,9 +236,10 @@ class HomePageCMS extends FilamentPage implements HasForms
                         Forms\Components\Tabs\Tab::make('Services & Pillars')
                             ->icon('heroicon-o-wrench-screwdriver')
                             ->schema([
-                                Forms\Components\Toggle::make('services_is_active')
-                                    ->label('Enable Services Section')
+                                Forms\Components\Toggle::make('services_is_enabled')
+                                    ->label('Show Services & Pillars Section on Website')
                                     ->default(true)
+                                    ->helperText('Enable to display this section on the frontend.')
                                     ->columnSpanFull(),
 
                                 Forms\Components\Section::make('Section Headings & Official Reference')
@@ -307,9 +313,10 @@ class HomePageCMS extends FilamentPage implements HasForms
                         Forms\Components\Tabs\Tab::make('Consultation Desk')
                             ->icon('heroicon-o-chat-bubble-left-right')
                             ->schema([
-                                Forms\Components\Toggle::make('consultation_is_active')
-                                    ->label('Enable Consultation Desk Banner')
+                                Forms\Components\Toggle::make('consultation_is_enabled')
+                                    ->label('Show Consultation Desk Section on Website')
                                     ->default(true)
+                                    ->helperText('Enable to display this section on the frontend.')
                                     ->columnSpanFull(),
 
                                 Forms\Components\TextInput::make('consultation_badge_text')
@@ -347,9 +354,10 @@ class HomePageCMS extends FilamentPage implements HasForms
                         Forms\Components\Tabs\Tab::make('About & Proposal')
                             ->icon('heroicon-o-building-office-2')
                             ->schema([
-                                Forms\Components\Toggle::make('about_intro_is_active')
-                                    ->label('Enable About / Proposal Section')
+                                Forms\Components\Toggle::make('about_intro_is_enabled')
+                                    ->label('Show About & Proposal Section on Website')
                                     ->default(true)
+                                    ->helperText('Enable to display this section on the frontend.')
                                     ->columnSpanFull(),
 
                                 Forms\Components\Section::make('Left Column: Company Story & Features')
@@ -450,15 +458,22 @@ class HomePageCMS extends FilamentPage implements HasForms
             'og_image' => $data['og_image'] ?? null,
         ]);
 
+        $heroEnabled = (bool) ($data['hero_is_enabled'] ?? $data['hero_is_active'] ?? true);
+        $statsEnabled = (bool) ($data['stats_is_enabled'] ?? $data['stats_is_active'] ?? true);
+        $servicesEnabled = (bool) ($data['services_is_enabled'] ?? $data['services_is_active'] ?? true);
+        $consultationEnabled = (bool) ($data['consultation_is_enabled'] ?? $data['consultation_is_active'] ?? true);
+        $aboutIntroEnabled = (bool) ($data['about_intro_is_enabled'] ?? $data['about_intro_is_active'] ?? true);
+
         // 2. Hero Section
         PageSection::updateOrCreate(
             ['page_id' => $page->id, 'section_key' => 'hero'],
             [
                 'title' => $data['hero_title'] ?? 'Advanced Metal Fabrication & Turnkey Fire Protection',
                 'subtitle' => $data['hero_description'] ?? null,
-                'is_active' => (bool) ($data['hero_is_active'] ?? true),
+                'is_active' => $heroEnabled,
                 'sort_order' => 1,
                 'data' => [
+                    'is_enabled' => $heroEnabled,
                     'badge_text' => $data['hero_badge_text'] ?? null,
                     'badge_icon' => $data['hero_badge_icon'] ?? 'fa-solid fa-circle-dot',
                     'media_type' => $data['hero_media_type'] ?? 'video',
@@ -496,9 +511,10 @@ class HomePageCMS extends FilamentPage implements HasForms
             ['page_id' => $page->id, 'section_key' => 'stats'],
             [
                 'title' => 'Proven Industrial Benchmarks & Verified Track Record',
-                'is_active' => (bool) ($data['stats_is_active'] ?? true),
+                'is_active' => $statsEnabled,
                 'sort_order' => 2,
                 'data' => [
+                    'is_enabled' => $statsEnabled,
                     'kicker' => $data['stats_kicker'] ?? 'PROVEN INDUSTRIAL BENCHMARKS & VERIFIED TRACK RECORD',
                     'items' => $data['stats_items'] ?? [],
                 ],
@@ -511,9 +527,10 @@ class HomePageCMS extends FilamentPage implements HasForms
             [
                 'title' => $data['services_title'] ?? 'Specialized Industrial Services & Turnkey Solutions',
                 'subtitle' => $data['services_badge_text'] ?? null,
-                'is_active' => (bool) ($data['services_is_active'] ?? true),
+                'is_active' => $servicesEnabled,
                 'sort_order' => 3,
                 'data' => [
+                    'is_enabled' => $servicesEnabled,
                     'badge_text' => $data['services_badge_text'] ?? null,
                     'title_highlight' => $data['services_title_highlight'] ?? null,
                     'portal_label' => $data['services_portal_label'] ?? 'Official Portal:',
@@ -531,9 +548,10 @@ class HomePageCMS extends FilamentPage implements HasForms
             [
                 'title' => $data['consultation_title'] ?? 'Need Custom Drawings or Immediate RFQ Estimation?',
                 'subtitle' => $data['consultation_description'] ?? null,
-                'is_active' => (bool) ($data['consultation_is_active'] ?? true),
+                'is_active' => $consultationEnabled,
                 'sort_order' => 4,
                 'data' => [
+                    'is_enabled' => $consultationEnabled,
                     'badge_text' => $data['consultation_badge_text'] ?? null,
                     'badge_icon' => $data['consultation_badge_icon'] ?? 'fa-solid fa-headset',
                     'rfq_btn_text' => $data['consultation_rfq_btn_text'] ?? 'Request Fast Quote',
@@ -550,9 +568,10 @@ class HomePageCMS extends FilamentPage implements HasForms
                 'title' => $data['about_intro_heading'] ?? 'Your Trusted Partner in Engineered Metal Solutions',
                 'subtitle' => $data['about_intro_badge'] ?? 'About Metal Plus India',
                 'content' => $data['about_intro_description'] ?? null,
-                'is_active' => (bool) ($data['about_intro_is_active'] ?? true),
+                'is_active' => $aboutIntroEnabled,
                 'sort_order' => 5,
                 'data' => [
+                    'is_enabled' => $aboutIntroEnabled,
                     'badge' => $data['about_intro_badge'] ?? 'About Metal Plus India',
                     'features' => $data['about_intro_features'] ?? [],
                     'proposal_title' => $data['about_intro_proposal_title'] ?? 'Request a Custom Proposal',

@@ -10,6 +10,13 @@
   $statsSec = $aboutPage->section('stats');
   $clientsSec = $aboutPage->section('clients');
   $ctaSec = $aboutPage->section('cta');
+
+  $heroEnabled = $aboutPage->isSectionEnabled('hero');
+  $overviewEnabled = $aboutPage->isSectionEnabled('overview');
+  $infraEnabled = $aboutPage->isSectionEnabled('infrastructure');
+  $statsEnabled = $aboutPage->isSectionEnabled('stats');
+  $clientsEnabled = $aboutPage->isSectionEnabled('clients');
+  $ctaEnabled = $aboutPage->isSectionEnabled('cta');
 @endphp
 
 @section('seo')
@@ -39,7 +46,7 @@
   <!-- ==========================================
        HERO BANNER
        ========================================== -->
-  @if($heroSec?->isEnabled() ?? true)
+  @if($heroEnabled)
     <section class="py-14 sm:py-20 bg-gradient-to-b from-slate-900 via-slate-950 to-slate-950 border-b border-slate-800 relative">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 text-center">
         <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-mono font-bold tracking-wider uppercase bg-teal-950/80 text-teal-300 border border-teal-500/30 mb-4">
@@ -59,14 +66,14 @@
   <!-- ==========================================
        COMPANY OVERVIEW & HIGHLIGHTS
        ========================================== -->
-  @if(($overviewSec?->isEnabled() ?? true) || ($infraSec?->isEnabled() ?? true))
+  @if($overviewEnabled || $infraEnabled)
     <section class="py-16 sm:py-20 bg-slate-950 border-b border-slate-800">
       <div class="max-w-7xl mx-auto px-4 sm:px-6">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
           
           <!-- Left Column: Story -->
-          @if($overviewSec?->isEnabled() ?? true)
-            <div class="{{ ($infraSec?->isEnabled() ?? true) ? 'lg:col-span-7' : 'lg:col-span-12' }} space-y-6">
+          @if($overviewEnabled)
+            <div class="{{ $infraEnabled ? 'lg:col-span-7' : 'lg:col-span-12' }} space-y-6">
               <div class="inline-flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-teal-400">
                 <span class="w-2 h-2 rounded-full bg-teal-400"></span>
                 <span>{{ $overviewSec?->getSetting('kicker', 'Who We Are') }}</span>
@@ -133,8 +140,8 @@
           @endif
 
           <!-- Right Column: Infrastructure Card -->
-          @if($infraSec?->isEnabled() ?? true)
-            <div class="{{ ($overviewSec?->isEnabled() ?? true) ? 'lg:col-span-5' : 'lg:col-span-12' }}">
+          @if($infraEnabled)
+            <div class="{{ $overviewEnabled ? 'lg:col-span-5' : 'lg:col-span-12' }}">
               <div class="p-8 rounded-2xl bg-gradient-to-br from-slate-900 via-slate-900/90 to-slate-950 border border-slate-800 relative shadow-2xl">
                 <h3 class="text-lg font-bold text-white mb-4 flex items-center gap-2">
                   <i class="{{ $infraSec?->getSetting('icon', 'fa-solid fa-industry') }} text-teal-400"></i>
@@ -179,7 +186,7 @@
   <!-- ==========================================
        STATS STRIP
        ========================================== -->
-  @if($statsSec?->isEnabled() ?? true)
+  @if($statsEnabled)
     <section class="py-12 bg-slate-900 border-b border-slate-800">
       <div class="max-w-7xl mx-auto px-4 sm:px-6">
         <div class="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
@@ -206,7 +213,7 @@
   <!-- ==========================================
        CLIENTS LOGO GRID
        ========================================== -->
-  @if(($clientsSec?->isEnabled() ?? true) && $clients->count() > 0)
+  @if($clientsEnabled && $clients->count() > 0)
     <section class="py-16 bg-slate-950 border-b border-slate-800">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 text-center">
         <h3 class="text-xs font-mono font-bold uppercase tracking-wider text-slate-400 mb-8">
@@ -234,7 +241,7 @@
   <!-- ==========================================
        CTA SECTION
        ========================================== -->
-  @if($ctaSec?->isEnabled() ?? true)
+  @if($ctaEnabled)
     <section class="py-16 bg-gradient-to-r from-teal-950 via-slate-900 to-amber-950">
       <div class="max-w-5xl mx-auto px-4 sm:px-6 text-center space-y-6">
         <h2 class="text-2xl sm:text-4xl font-black text-white tracking-tight">

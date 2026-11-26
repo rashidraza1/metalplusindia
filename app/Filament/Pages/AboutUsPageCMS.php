@@ -44,14 +44,16 @@ class AboutUsPageCMS extends FilamentPage implements HasForms
             'og_image' => $page->og_image,
 
             // Hero
-            'hero_is_active' => $hero?->is_active ?? true,
+            'hero_is_enabled' => $hero?->isEnabled() ?? true,
+            'hero_is_active' => $hero?->isEnabled() ?? true,
             'hero_badge_text' => $hero?->getSetting('badge_text', 'ISO 9001:2015 Accredited Facility'),
             'hero_badge_icon' => $hero?->getSetting('badge_icon', 'fa-solid fa-certificate'),
             'hero_heading' => $hero?->title ?? 'Engineering Excellence & Precision Fabrication',
             'hero_description' => $hero?->content ?? 'Metal Plus India is an Indore-based premier heavy engineering and manufacturing enterprise specializing in high-tolerance metal products, turnkey fire protection, motorized rolling access, cleanroom systems, and industrial pressure vessels.',
 
             // Overview & Story
-            'overview_is_active' => $overview?->is_active ?? true,
+            'overview_is_enabled' => $overview?->isEnabled() ?? true,
+            'overview_is_active' => $overview?->isEnabled() ?? true,
             'overview_kicker' => $overview?->getSetting('kicker', 'Who We Are'),
             'overview_heading' => $overview?->title ?? '25+ Years of Engineered Reliability for Critical Infrastructure',
             'overview_paragraphs' => $overview?->getSetting('paragraphs', [
@@ -75,7 +77,8 @@ class AboutUsPageCMS extends FilamentPage implements HasForms
             ]),
 
             // Infrastructure Card
-            'infra_is_active' => $infrastructure?->is_active ?? true,
+            'infra_is_enabled' => $infrastructure?->isEnabled() ?? true,
+            'infra_is_active' => $infrastructure?->isEnabled() ?? true,
             'infra_title' => $infrastructure?->title ?? 'Core Manufacturing Infrastructure',
             'infra_icon' => $infrastructure?->getSetting('icon', 'fa-solid fa-industry'),
             'infra_items' => $infrastructure?->getSetting('items', [
@@ -89,12 +92,15 @@ class AboutUsPageCMS extends FilamentPage implements HasForms
             'infra_location_value' => $infrastructure?->getSetting('location_value', 'Indore, Madhya Pradesh, India'),
 
             // Stats & Clients
-            'stats_is_active' => $stats?->is_active ?? true,
-            'clients_is_active' => $clients?->is_active ?? true,
+            'stats_is_enabled' => $stats?->isEnabled() ?? true,
+            'stats_is_active' => $stats?->isEnabled() ?? true,
+            'clients_is_enabled' => $clients?->isEnabled() ?? true,
+            'clients_is_active' => $clients?->isEnabled() ?? true,
             'clients_heading' => $clients?->getSetting('heading', 'Trusted by Industry Leaders Across Key Sectors'),
 
             // Call to Action
-            'cta_is_active' => $cta?->is_active ?? true,
+            'cta_is_enabled' => $cta?->isEnabled() ?? true,
+            'cta_is_active' => $cta?->isEnabled() ?? true,
             'cta_heading' => $cta?->title ?? 'Ready to Discuss Your Project Requirements?',
             'cta_description' => $cta?->subtitle ?? 'Our engineering desk is ready to review your specifications and provide competitive turnkey estimates with verified timelines.',
             'cta_btn1_text' => $cta?->getSetting('btn1_text', 'Request Custom Proposal'),
@@ -114,9 +120,10 @@ class AboutUsPageCMS extends FilamentPage implements HasForms
                         Forms\Components\Tabs\Tab::make('Hero Banner')
                             ->icon('heroicon-o-presentation-chart-bar')
                             ->schema([
-                                Forms\Components\Toggle::make('hero_is_active')
-                                    ->label('Enable Hero Banner')
+                                Forms\Components\Toggle::make('hero_is_enabled')
+                                    ->label('Show Hero Banner on Website')
                                     ->default(true)
+                                    ->helperText('Enable to display this section on the frontend.')
                                     ->columnSpanFull(),
 
                                 Forms\Components\TextInput::make('hero_badge_text')
@@ -142,9 +149,10 @@ class AboutUsPageCMS extends FilamentPage implements HasForms
                         Forms\Components\Tabs\Tab::make('Overview & Story')
                             ->icon('heroicon-o-document-text')
                             ->schema([
-                                Forms\Components\Toggle::make('overview_is_active')
-                                    ->label('Enable Company Overview Section')
+                                Forms\Components\Toggle::make('overview_is_enabled')
+                                    ->label('Show Company Overview & Story on Website')
                                     ->default(true)
+                                    ->helperText('Enable to display this section on the frontend.')
                                     ->columnSpanFull(),
 
                                 Forms\Components\TextInput::make('overview_kicker')
@@ -198,9 +206,10 @@ class AboutUsPageCMS extends FilamentPage implements HasForms
                         Forms\Components\Tabs\Tab::make('Infrastructure Card')
                             ->icon('heroicon-o-cog-6-tooth')
                             ->schema([
-                                Forms\Components\Toggle::make('infra_is_active')
-                                    ->label('Enable Infrastructure Card')
+                                Forms\Components\Toggle::make('infra_is_enabled')
+                                    ->label('Show Core Manufacturing Infrastructure on Website')
                                     ->default(true)
+                                    ->helperText('Enable to display this section on the frontend.')
                                     ->columnSpanFull(),
 
                                 Forms\Components\TextInput::make('infra_title')
@@ -241,17 +250,18 @@ class AboutUsPageCMS extends FilamentPage implements HasForms
                             ->schema([
                                 Forms\Components\Section::make('Statistics Counters')
                                     ->schema([
-                                        Forms\Components\Toggle::make('stats_is_active')
-                                            ->label('Show Statistics Strip on About Page')
+                                        Forms\Components\Toggle::make('stats_is_enabled')
+                                            ->label('Show Metric Counters Strip on Website')
                                             ->default(true)
-                                            ->helperText('Renders the metric counter strip pulled from the Stats Catalog.'),
+                                            ->helperText('Enable to display this section on the frontend.'),
                                     ]),
 
                                 Forms\Components\Section::make('Clients Logo Grid')
                                     ->schema([
-                                        Forms\Components\Toggle::make('clients_is_active')
-                                            ->label('Show Clients Showcase on About Page')
-                                            ->default(true),
+                                        Forms\Components\Toggle::make('clients_is_enabled')
+                                            ->label('Show Clients Logo Grid on Website')
+                                            ->default(true)
+                                            ->helperText('Enable to display this section on the frontend.'),
 
                                         Forms\Components\TextInput::make('clients_heading')
                                             ->label('Showcase Title')
@@ -264,9 +274,10 @@ class AboutUsPageCMS extends FilamentPage implements HasForms
                         Forms\Components\Tabs\Tab::make('Call To Action')
                             ->icon('heroicon-o-megaphone')
                             ->schema([
-                                Forms\Components\Toggle::make('cta_is_active')
-                                    ->label('Enable Bottom CTA Section')
+                                Forms\Components\Toggle::make('cta_is_enabled')
+                                    ->label('Show Call To Action Section on Website')
                                     ->default(true)
+                                    ->helperText('Enable to display this section on the frontend.')
                                     ->columnSpanFull(),
 
                                 Forms\Components\TextInput::make('cta_heading')
@@ -339,6 +350,13 @@ class AboutUsPageCMS extends FilamentPage implements HasForms
             'og_image' => $data['og_image'] ?? null,
         ]);
 
+        $heroEnabled = (bool) ($data['hero_is_enabled'] ?? $data['hero_is_active'] ?? true);
+        $overviewEnabled = (bool) ($data['overview_is_enabled'] ?? $data['overview_is_active'] ?? true);
+        $infraEnabled = (bool) ($data['infra_is_enabled'] ?? $data['infra_is_active'] ?? true);
+        $statsEnabled = (bool) ($data['stats_is_enabled'] ?? $data['stats_is_active'] ?? true);
+        $clientsEnabled = (bool) ($data['clients_is_enabled'] ?? $data['clients_is_active'] ?? true);
+        $ctaEnabled = (bool) ($data['cta_is_enabled'] ?? $data['cta_is_active'] ?? true);
+
         // 2. Hero Section
         PageSection::updateOrCreate(
             ['page_id' => $page->id, 'section_key' => 'hero'],
@@ -346,9 +364,10 @@ class AboutUsPageCMS extends FilamentPage implements HasForms
                 'title' => $data['hero_heading'] ?? 'Engineering Excellence & Precision Fabrication',
                 'subtitle' => $data['hero_badge_text'] ?? null,
                 'content' => $data['hero_description'] ?? null,
-                'is_active' => (bool) ($data['hero_is_active'] ?? true),
+                'is_active' => $heroEnabled,
                 'sort_order' => 1,
                 'data' => [
+                    'is_enabled' => $heroEnabled,
                     'badge_text' => $data['hero_badge_text'] ?? null,
                     'badge_icon' => $data['hero_badge_icon'] ?? 'fa-solid fa-certificate',
                 ],
@@ -361,9 +380,10 @@ class AboutUsPageCMS extends FilamentPage implements HasForms
             [
                 'title' => $data['overview_heading'] ?? '25+ Years of Engineered Reliability for Critical Infrastructure',
                 'subtitle' => $data['overview_kicker'] ?? 'Who We Are',
-                'is_active' => (bool) ($data['overview_is_active'] ?? true),
+                'is_active' => $overviewEnabled,
                 'sort_order' => 2,
                 'data' => [
+                    'is_enabled' => $overviewEnabled,
                     'kicker' => $data['overview_kicker'] ?? 'Who We Are',
                     'paragraphs' => $data['overview_paragraphs'] ?? [],
                     'bullets' => $data['overview_bullets'] ?? [],
@@ -376,9 +396,10 @@ class AboutUsPageCMS extends FilamentPage implements HasForms
             ['page_id' => $page->id, 'section_key' => 'infrastructure'],
             [
                 'title' => $data['infra_title'] ?? 'Core Manufacturing Infrastructure',
-                'is_active' => (bool) ($data['infra_is_active'] ?? true),
+                'is_active' => $infraEnabled,
                 'sort_order' => 3,
                 'data' => [
+                    'is_enabled' => $infraEnabled,
                     'icon' => $data['infra_icon'] ?? 'fa-solid fa-industry',
                     'items' => $data['infra_items'] ?? [],
                     'location_label' => $data['infra_location_label'] ?? 'Facility Location:',
@@ -392,9 +413,11 @@ class AboutUsPageCMS extends FilamentPage implements HasForms
             ['page_id' => $page->id, 'section_key' => 'stats'],
             [
                 'title' => 'Proven Statistics',
-                'is_active' => (bool) ($data['stats_is_active'] ?? true),
+                'is_active' => $statsEnabled,
                 'sort_order' => 4,
-                'data' => [],
+                'data' => [
+                    'is_enabled' => $statsEnabled,
+                ],
             ]
         );
 
@@ -403,9 +426,10 @@ class AboutUsPageCMS extends FilamentPage implements HasForms
             ['page_id' => $page->id, 'section_key' => 'clients'],
             [
                 'title' => $data['clients_heading'] ?? 'Trusted by Industry Leaders Across Key Sectors',
-                'is_active' => (bool) ($data['clients_is_active'] ?? true),
+                'is_active' => $clientsEnabled,
                 'sort_order' => 5,
                 'data' => [
+                    'is_enabled' => $clientsEnabled,
                     'heading' => $data['clients_heading'] ?? 'Trusted by Industry Leaders Across Key Sectors',
                 ],
             ]
@@ -417,9 +441,10 @@ class AboutUsPageCMS extends FilamentPage implements HasForms
             [
                 'title' => $data['cta_heading'] ?? 'Ready to Discuss Your Project Requirements?',
                 'subtitle' => $data['cta_description'] ?? null,
-                'is_active' => (bool) ($data['cta_is_active'] ?? true),
+                'is_active' => $ctaEnabled,
                 'sort_order' => 6,
                 'data' => [
+                    'is_enabled' => $ctaEnabled,
                     'btn1_text' => $data['cta_btn1_text'] ?? null,
                     'btn1_url' => $data['cta_btn1_url'] ?? null,
                     'btn2_text' => $data['cta_btn2_text'] ?? null,

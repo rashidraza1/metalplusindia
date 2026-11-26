@@ -39,7 +39,13 @@ class PageSection extends Model
 
     public function isEnabled(): bool
     {
-        return (bool) $this->is_active;
+        if (isset($this->data['is_enabled'])) {
+            return (bool) $this->data['is_enabled'];
+        }
+        if (!is_null($this->is_active)) {
+            return (bool) $this->is_active;
+        }
+        return true;
     }
 
     public function getSetting(string $key, mixed $default = null): mixed

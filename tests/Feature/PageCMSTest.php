@@ -193,11 +193,173 @@ class PageCMSTest extends TestCase
         $this->assertStringContainsString($uniqueMarker, $responseEnabled->getContent());
 
         // Now disable the section
-        $consultSec->update(['is_active' => false]);
+        $consultSec->update([
+            'is_active' => false,
+            'data' => array_merge($consultSec->data ?? [], ['is_enabled' => false]),
+        ]);
         Cache::forget('page_content_home');
 
         $responseDisabled = $this->get('/en');
         $responseDisabled->assertStatus(200);
         $this->assertStringNotContainsString($uniqueMarker, $responseDisabled->getContent());
+    }
+
+    /** @test */
+    public function services_disabled_does_not_hide_consultation_desk()
+    {
+        $homePage = Page::where('slug', 'home')->first();
+
+        $servicesSec = PageSection::firstOrCreate(
+            ['page_id' => $homePage->id, 'section_key' => 'services'],
+            ['title' => 'Specialized Services Unique Marker ' . uniqid(), 'is_active' => true]
+        );
+        $consultSec = PageSection::firstOrCreate(
+            ['page_id' => $homePage->id, 'section_key' => 'consultation'],
+            ['title' => 'Consultation Desk Unique Marker ' . uniqid(), 'is_active' => true]
+        );
+
+        $servicesMarker = 'SVC_MARKER_' . uniqid();
+        $consultMarker = 'CONSULT_MARKER_' . uniqid();
+
+        $servicesSec->update([
+            'title' => $servicesMarker,
+            'is_active' => false,
+            'data' => array_merge($servicesSec->data ?? [], ['is_enabled' => false]),
+        ]);
+        $consultSec->update([
+            'title' => $consultMarker,
+            'is_active' => true,
+            'data' => array_merge($consultSec->data ?? [], ['is_enabled' => true]),
+        ]);
+
+        Cache::forget('page_content_home');
+        $response = $this->get('/en');
+        $response->assertStatus(200);
+
+        $content = $response->getContent();
+        // Services title should NOT be present
+        $this->assertStringNotContainsString($servicesMarker, $content);
+        // Consultation title MUST still be present
+        $this->assertStringContainsString($consultMarker, $content);
+        // And it should render in the standalone consultation container
+        $this->assertStringContainsString('id="consultation"', $content);
+    }
+
+    /** @test */
+    public function about_overview_and_infrastructure_toggle_independently()
+    {
+        $aboutPage = Page::where('slug', 'about')->first();
+
+        $overviewSec = PageSection::firstOrCreate(
+            ['page_id' => $aboutPage->id, 'section_key' => 'overview'],
+            ['title' => 'Overview Story ' . uniqid(), 'is_active' => true]
+        );
+        $infraSec = PageSection::firstOrCreate(
+            ['page_id' => $aboutPage->id, 'section_key' => 'infrastructure'],
+            ['title' => 'Infrastructure ' . uniqid(), 'is_active' => true]
+        );
+
+        $overviewMarker = 'OVERVIEW_MARKER_' . uniqid();
+        $infraMarker = 'INFRA_MARKER_' . uniqid();
+
+        // 1. Disable Overview, Enable Infrastructure
+        $overviewSec->update([
+            'title' => $overviewMarker,
+            'is_active' => false,
+            'data' => array_merge($overviewSec->data ?? [], ['is_enabled' => false]),
+        ]);
+        $infraSec->update([
+            'title' => $infraMarker,
+            'is_active' => true,
+            'data' => array_merge($infraSec->data ?? [], ['is_enabled' => true]),
+        ]);
+
+        Cache::forget('page_content_about');
+        $resp1 = $this->get('/en/about-us');
+        $resp1->assertStatus(200);
+        $this->assertStringNotContainsString($overviewMarker, $resp1->getContent());
+        $this->assertStringContainsString($infraMarker, $resp1->getContent());
+        // Infrastructure expands to full 12 columns
+        $this->assertStringContainsString('lg:col-span-12', $resp1->getContent());
+
+        // 2. Enable Overview, Disable Infrastructure
+        $overviewSec->update([
+            'is_active' => true,
+            'data' => array_merge($overviewSec->data ?? [], ['is_enabled' => true]),
+        ]);
+        $infraSec->update([
+            'is_active' => false,
+            'data' => array_merge($infraSec->data ?? [], ['is_enabled' => false]),
+        ]);
+
+        Cache::forget('page_content_about');
+        $resp2 = $this->get('/en/about-us');
+        $resp2->assertStatus(200);
+        $this->assertStringContainsString($overviewMarker, $resp2->getContent());
+        $this->assertStringNotContainsString($infraMarker, $resp2->getContent());
+        $this->assertStringContainsString('lg:col-span-12', $resp2->getContent());
+
+        // 3. Re-enable both
+        $infraSec->update([
+            'is_active' => true,
+            'data' => array_merge($infraSec->data ?? [], ['is_enabled' => true]),
+        ]);
+        Cache::forget('page_content_about');
+        $resp3 = $this->get('/en/about-us');
+        $resp3->assertStatus(200);
+        $this->assertStringContainsString($overviewMarker, $resp3->getContent());
+        $this->assertStringContainsString($infraMarker, $resp3->getContent());
+    }
+
+    /** @test */
+    public function filament_cms_pages_toggle_sections_and_persist_is_enabled()
+    {
+        $user = User::first() ?? User::factory()->create([
+            'email' => 'admin@metalplusindia.com',
+        ]);
+
+        // Test Home Page CMS toggle saves
+        Livewire::actingAs($user)
+            ->test(HomePageCMS::class)
+            ->assertSuccessful()
+            ->fillForm([
+                'hero_is_enabled' => false,
+                'stats_is_enabled' => false,
+                'services_is_enabled' => true,
+                'consultation_is_enabled' => false,
+                'about_intro_is_enabled' => true,
+            ])
+            ->call('save')
+            ->assertHasNoErrors();
+
+        $homePage = Page::where('slug', 'home')->first();
+        $this->assertFalse($homePage->isSectionEnabled('hero'));
+        $this->assertFalse($homePage->isSectionEnabled('stats'));
+        $this->assertTrue($homePage->isSectionEnabled('services'));
+        $this->assertFalse($homePage->isSectionEnabled('consultation'));
+        $this->assertTrue($homePage->isSectionEnabled('about_intro'));
+
+        // Test About Us Page CMS toggle saves
+        Livewire::actingAs($user)
+            ->test(AboutUsPageCMS::class)
+            ->assertSuccessful()
+            ->fillForm([
+                'hero_is_enabled' => false,
+                'overview_is_enabled' => true,
+                'infra_is_enabled' => false,
+                'stats_is_enabled' => false,
+                'clients_is_enabled' => true,
+                'cta_is_enabled' => false,
+            ])
+            ->call('save')
+            ->assertHasNoErrors();
+
+        $aboutPage = Page::where('slug', 'about')->first();
+        $this->assertFalse($aboutPage->isSectionEnabled('hero'));
+        $this->assertTrue($aboutPage->isSectionEnabled('overview'));
+        $this->assertFalse($aboutPage->isSectionEnabled('infrastructure'));
+        $this->assertFalse($aboutPage->isSectionEnabled('stats'));
+        $this->assertTrue($aboutPage->isSectionEnabled('clients'));
+        $this->assertFalse($aboutPage->isSectionEnabled('cta'));
     }
 }

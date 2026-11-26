@@ -9,6 +9,12 @@
   $servicesSec = $homePage->section('services');
   $consultationSec = $homePage->section('consultation');
   $aboutIntroSec = $homePage->section('about_intro');
+
+  $heroEnabled = $homePage->isSectionEnabled('hero');
+  $statsEnabled = $homePage->isSectionEnabled('stats');
+  $servicesEnabled = $homePage->isSectionEnabled('services');
+  $consultationEnabled = $homePage->isSectionEnabled('consultation');
+  $aboutIntroEnabled = $homePage->isSectionEnabled('about_intro');
 @endphp
 
 @section('seo')
@@ -24,7 +30,7 @@
   <!-- ===================================================================
        HERO SECTION (ACTIVE MOTION VIDEO / IMAGE BACKGROUND)
        =================================================================== -->
-  @if($heroSec?->isEnabled() ?? true)
+  @if($heroEnabled)
     @php
       $mediaType = $heroSec?->getSetting('media_type', $hero->media_type ?? 'video');
       $videoFile = $heroSec?->getSetting('video_file') ?: ($hero->video_file ?? 'video/RR-PLAST-FRONT-PAGE-SLIDE-DESKTOP.mp4');
@@ -113,7 +119,7 @@
   <!-- ===================================================================
        METRIC COUNTERS: EXPANDED INDUSTRIAL SHOWCASE
        =================================================================== -->
-  @if($statsSec?->isEnabled() ?? true)
+  @if($statsEnabled)
     <section
       class="py-16 bg-gradient-to-b from-slate-900 via-slate-950 to-slate-900 text-white relative z-20 overflow-hidden border-y border-slate-800 shadow-2xl">
       <!-- Ambient Glow Orbs -->
@@ -253,7 +259,7 @@
   <!-- ===================================================================
        OUR SERVICES SECTION (Reference: https://metalplusindia.com/)
        =================================================================== -->
-  @if($servicesSec?->isEnabled() ?? true)
+  @if($servicesEnabled)
     <section id="services"
       class="py-24 bg-gradient-to-b from-slate-100/90 via-slate-50 to-white relative overflow-hidden scroll-mt-16">
       <div id="products"></div> <!-- Anchor link alias for navigation compatibility -->
@@ -535,7 +541,7 @@
         </div>
 
         <!-- High-Impact Engineering Consultation Command Strip -->
-        @if($consultationSec?->isEnabled() ?? true)
+        @if($consultationEnabled)
           <div
             class="mt-16 bg-gradient-to-r from-[#041122] via-[#091b33] to-[#041122] text-white rounded-3xl p-8 sm:p-12 border border-slate-800 shadow-[0_20px_60px_rgba(0,0,0,0.4)] relative overflow-hidden flex flex-col lg:flex-row items-center justify-between gap-8">
             <div class="absolute -right-20 -bottom-20 w-96 h-96 bg-teal-500/15 rounded-full blur-3xl pointer-events-none"></div>
@@ -580,12 +586,59 @@
 
       </div>
     </section>
+  @elseif($consultationEnabled)
+    <!-- High-Impact Engineering Consultation Command Strip (Standalone Container when Services is Disabled) -->
+    <section id="consultation"
+      class="py-16 bg-gradient-to-b from-slate-900 via-slate-950 to-slate-900 text-white relative z-20 overflow-hidden border-y border-slate-800 shadow-2xl">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 relative z-10">
+        <div
+          class="bg-gradient-to-r from-[#041122] via-[#091b33] to-[#041122] text-white rounded-3xl p-8 sm:p-12 border border-slate-800 shadow-[0_20px_60px_rgba(0,0,0,0.4)] relative overflow-hidden flex flex-col lg:flex-row items-center justify-between gap-8">
+          <div class="absolute -right-20 -bottom-20 w-96 h-96 bg-teal-500/15 rounded-full blur-3xl pointer-events-none"></div>
+          <div class="absolute -left-20 -top-20 w-80 h-80 bg-amber-500/10 rounded-full blur-3xl pointer-events-none"></div>
+
+          <div class="space-y-3 text-center lg:text-left relative z-10 max-w-2xl">
+            <div
+              class="inline-flex items-center gap-2 bg-amber-400/15 border border-amber-400/30 text-amber-300 text-[11px] font-extrabold px-3 py-1 rounded-full uppercase tracking-wider">
+              <i class="{{ $consultationSec?->getSetting('badge_icon', 'fa-solid fa-headset') }} text-amber-400"></i>
+              <span>{{ $consultationSec?->getSetting('badge_text', 'Direct Engineering Consultation Desk') }}</span>
+            </div>
+            <h4 class="text-2xl sm:text-4xl font-black text-white tracking-tight leading-snug">
+              {{ $consultationSec?->title ?? 'Need Custom Drawings or Immediate RFQ Estimation?' }}
+            </h4>
+            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed max-w-xl">
+              {{ $consultationSec?->subtitle ?? 'Our engineering cell in Indore reviews blueprints (.dwg, .step, .pdf) for rolling shutters, certified fire doors, pressure vessels, and specialized piping networks with direct factory quotations.' }}
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-center gap-3 relative z-10">
+            <button onclick="openRfqModal('Custom Engineering Requirement')"
+              class="bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-xs uppercase px-7 py-4 rounded-xl transition shadow-xl shadow-amber-500/25 flex items-center gap-2 group">
+              <span>{{ $consultationSec?->getSetting('rfq_btn_text', 'Request Fast Quote') }}</span> 
+              <i class="fa-solid fa-arrow-right group-hover:translate-x-0.5 transition-transform"></i>
+            </button>
+            @php
+              $cPhone = $consultationSec?->getSetting('phone', setting('phone', '+91 93024 55550'));
+              $cWhatsapp = $consultationSec?->getSetting('whatsapp', setting('whatsapp', '+919302455550'));
+            @endphp
+            <a href="tel:{{ preg_replace('/[^0-9+]/', '', $cPhone) }}"
+              class="border border-slate-700 bg-slate-800/80 hover:border-teal-400 hover:bg-slate-800 text-white text-xs font-extrabold uppercase px-6 py-4 rounded-xl transition flex items-center gap-2">
+              <i class="fa-solid fa-phone text-amber-400"></i> {{ $cPhone }}
+            </a>
+            <a href="https://wa.me/{{ preg_replace('/[^0-9]/', '', $cWhatsapp) }}?text=Hello%20Metal%20Plus%20India%2C%20I%20am%20interested%20in%20an%20engineering%20quotation."
+              target="_blank" rel="noopener noreferrer"
+              class="border border-emerald-600/60 bg-emerald-950/60 hover:bg-emerald-900/80 text-emerald-300 text-xs font-extrabold uppercase px-5 py-4 rounded-xl transition flex items-center gap-2">
+              <i class="fa-brands fa-whatsapp text-emerald-400 text-base"></i> WhatsApp
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
   @endif
 
   <!-- ===================================================================
        ABOUT SECTION
        =================================================================== -->
-  @if($aboutIntroSec?->isEnabled() ?? true)
+  @if($aboutIntroEnabled)
     <section id="about" class="py-20 bg-white border-t border-slate-200">
       <div class="max-w-7xl mx-auto px-4 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
         
