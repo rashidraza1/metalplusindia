@@ -240,7 +240,6 @@ class IconPicker extends Field
 
     /**
      * Reusable visual table column for Filament resources.
-     * Premium reusable visual table column for Filament resources.
      */
     public static function tableColumn(string $name = 'icon', string $label = 'Icon'): TextColumn
     {
@@ -249,15 +248,11 @@ class IconPicker extends Field
             ->html()
             ->formatStateUsing(function (?string $state): HtmlString {
                 if (empty($state)) {
-                    return new HtmlString('<span class="text-xs text-slate-400 italic font-mono">—</span>');
                     return new HtmlString('<span class="text-xs text-gray-400 dark:text-gray-600 font-mono italic">—</span>');
                 }
 
                 $escaped = e($state);
                 return new HtmlString(
-                    '<span class="inline-flex items-center gap-2 px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 text-xs font-mono font-semibold">' .
-                    '<i class="' . $escaped . ' text-teal-600 dark:text-teal-400 text-sm"></i> ' .
-                    '<span class="truncate max-w-[140px]">' . $escaped . '</span>' .
                     '<span class="inline-flex items-center gap-2 px-2.5 py-1 rounded-lg bg-gray-50 dark:bg-gray-800/80 text-gray-800 dark:text-gray-200 border border-gray-200/80 dark:border-gray-700/80 shadow-2xs text-xs font-mono font-medium transition hover:border-teal-500/50">' .
                     '<span class="w-5 h-5 rounded-md flex items-center justify-center bg-teal-500/10 text-teal-600 dark:text-teal-400 shrink-0"><i class="' . $escaped . ' text-xs"></i></span>' .
                     '<span class="truncate max-w-[150px] font-semibold">' . $escaped . '</span>' .

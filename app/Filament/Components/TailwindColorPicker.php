@@ -278,7 +278,6 @@ class TailwindColorPicker extends Field
 
     /**
      * Reusable visual table column for Filament resources.
-     * Premium reusable visual table column for Filament resources.
      */
     public static function tableColumn(string $name = 'badge_color', string $label = 'Badge Color'): TextColumn
     {
@@ -287,7 +286,6 @@ class TailwindColorPicker extends Field
             ->html()
             ->formatStateUsing(function (?string $state): HtmlString {
                 if (empty($state)) {
-                    return new HtmlString('<span class="text-xs text-slate-400 italic font-mono">—</span>');
                     return new HtmlString('<span class="text-xs text-gray-400 dark:text-gray-600 font-mono italic">—</span>');
                 }
 
@@ -295,9 +293,6 @@ class TailwindColorPicker extends Field
                 $escaped = e($state);
 
                 return new HtmlString(
-                    '<span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs font-mono font-medium">' .
-                    '<span class="w-3.5 h-3.5 rounded-full inline-block shrink-0 shadow-inner border border-black/10" style="background-color: ' . $hex . ';"></span> ' .
-                    '<span>' . $escaped . '</span>' .
                     '<span class="inline-flex items-center gap-2 px-2.5 py-1 rounded-lg bg-gray-50 dark:bg-gray-800/80 text-gray-800 dark:text-gray-200 border border-gray-200/80 dark:border-gray-700/80 shadow-2xs text-xs font-mono font-medium transition hover:border-teal-500/50">' .
                     '<span class="w-3.5 h-3.5 rounded-full inline-block shrink-0 shadow-inner border border-black/10 dark:border-white/20" style="background-color: ' . $hex . ';"></span>' .
                     '<span class="font-semibold">' . $escaped . '</span>' .
