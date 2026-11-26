@@ -36,4 +36,14 @@ class PageSection extends Model
     {
         return $this->belongsTo(Page::class);
     }
+
+    public function isEnabled(): bool
+    {
+        return (bool) $this->is_active;
+    }
+
+    public function getSetting(string $key, mixed $default = null): mixed
+    {
+        return data_get($this->data, $key, $default);
+    }
 }

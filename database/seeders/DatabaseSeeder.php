@@ -21,6 +21,7 @@ class DatabaseSeeder extends Seeder
             StatSeeder::class,
             MenuSeeder::class,
             ClientSeeder::class,
+            PageContentSeeder::class,
         ]);
     }
 }
