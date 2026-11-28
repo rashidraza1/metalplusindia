@@ -10,11 +10,13 @@
 
     @php
       $customLogo = setting('site_logo');
+      $customLogoUrl = !empty($customLogo) ? media_url($customLogo) : null;
+      $headerTitle = setting('header_title');
     @endphp
-    <!-- Shield Logo -->
+    <!-- Shield Logo & Brand -->
     <a href="{{ $homeUrl }}" class="flex items-center gap-3 group">
-      @if(!empty($customLogo))
-        <img src="{{ media_url($customLogo) }}" alt="{{ setting('site_name', 'Metal Plus India') }}" class="h-11 sm:h-12 w-auto object-contain">
+      @if(!empty($customLogoUrl))
+        <img src="{{ $customLogoUrl }}" alt="{{ !empty($headerTitle) ? $headerTitle : setting('site_name', 'Metal Plus India') }}" class="h-11 sm:h-12 w-auto object-contain">
       @else
         <div class="h-11 w-11 sm:h-12 sm:w-12 flex items-center justify-center">
           <svg viewBox="0 0 100 100" class="w-full h-full drop-shadow">
@@ -32,12 +34,14 @@
           </svg>
         </div>
       @endif
-      <div>
-        <span
-          class="block text-2xl sm:text-3xl font-black tracking-tight text-slate-950 group-hover:text-teal-700 transition">METAL
-          PLUS</span>
-        <span class="block text-[11px] font-bold tracking-[0.3em] text-slate-500 uppercase -mt-1">INDIA</span>
-      </div>
+
+      @if(!empty(trim($headerTitle ?? '')))
+        <div>
+          <span class="block text-xl sm:text-2xl font-black tracking-tight text-slate-950 group-hover:text-teal-700 transition">
+            {{ $headerTitle }}
+          </span>
+        </div>
+      @endif
     </a>
 
     <!-- Menu Navigation matching metalplusindia.com -->
