@@ -37,6 +37,13 @@ class AboutUsPageCMS extends FilamentPage implements HasForms
         $clients = $page->section('clients');
         $cta = $page->section('cta');
 
+        $heroExists = $hero !== null;
+        $overviewExists = $overview !== null;
+        $infraExists = $infrastructure !== null;
+        $statsExists = $stats !== null;
+        $clientsExists = $clients !== null;
+        $ctaExists = $cta !== null;
+
         $this->form->fill([
             // SEO
             'meta_title' => $page->meta_title,
@@ -46,22 +53,22 @@ class AboutUsPageCMS extends FilamentPage implements HasForms
             // Hero
             'hero_is_enabled' => $hero?->isEnabled() ?? true,
             'hero_is_active' => $hero?->isEnabled() ?? true,
-            'hero_badge_text' => $hero?->getSetting('badge_text', 'ISO 9001:2015 Accredited Facility'),
-            'hero_badge_icon' => $hero?->getSetting('badge_icon', 'fa-solid fa-certificate'),
-            'hero_heading' => $hero?->title ?? 'Engineering Excellence & Precision Fabrication',
-            'hero_description' => $hero?->content ?? 'Metal Plus India is an Indore-based premier heavy engineering and manufacturing enterprise specializing in high-tolerance metal products, turnkey fire protection, motorized rolling access, cleanroom systems, and industrial pressure vessels.',
+            'hero_badge_text' => $heroExists ? $hero->getSetting('badge_text') : 'ISO 9001:2015 Accredited Facility',
+            'hero_badge_icon' => $heroExists ? $hero->getSetting('badge_icon') : 'fa-solid fa-certificate',
+            'hero_heading' => $heroExists ? $hero->title : 'Engineering Excellence & Precision Fabrication',
+            'hero_description' => $heroExists ? $hero->content : 'Metal Plus India is an Indore-based premier heavy engineering and manufacturing enterprise specializing in high-tolerance metal products, turnkey fire protection, motorized rolling access, cleanroom systems, and industrial pressure vessels.',
 
             // Overview & Story
             'overview_is_enabled' => $overview?->isEnabled() ?? true,
             'overview_is_active' => $overview?->isEnabled() ?? true,
-            'overview_kicker' => $overview?->getSetting('kicker', 'Who We Are'),
-            'overview_heading' => $overview?->title ?? '25+ Years of Engineered Reliability for Critical Infrastructure',
-            'overview_paragraphs' => $overview?->getSetting('paragraphs', [
+            'overview_kicker' => $overviewExists ? $overview->getSetting('kicker') : 'Who We Are',
+            'overview_heading' => $overviewExists ? $overview->title : '25+ Years of Engineered Reliability for Critical Infrastructure',
+            'overview_paragraphs' => $overviewExists ? $overview->getSetting('paragraphs', []) : [
                 ['text' => 'Founded with a mission to bridge the gap between heavy structural strength and micrometer-precision fabrication, Metal Plus India has evolved into a trusted partner for aerospace, chemical, pharmaceutical, automotive, and commercial infrastructure projects across India and global export markets.'],
                 ['text' => 'Operating from our state-of-the-art manufacturing works in Indore, Madhya Pradesh, our facility is equipped with multi-axis CNC fiber lasers, high-tonnage hydraulic press brakes, automated submerged arc welding, and complete blast-cleaning and epoxy coating lines.'],
                 ['text' => 'Every product—from safety-critical fire rated steel doors to ASME-compliant process tanks and high-tensile anchor bolts—undergoes non-destructive examination (NDE), hydrostatic verification, and strict dimensional audits before dispatch.'],
-            ]),
-            'overview_bullets' => $overview?->getSetting('bullets', [
+            ],
+            'overview_bullets' => $overviewExists ? $overview->getSetting('bullets', []) : [
                 [
                     'icon' => 'fa-solid fa-microchip',
                     'title' => 'CNC Precision',
@@ -74,39 +81,39 @@ class AboutUsPageCMS extends FilamentPage implements HasForms
                     'description' => 'UL / CBRI / BIS compliant fire-rated assemblies up to 120 minutes.',
                     'accent_color' => 'amber',
                 ],
-            ]),
+            ],
 
             // Infrastructure Card
             'infra_is_enabled' => $infrastructure?->isEnabled() ?? true,
             'infra_is_active' => $infrastructure?->isEnabled() ?? true,
-            'infra_title' => $infrastructure?->title ?? 'Core Manufacturing Infrastructure',
-            'infra_icon' => $infrastructure?->getSetting('icon', 'fa-solid fa-industry'),
-            'infra_items' => $infrastructure?->getSetting('items', [
+            'infra_title' => $infraExists ? $infrastructure->title : 'Core Manufacturing Infrastructure',
+            'infra_icon' => $infraExists ? $infrastructure->getSetting('icon') : 'fa-solid fa-industry',
+            'infra_items' => $infraExists ? $infrastructure->getSetting('items', []) : [
                 ['label' => 'CNC Fiber Laser Cutting', 'spec' => 'Bed size up to 2m x 6m, sheet thickness up to 25mm mild steel / 16mm stainless.'],
                 ['label' => 'CNC Hydraulic Brakes', 'spec' => '400-ton capacity with multi-axis backgauge for complex profiles.'],
                 ['label' => 'Automated Welding Bays', 'spec' => 'GMAW, GTAW, and submerged arc welding qualified to ASME Section IX.'],
                 ['label' => 'Rolling & Forming', 'spec' => 'Plate bending rolls up to 30mm thickness for vessel shells and ducting.'],
                 ['label' => 'Surface Finishing', 'spec' => 'Automated grit blasting, 7-tank chemical pre-treatment, and electrostatic powder coating.'],
-            ]),
-            'infra_location_label' => $infrastructure?->getSetting('location_label', 'Facility Location:'),
-            'infra_location_value' => $infrastructure?->getSetting('location_value', 'Indore, Madhya Pradesh, India'),
+            ],
+            'infra_location_label' => $infraExists ? $infrastructure->getSetting('location_label') : 'Facility Location:',
+            'infra_location_value' => $infraExists ? $infrastructure->getSetting('location_value') : 'Indore, Madhya Pradesh, India',
 
             // Stats & Clients
             'stats_is_enabled' => $stats?->isEnabled() ?? true,
             'stats_is_active' => $stats?->isEnabled() ?? true,
             'clients_is_enabled' => $clients?->isEnabled() ?? true,
             'clients_is_active' => $clients?->isEnabled() ?? true,
-            'clients_heading' => $clients?->getSetting('heading', 'Trusted by Industry Leaders Across Key Sectors'),
+            'clients_heading' => $clientsExists ? $clients->getSetting('heading') : 'Trusted by Industry Leaders Across Key Sectors',
 
             // Call to Action
             'cta_is_enabled' => $cta?->isEnabled() ?? true,
             'cta_is_active' => $cta?->isEnabled() ?? true,
-            'cta_heading' => $cta?->title ?? 'Ready to Discuss Your Project Requirements?',
-            'cta_description' => $cta?->subtitle ?? 'Our engineering desk is ready to review your specifications and provide competitive turnkey estimates with verified timelines.',
-            'cta_btn1_text' => $cta?->getSetting('btn1_text', 'Request Custom Proposal'),
-            'cta_btn1_url' => $cta?->getSetting('btn1_url', 'openRfqModal'),
-            'cta_btn2_text' => $cta?->getSetting('btn2_text', 'Contact Engineering Team'),
-            'cta_btn2_url' => $cta?->getSetting('btn2_url', '/contact-us'),
+            'cta_heading' => $ctaExists ? $cta->title : 'Ready to Discuss Your Project Requirements?',
+            'cta_description' => $ctaExists ? $cta->subtitle : 'Our engineering desk is ready to review your specifications and provide competitive turnkey estimates with verified timelines.',
+            'cta_btn1_text' => $ctaExists ? $cta->getSetting('btn1_text') : 'Request Custom Proposal',
+            'cta_btn1_url' => $ctaExists ? $cta->getSetting('btn1_url') : 'openRfqModal',
+            'cta_btn2_text' => $ctaExists ? $cta->getSetting('btn2_text') : 'Contact Engineering Team',
+            'cta_btn2_url' => $ctaExists ? $cta->getSetting('btn2_url') : '/contact-us',
         ]);
     }
 
@@ -128,6 +135,7 @@ class AboutUsPageCMS extends FilamentPage implements HasForms
 
                                 Forms\Components\TextInput::make('hero_badge_text')
                                     ->label('Accreditation Badge Text')
+                                    ->nullable()
                                     ->default('ISO 9001:2015 Accredited Facility'),
 
                                 IconPicker::make('hero_badge_icon')
@@ -135,12 +143,13 @@ class AboutUsPageCMS extends FilamentPage implements HasForms
 
                                 Forms\Components\TextInput::make('hero_heading')
                                     ->label('Page Hero Title')
-                                    ->required()
+                                    ->nullable()
                                     ->maxLength(200)
                                     ->columnSpanFull(),
 
                                 Forms\Components\Textarea::make('hero_description')
                                     ->label('Intro Description')
+                                    ->nullable()
                                     ->rows(3)
                                     ->columnSpanFull(),
                             ])->columns(2),
@@ -157,11 +166,12 @@ class AboutUsPageCMS extends FilamentPage implements HasForms
 
                                 Forms\Components\TextInput::make('overview_kicker')
                                     ->label('Section Kicker')
+                                    ->nullable()
                                     ->default('Who We Are'),
 
                                 Forms\Components\TextInput::make('overview_heading')
                                     ->label('Section Title')
-                                    ->required()
+                                    ->nullable()
                                     ->maxLength(200),
 
                                 Forms\Components\Repeater::make('overview_paragraphs')
@@ -169,8 +179,8 @@ class AboutUsPageCMS extends FilamentPage implements HasForms
                                     ->schema([
                                         Forms\Components\Textarea::make('text')
                                             ->label('Paragraph Content')
-                                            ->rows(3)
-                                            ->required(),
+                                            ->nullable()
+                                            ->rows(3),
                                     ])
                                     ->collapsible()
                                     ->columnSpanFull(),
@@ -179,14 +189,13 @@ class AboutUsPageCMS extends FilamentPage implements HasForms
                                     ->label('Feature Cards')
                                     ->schema([
                                         IconPicker::make('icon')
-                                            ->label('Icon')
-                                            ->required(),
+                                            ->label('Icon'),
                                         Forms\Components\TextInput::make('title')
                                             ->label('Title')
-                                            ->required(),
+                                            ->nullable(),
                                         Forms\Components\TextInput::make('description')
                                             ->label('Brief Note')
-                                            ->required(),
+                                            ->nullable(),
                                         Forms\Components\Select::make('accent_color')
                                             ->label('Color Scheme')
                                             ->options([
@@ -214,6 +223,7 @@ class AboutUsPageCMS extends FilamentPage implements HasForms
 
                                 Forms\Components\TextInput::make('infra_title')
                                     ->label('Card Heading')
+                                    ->nullable()
                                     ->default('Core Manufacturing Infrastructure'),
 
                                 IconPicker::make('infra_icon')
@@ -224,23 +234,25 @@ class AboutUsPageCMS extends FilamentPage implements HasForms
                                     ->schema([
                                         Forms\Components\TextInput::make('label')
                                             ->label('Capability Name')
-                                            ->placeholder('e.g. CNC Fiber Laser Cutting')
-                                            ->required(),
+                                            ->nullable()
+                                            ->placeholder('e.g. CNC Fiber Laser Cutting'),
                                         Forms\Components\Textarea::make('spec')
                                             ->label('Technical Specification')
+                                            ->nullable()
                                             ->placeholder('Bed size up to 2m x 6m, sheet thickness up to 25mm...')
-                                            ->rows(2)
-                                            ->required(),
+                                            ->rows(2),
                                     ])
                                     ->collapsible()
                                     ->columnSpanFull(),
 
                                 Forms\Components\TextInput::make('infra_location_label')
                                     ->label('Location Label')
+                                    ->nullable()
                                     ->default('Facility Location:'),
 
                                 Forms\Components\TextInput::make('infra_location_value')
                                     ->label('Location Text')
+                                    ->nullable()
                                     ->default('Indore, Madhya Pradesh, India'),
                             ])->columns(2),
 
@@ -265,6 +277,7 @@ class AboutUsPageCMS extends FilamentPage implements HasForms
 
                                         Forms\Components\TextInput::make('clients_heading')
                                             ->label('Showcase Title')
+                                            ->nullable()
                                             ->default('Trusted by Industry Leaders Across Key Sectors')
                                             ->maxLength(150),
                                     ]),
@@ -282,30 +295,35 @@ class AboutUsPageCMS extends FilamentPage implements HasForms
 
                                 Forms\Components\TextInput::make('cta_heading')
                                     ->label('Heading')
-                                    ->required()
+                                    ->nullable()
                                     ->maxLength(200)
                                     ->columnSpanFull(),
 
                                 Forms\Components\Textarea::make('cta_description')
                                     ->label('Description')
+                                    ->nullable()
                                     ->rows(3)
                                     ->columnSpanFull(),
 
                                 Forms\Components\TextInput::make('cta_btn1_text')
                                     ->label('Primary Button Text')
+                                    ->nullable()
                                     ->default('Request Custom Proposal'),
 
                                 Forms\Components\TextInput::make('cta_btn1_url')
                                     ->label('Primary Button URL / Action')
+                                    ->nullable()
                                     ->default('openRfqModal')
                                     ->helperText('Use openRfqModal to trigger the RFQ popup, or enter an internal / external URL.'),
 
                                 Forms\Components\TextInput::make('cta_btn2_text')
                                     ->label('Secondary Button Text')
+                                    ->nullable()
                                     ->default('Contact Engineering Team'),
 
                                 Forms\Components\TextInput::make('cta_btn2_url')
                                     ->label('Secondary Button URL')
+                                    ->nullable()
                                     ->default('/contact-us'),
                             ])->columns(2),
 
@@ -315,12 +333,14 @@ class AboutUsPageCMS extends FilamentPage implements HasForms
                             ->schema([
                                 Forms\Components\TextInput::make('meta_title')
                                     ->label('About Page Meta Title')
+                                    ->nullable()
                                     ->placeholder('About Us | Metal Plus India')
                                     ->maxLength(200)
                                     ->columnSpanFull(),
 
                                 Forms\Components\Textarea::make('meta_description')
                                     ->label('About Page Meta Description')
+                                    ->nullable()
                                     ->rows(3)
                                     ->columnSpanFull(),
 
@@ -345,8 +365,8 @@ class AboutUsPageCMS extends FilamentPage implements HasForms
         );
 
         $page->update([
-            'meta_title' => $data['meta_title'] ?? null,
-            'meta_description' => $data['meta_description'] ?? null,
+            'meta_title' => filled($data['meta_title'] ?? null) ? trim($data['meta_title']) : null,
+            'meta_description' => filled($data['meta_description'] ?? null) ? trim($data['meta_description']) : null,
             'og_image' => $data['og_image'] ?? null,
         ]);
 
@@ -361,15 +381,15 @@ class AboutUsPageCMS extends FilamentPage implements HasForms
         PageSection::updateOrCreate(
             ['page_id' => $page->id, 'section_key' => 'hero'],
             [
-                'title' => $data['hero_heading'] ?? 'Engineering Excellence & Precision Fabrication',
-                'subtitle' => $data['hero_badge_text'] ?? null,
-                'content' => $data['hero_description'] ?? null,
+                'title' => filled($data['hero_heading'] ?? null) ? trim($data['hero_heading']) : null,
+                'subtitle' => filled($data['hero_badge_text'] ?? null) ? trim($data['hero_badge_text']) : null,
+                'content' => filled($data['hero_description'] ?? null) ? trim($data['hero_description']) : null,
                 'is_active' => $heroEnabled,
                 'sort_order' => 1,
                 'data' => [
                     'is_enabled' => $heroEnabled,
-                    'badge_text' => $data['hero_badge_text'] ?? null,
-                    'badge_icon' => $data['hero_badge_icon'] ?? 'fa-solid fa-certificate',
+                    'badge_text' => filled($data['hero_badge_text'] ?? null) ? trim($data['hero_badge_text']) : null,
+                    'badge_icon' => filled($data['hero_badge_icon'] ?? null) ? trim($data['hero_badge_icon']) : null,
                 ],
             ]
         );
@@ -378,13 +398,13 @@ class AboutUsPageCMS extends FilamentPage implements HasForms
         PageSection::updateOrCreate(
             ['page_id' => $page->id, 'section_key' => 'overview'],
             [
-                'title' => $data['overview_heading'] ?? '25+ Years of Engineered Reliability for Critical Infrastructure',
-                'subtitle' => $data['overview_kicker'] ?? 'Who We Are',
+                'title' => filled($data['overview_heading'] ?? null) ? trim($data['overview_heading']) : null,
+                'subtitle' => filled($data['overview_kicker'] ?? null) ? trim($data['overview_kicker']) : null,
                 'is_active' => $overviewEnabled,
                 'sort_order' => 2,
                 'data' => [
                     'is_enabled' => $overviewEnabled,
-                    'kicker' => $data['overview_kicker'] ?? 'Who We Are',
+                    'kicker' => filled($data['overview_kicker'] ?? null) ? trim($data['overview_kicker']) : null,
                     'paragraphs' => $data['overview_paragraphs'] ?? [],
                     'bullets' => $data['overview_bullets'] ?? [],
                 ],
@@ -395,15 +415,15 @@ class AboutUsPageCMS extends FilamentPage implements HasForms
         PageSection::updateOrCreate(
             ['page_id' => $page->id, 'section_key' => 'infrastructure'],
             [
-                'title' => $data['infra_title'] ?? 'Core Manufacturing Infrastructure',
+                'title' => filled($data['infra_title'] ?? null) ? trim($data['infra_title']) : null,
                 'is_active' => $infraEnabled,
                 'sort_order' => 3,
                 'data' => [
                     'is_enabled' => $infraEnabled,
-                    'icon' => $data['infra_icon'] ?? 'fa-solid fa-industry',
+                    'icon' => filled($data['infra_icon'] ?? null) ? trim($data['infra_icon']) : null,
                     'items' => $data['infra_items'] ?? [],
-                    'location_label' => $data['infra_location_label'] ?? 'Facility Location:',
-                    'location_value' => $data['infra_location_value'] ?? 'Indore, Madhya Pradesh, India',
+                    'location_label' => filled($data['infra_location_label'] ?? null) ? trim($data['infra_location_label']) : null,
+                    'location_value' => filled($data['infra_location_value'] ?? null) ? trim($data['infra_location_value']) : null,
                 ],
             ]
         );
@@ -425,12 +445,12 @@ class AboutUsPageCMS extends FilamentPage implements HasForms
         PageSection::updateOrCreate(
             ['page_id' => $page->id, 'section_key' => 'clients'],
             [
-                'title' => $data['clients_heading'] ?? 'Trusted by Industry Leaders Across Key Sectors',
+                'title' => filled($data['clients_heading'] ?? null) ? trim($data['clients_heading']) : null,
                 'is_active' => $clientsEnabled,
                 'sort_order' => 5,
                 'data' => [
                     'is_enabled' => $clientsEnabled,
-                    'heading' => $data['clients_heading'] ?? 'Trusted by Industry Leaders Across Key Sectors',
+                    'heading' => filled($data['clients_heading'] ?? null) ? trim($data['clients_heading']) : null,
                 ],
             ]
         );
@@ -439,16 +459,16 @@ class AboutUsPageCMS extends FilamentPage implements HasForms
         PageSection::updateOrCreate(
             ['page_id' => $page->id, 'section_key' => 'cta'],
             [
-                'title' => $data['cta_heading'] ?? 'Ready to Discuss Your Project Requirements?',
-                'subtitle' => $data['cta_description'] ?? null,
+                'title' => filled($data['cta_heading'] ?? null) ? trim($data['cta_heading']) : null,
+                'subtitle' => filled($data['cta_description'] ?? null) ? trim($data['cta_description']) : null,
                 'is_active' => $ctaEnabled,
                 'sort_order' => 6,
                 'data' => [
                     'is_enabled' => $ctaEnabled,
-                    'btn1_text' => $data['cta_btn1_text'] ?? null,
-                    'btn1_url' => $data['cta_btn1_url'] ?? null,
-                    'btn2_text' => $data['cta_btn2_text'] ?? null,
-                    'btn2_url' => $data['cta_btn2_url'] ?? null,
+                    'btn1_text' => filled($data['cta_btn1_text'] ?? null) ? trim($data['cta_btn1_text']) : null,
+                    'btn1_url' => filled($data['cta_btn1_url'] ?? null) ? trim($data['cta_btn1_url']) : null,
+                    'btn2_text' => filled($data['cta_btn2_text'] ?? null) ? trim($data['cta_btn2_text']) : null,
+                    'btn2_url' => filled($data['cta_btn2_url'] ?? null) ? trim($data['cta_btn2_url']) : null,
                 ],
             ]
         );

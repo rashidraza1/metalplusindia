@@ -362,4 +362,244 @@ class PageCMSTest extends TestCase
         $this->assertTrue($aboutPage->isSectionEnabled('clients'));
         $this->assertFalse($aboutPage->isSectionEnabled('cta'));
     }
+
+    /** @test */
+    public function home_page_cms_saves_with_all_content_fields_blank()
+    {
+        $user = User::first() ?? User::factory()->create([
+            'email' => 'admin@metalplusindia.com',
+        ]);
+
+        Livewire::actingAs($user)
+            ->test(HomePageCMS::class)
+            ->assertSuccessful()
+            ->fillForm([
+                // SEO
+                'meta_title' => null,
+                'meta_description' => null,
+                'og_image' => null,
+
+                // Hero
+                'hero_badge_text' => null,
+                'hero_badge_icon' => null,
+                'hero_badge_color' => null,
+                'hero_title' => null,
+                'hero_subtitle' => null,
+                'hero_btn1_text' => null,
+                'hero_btn1_url' => null,
+                'hero_btn2_text' => null,
+                'hero_btn2_url' => null,
+                'hero_stats_badge' => null,
+                'hero_media_type' => 'video',
+                'hero_video_file' => null,
+                'hero_video_poster' => null,
+                'hero_image' => null,
+
+                // Stats
+                'stats_kicker' => null,
+                'stats_items' => [],
+
+                // Services & Pillars
+                'services_badge_text' => null,
+                'services_badge_icon' => null,
+                'services_badge_color' => null,
+                'services_title' => null,
+                'services_subtitle' => null,
+                'services_portal_title' => null,
+                'services_portal_domain' => null,
+                'services_portal_url' => null,
+                'capability_ribbon' => [],
+
+                // Consultation Desk
+                'consultation_badge_text' => null,
+                'consultation_badge_icon' => null,
+                'consultation_badge_color' => null,
+                'consultation_title' => null,
+                'consultation_description' => null,
+                'consultation_phone' => null,
+                'consultation_email' => null,
+                'consultation_office_hours' => null,
+                'consultation_btn_text' => null,
+                'consultation_btn_url' => null,
+                'consultation_features' => [],
+
+                // About & Proposal
+                'about_intro_kicker' => null,
+                'about_intro_heading' => null,
+                'about_intro_content' => null,
+                'about_intro_features' => [],
+                'about_intro_submit_btn_text' => null,
+            ])
+            ->call('save')
+            ->assertHasNoErrors()
+            ->assertNotified();
+
+        $homePage = Page::where('slug', 'home')->first();
+        $this->assertEmpty($homePage->meta_title);
+        $this->assertEmpty($homePage->section('hero')->title);
+        $this->assertEmpty($homePage->section('services')->title);
+        $this->assertEmpty($homePage->section('consultation')->title);
+        $this->assertEmpty($homePage->section('about_intro')->title);
+    }
+
+    /** @test */
+    public function about_us_page_cms_saves_with_all_content_fields_blank()
+    {
+        $user = User::first() ?? User::factory()->create([
+            'email' => 'admin@metalplusindia.com',
+        ]);
+
+        Livewire::actingAs($user)
+            ->test(AboutUsPageCMS::class)
+            ->assertSuccessful()
+            ->fillForm([
+                // SEO
+                'meta_title' => null,
+                'meta_description' => null,
+                'og_image' => null,
+
+                // Hero
+                'hero_badge_text' => null,
+                'hero_badge_icon' => null,
+                'hero_heading' => null,
+                'hero_description' => null,
+
+                // Overview & Story
+                'overview_kicker' => null,
+                'overview_heading' => null,
+                'overview_paragraphs' => [],
+                'overview_bullets' => [],
+
+                // Infrastructure Card
+                'infra_title' => null,
+                'infra_icon' => null,
+                'infra_items' => [],
+                'infra_location_label' => null,
+                'infra_location_value' => null,
+
+                // Stats & Clients
+                'clients_heading' => null,
+
+                // Call To Action
+                'cta_heading' => null,
+                'cta_description' => null,
+                'cta_btn1_text' => null,
+                'cta_btn1_url' => null,
+                'cta_btn2_text' => null,
+                'cta_btn2_url' => null,
+            ])
+            ->call('save')
+            ->assertHasNoErrors()
+            ->assertNotified();
+
+        $aboutPage = Page::where('slug', 'about')->first();
+        $this->assertEmpty($aboutPage->meta_title);
+        $this->assertEmpty($aboutPage->section('hero')->title);
+        $this->assertEmpty($aboutPage->section('overview')->title);
+        $this->assertEmpty($aboutPage->section('infrastructure')->title);
+        $this->assertEmpty($aboutPage->section('clients')->title);
+        $this->assertEmpty($aboutPage->section('cta')->title);
+    }
+
+    /** @test */
+    public function cleared_content_remains_blank_and_does_not_restore_defaults()
+    {
+        $user = User::first() ?? User::factory()->create([
+            'email' => 'admin@metalplusindia.com',
+        ]);
+
+        // Save blank hero title and services title
+        Livewire::actingAs($user)
+            ->test(HomePageCMS::class)
+            ->fillForm([
+                'hero_title' => null,
+                'services_title' => null,
+                'consultation_title' => null,
+            ])
+            ->call('save')
+            ->assertHasNoErrors();
+
+        // Re-mount HomePageCMS and verify fields remain empty, not restored to defaults
+        $homeTest = Livewire::actingAs($user)->test(HomePageCMS::class);
+        $this->assertEmpty($homeTest->get('data.hero_title'));
+        $this->assertEmpty($homeTest->get('data.services_title'));
+        $this->assertEmpty($homeTest->get('data.consultation_title'));
+
+        // Save blank about hero heading and overview heading
+        Livewire::actingAs($user)
+            ->test(AboutUsPageCMS::class)
+            ->fillForm([
+                'hero_heading' => null,
+                'overview_heading' => null,
+                'cta_heading' => null,
+            ])
+            ->call('save')
+            ->assertHasNoErrors();
+
+        // Re-mount AboutUsPageCMS and verify fields remain empty
+        $aboutTest = Livewire::actingAs($user)->test(AboutUsPageCMS::class);
+        $this->assertEmpty($aboutTest->get('data.hero_heading'));
+        $this->assertEmpty($aboutTest->get('data.overview_heading'));
+        $this->assertEmpty($aboutTest->get('data.cta_heading'));
+    }
+
+    /** @test */
+    public function frontend_does_not_render_empty_tags_when_cms_fields_are_cleared()
+    {
+        $user = User::first() ?? User::factory()->create([
+            'email' => 'admin@metalplusindia.com',
+        ]);
+
+        Livewire::actingAs($user)
+            ->test(HomePageCMS::class)
+            ->fillForm([
+                'hero_badge_text' => null,
+                'hero_title' => null,
+                'hero_subtitle' => null,
+                'hero_btn1_text' => null,
+                'hero_btn2_text' => null,
+                'stats_items' => [],
+                'services_title' => null,
+                'capability_ribbon' => [],
+                'consultation_title' => null,
+                'about_intro_features' => [],
+            ])
+            ->call('save')
+            ->assertHasNoErrors();
+
+        Cache::forget('page_content_home');
+        $homeResp = $this->get('/en');
+        $homeResp->assertStatus(200);
+
+        $homeContent = $homeResp->getContent();
+        // Ensure no empty <h1></h1> tag
+        $this->assertDoesNotMatchRegularExpression('/<h1[^>]*>\s*<\/h1>/', $homeContent);
+
+        Livewire::actingAs($user)
+            ->test(AboutUsPageCMS::class)
+            ->fillForm([
+                'hero_badge_text' => null,
+                'hero_heading' => null,
+                'hero_description' => null,
+                'overview_kicker' => null,
+                'overview_heading' => null,
+                'overview_paragraphs' => [],
+                'overview_bullets' => [],
+                'infra_items' => [],
+                'clients_heading' => null,
+                'cta_heading' => null,
+                'cta_description' => null,
+                'cta_btn1_text' => null,
+                'cta_btn2_text' => null,
+            ])
+            ->call('save')
+            ->assertHasNoErrors();
+
+        Cache::forget('page_content_about');
+        $aboutResp = $this->get('/en/about-us');
+        $aboutResp->assertStatus(200);
+
+        $aboutContent = $aboutResp->getContent();
+        $this->assertDoesNotMatchRegularExpression('/<h1[^>]*>\s*<\/h1>/', $aboutContent);
+    }
 }

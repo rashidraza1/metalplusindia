@@ -63,48 +63,51 @@
 
       <!-- Hero Content Overlay -->
       @php
-        $heroBadgeText = $heroSec?->getSetting('badge_text', $hero->badge_text ?? null);
-        $heroBadgeIcon = $heroSec?->getSetting('badge_icon', 'fa-solid fa-circle-dot');
-        $heroTitle = $heroSec?->title ?: ($hero->title ?? null);
-        $heroSubtitle = $heroSec?->subtitle ?: ($hero->description ?? null);
-        $heroBtn1Text = $heroSec?->getSetting('button1_text', $hero->button1_label ?? null);
-        $heroBtn1Url = $heroSec?->getSetting('button1_url', $hero->button1_url ?? '#services');
-        $heroBtn2Text = $heroSec?->getSetting('button2_text', $hero->button2_label ?? null);
-        $heroBtn2Url = $heroSec?->getSetting('button2_url', $hero->button2_url ?? '#contact');
+        $heroBadgeText = $heroSec ? $heroSec->getSetting('badge_text') : ($hero->badge_text ?? null);
+        $heroBadgeIcon = $heroSec ? $heroSec->getSetting('badge_icon') : ($hero->badge_icon ?? 'fa-solid fa-circle-dot');
+        $heroTitle = $heroSec ? $heroSec->title : ($hero->title ?? null);
+        $heroSubtitle = $heroSec ? $heroSec->subtitle : ($hero->description ?? null);
+        $heroBtn1Text = $heroSec ? $heroSec->getSetting('button1_text') : ($hero->button1_label ?? null);
+        $heroBtn1Url = $heroSec ? $heroSec->getSetting('button1_url') : ($hero->button1_url ?? '#services');
+        $heroBtn2Text = $heroSec ? $heroSec->getSetting('button2_text') : ($hero->button2_label ?? null);
+        $heroBtn2Url = $heroSec ? $heroSec->getSetting('button2_url') : ($hero->button2_url ?? '#contact');
+        $hasHeroContent = !empty(trim($heroTitle ?? '')) || !empty(trim($heroBadgeText ?? '')) || !empty(trim($heroSubtitle ?? '')) || !empty(trim($heroBtn1Text ?? '')) || !empty(trim($heroBtn2Text ?? ''));
       @endphp
 
-      @if(!empty($heroTitle) || !empty($heroBadgeText))
+      @if($hasHeroContent)
         <div class="max-w-7xl mx-auto px-4 sm:px-6 py-12 relative z-20 w-full flex items-center">
           <div class="max-w-3xl space-y-4">
-            @if(!empty($heroBadgeText))
+            @if(!empty(trim($heroBadgeText ?? '')))
               <div class="inline-flex items-center gap-2 bg-slate-900/80 backdrop-blur-md border border-teal-500/40 px-3.5 py-1.5 rounded-full text-teal-300 text-[11px] font-extrabold uppercase tracking-widest shadow-xl">
-                <i class="{{ $heroBadgeIcon }} text-teal-400"></i>
+                @if(!empty($heroBadgeIcon))
+                  <i class="{{ $heroBadgeIcon }} text-teal-400"></i>
+                @endif
                 <span>{{ $heroBadgeText }}</span>
               </div>
             @endif
 
-            @if(!empty($heroTitle))
+            @if(!empty(trim($heroTitle ?? '')))
               <h1 class="text-3xl sm:text-5xl lg:text-6xl font-black text-white tracking-tight leading-tight drop-shadow-md">
                 {{ $heroTitle }}
               </h1>
             @endif
 
-            @if(!empty($heroSubtitle))
+            @if(!empty(trim($heroSubtitle ?? '')))
               <p class="text-xs sm:text-sm md:text-base text-slate-200 leading-relaxed max-w-2xl drop-shadow">
                 {{ $heroSubtitle }}
               </p>
             @endif
 
-            @if(!empty($heroBtn1Text) || !empty($heroBtn2Text))
+            @if(!empty(trim($heroBtn1Text ?? '')) || !empty(trim($heroBtn2Text ?? '')))
               <div class="pt-2 flex flex-wrap items-center gap-3">
-                @if(!empty($heroBtn1Text))
-                  <a href="{{ $heroBtn1Url }}" class="bg-teal-600 hover:bg-teal-500 text-white font-extrabold text-xs uppercase px-6 py-3.5 rounded-xl transition shadow-xl shadow-teal-950/40 flex items-center gap-2">
+                @if(!empty(trim($heroBtn1Text ?? '')))
+                  <a href="{{ $heroBtn1Url ?: '#services' }}" class="bg-teal-600 hover:bg-teal-500 text-white font-extrabold text-xs uppercase px-6 py-3.5 rounded-xl transition shadow-xl shadow-teal-950/40 flex items-center gap-2">
                     <span>{{ $heroBtn1Text }}</span>
                     <i class="fa-solid fa-arrow-right text-[11px]"></i>
                   </a>
                 @endif
-                @if(!empty($heroBtn2Text))
-                  <a href="{{ $heroBtn2Url }}" class="bg-slate-900/80 hover:bg-slate-800 backdrop-blur-md border border-slate-700 text-white font-extrabold text-xs uppercase px-6 py-3.5 rounded-xl transition flex items-center gap-2">
+                @if(!empty(trim($heroBtn2Text ?? '')))
+                  <a href="{{ $heroBtn2Url ?: '#contact' }}" class="bg-slate-900/80 hover:bg-slate-800 backdrop-blur-md border border-slate-700 text-white font-extrabold text-xs uppercase px-6 py-3.5 rounded-xl transition flex items-center gap-2">
                     <span>{{ $heroBtn2Text }}</span>
                   </a>
                 @endif
@@ -136,13 +139,18 @@
       <div class="max-w-7xl mx-auto px-4 sm:px-6 relative z-10">
 
         <!-- Top Section Kicker -->
-        <div class="text-center max-w-2xl mx-auto mb-10">
-          <div
-            class="inline-flex items-center gap-2 bg-slate-800/80 border border-teal-500/30 px-4 py-1.5 rounded-full text-teal-300 text-[11px] font-extrabold uppercase tracking-widest shadow-inner">
-            <span class="w-2 h-2 rounded-full bg-teal-400 animate-ping"></span>
-            <span>{{ $statsSec?->getSetting('kicker', 'PROVEN INDUSTRIAL BENCHMARKS & VERIFIED TRACK RECORD') }}</span>
+        @php
+          $statsKicker = $statsSec ? $statsSec->getSetting('kicker') : 'PROVEN INDUSTRIAL BENCHMARKS & VERIFIED TRACK RECORD';
+        @endphp
+        @if(!empty(trim($statsKicker ?? '')))
+          <div class="text-center max-w-2xl mx-auto mb-10">
+            <div
+              class="inline-flex items-center gap-2 bg-slate-800/80 border border-teal-500/30 px-4 py-1.5 rounded-full text-teal-300 text-[11px] font-extrabold uppercase tracking-widest shadow-inner">
+              <span class="w-2 h-2 rounded-full bg-teal-400 animate-ping"></span>
+              <span>{{ $statsKicker }}</span>
+            </div>
           </div>
-        </div>
+        @endif
 
         @php
           $customStats = $statsSec?->getSetting('items');
@@ -160,6 +168,11 @@
           @if(!empty($customStats) && count($customStats) > 0)
             @foreach($customStats as $idx => $st)
               @php
+                $val = trim($st['value'] ?? '');
+                $lbl = trim($st['label'] ?? '');
+                if (empty($val) && empty($lbl)) {
+                  continue;
+                }
                 $style = $statStyles[$idx % 4];
               @endphp
               <div
@@ -172,36 +185,50 @@
                   <div class="flex items-center justify-between mb-4">
                     <div
                       class="w-12 h-12 rounded-2xl {{ $style['iconBg'] }} border flex items-center justify-center text-xl group-hover:scale-110 transition-transform">
-                      <i class="{{ $st['icon'] ?? $style['icon'] }}"></i>
+                      <i class="{{ !empty($st['icon']) ? $st['icon'] : $style['icon'] }}"></i>
                     </div>
-                    <span
-                      class="text-[10px] font-mono font-bold uppercase tracking-wider {{ $style['badge'] }} border px-2 py-0.5 rounded-full">
-                      {{ $st['badge'] ?? 'Verified' }}
-                    </span>
+                    @if(!empty(trim($st['badge'] ?? '')))
+                      <span
+                        class="text-[10px] font-mono font-bold uppercase tracking-wider {{ $style['badge'] }} border px-2 py-0.5 rounded-full">
+                        {{ $st['badge'] }}
+                      </span>
+                    @endif
                   </div>
 
+                  @if(!empty($val))
+                    <div
+                      class="text-4xl sm:text-5xl lg:text-6xl font-black text-transparent bg-clip-text bg-gradient-to-r {{ $style['textGrad'] }} tracking-tight leading-none mb-2">
+                      {{ $val }}
+                    </div>
+                  @endif
+
+                  @if(!empty($lbl))
+                    <h3 id="stat-{{ $idx + 1 }}"
+                      class="text-base font-extrabold text-white {{ $style['hoverText'] }} transition-colors tracking-tight uppercase">
+                      {{ $lbl }}
+                    </h3>
+                  @endif
+
+                  @if(!empty(trim($st['sublabel'] ?? '')))
+                    <p class="text-xs text-slate-400 mt-2.5 leading-relaxed font-normal">
+                      {{ $st['sublabel'] }}
+                    </p>
+                  @endif
+                </div>
+
+                @if(!empty(trim($st['footer_text'] ?? '')) || !empty(trim($st['footer_est'] ?? '')))
                   <div
-                    class="text-4xl sm:text-5xl lg:text-6xl font-black text-transparent bg-clip-text bg-gradient-to-r {{ $style['textGrad'] }} tracking-tight leading-none mb-2">
-                    {{ $st['value'] ?? '' }}
+                    class="mt-5 pt-4 border-t border-slate-800/80 flex items-center justify-between text-[11px] text-slate-400">
+                    @if(!empty(trim($st['footer_text'] ?? '')))
+                      <span class="inline-flex items-center gap-1.5 {{ $style['footerIcon'] }} font-semibold">
+                        <i class="fa-solid fa-circle-check text-[10px]"></i> {{ $st['footer_text'] }}
+                      </span>
+                    @endif
+                    @if(!empty(trim($st['footer_est'] ?? '')))
+                      <span class="font-mono text-[10px] text-slate-500">{{ $st['footer_est'] }}</span>
+                    @endif
                   </div>
-
-                  <h3 id="stat-{{ $idx + 1 }}"
-                    class="text-base font-extrabold text-white {{ $style['hoverText'] }} transition-colors tracking-tight uppercase">
-                    {{ $st['label'] ?? '' }}
-                  </h3>
-
-                  <p class="text-xs text-slate-400 mt-2.5 leading-relaxed font-normal">
-                    {{ $st['sublabel'] ?? '' }}
-                  </p>
-                </div>
-
-                <div
-                  class="mt-5 pt-4 border-t border-slate-800/80 flex items-center justify-between text-[11px] text-slate-400">
-                  <span class="inline-flex items-center gap-1.5 {{ $style['footerIcon'] }} font-semibold">
-                    <i class="fa-solid fa-circle-check text-[10px]"></i> {{ $st['footer_text'] ?? $style['footerText'] }}
-                  </span>
-                  <span class="font-mono text-[10px] text-slate-500">{{ $st['footer_est'] ?? $style['est'] }}</span>
-                </div>
+                @endif
               </div>
             @endforeach
           @else
@@ -281,57 +308,75 @@
       <div class="max-w-7xl mx-auto px-4 sm:px-6 relative z-10">
 
         <!-- Section Header -->
-        <div class="text-center max-w-4xl mx-auto mb-14">
-          <!-- Top Authority Badge -->
-          <div
-            class="inline-flex flex-wrap items-center justify-center gap-2 bg-white/95 border border-teal-600/40 text-teal-950 text-xs font-black px-5 py-2 rounded-full uppercase tracking-wider shadow-sm backdrop-blur-sm mb-5">
-            <span class="w-2.5 h-2.5 rounded-full bg-teal-500 animate-ping"></span>
-            <span>{{ $servicesSec?->getSetting('badge_text', 'PREMIER DESTINATION FOR ADVANCED METAL FABRICATION, FIRE PROTECTION & INDUSTRIAL AUTOMATION') }}</span>
-          </div>
-
-          <!-- Main Heading -->
-          <h2 id="sec-title"
-            class="text-3xl sm:text-5xl lg:text-6xl font-black text-slate-950 tracking-tight leading-tight">
-            @php
-              $sTitle = $servicesSec?->title ?? 'Specialized Industrial Services & Turnkey Solutions';
-              $sHighlight = $servicesSec?->getSetting('title_highlight', 'Services & Turnkey Solutions');
-            @endphp
-            @if(!empty($sHighlight) && str_contains($sTitle, $sHighlight))
-              {!! str_replace($sHighlight, '<span class="text-transparent bg-clip-text bg-gradient-to-r from-teal-700 via-teal-600 to-amber-600">' . e($sHighlight) . '</span>', e($sTitle)) !!}
-            @else
-              {{ $sTitle }}
+        @php
+          $sBadge = $servicesSec ? $servicesSec->getSetting('badge_text') : 'PREMIER DESTINATION FOR ADVANCED METAL FABRICATION, FIRE PROTECTION & INDUSTRIAL AUTOMATION';
+          $sTitle = $servicesSec ? $servicesSec->title : 'Specialized Industrial Services & Turnkey Solutions';
+          $sHighlight = $servicesSec ? $servicesSec->getSetting('title_highlight') : 'Services & Turnkey Solutions';
+          $portalUrl = $servicesSec ? $servicesSec->getSetting('portal_url') : 'https://metalplusindia.com/';
+          $portalText = $servicesSec ? $servicesSec->getSetting('portal_text') : 'metalplusindia.com';
+          $portalLabel = $servicesSec ? $servicesSec->getSetting('portal_label') : 'Official Portal:';
+        @endphp
+        @if(!empty(trim($sBadge ?? '')) || !empty(trim($sTitle ?? '')) || !empty(trim($portalText ?? '')))
+          <div class="text-center max-w-4xl mx-auto mb-14">
+            <!-- Top Authority Badge -->
+            @if(!empty(trim($sBadge ?? '')))
+              <div
+                class="inline-flex flex-wrap items-center justify-center gap-2 bg-white/95 border border-teal-600/40 text-teal-950 text-xs font-black px-5 py-2 rounded-full uppercase tracking-wider shadow-sm backdrop-blur-sm mb-5">
+                <span class="w-2.5 h-2.5 rounded-full bg-teal-500 animate-ping"></span>
+                <span>{{ $sBadge }}</span>
+              </div>
             @endif
-          </h2>
 
-          <!-- Official Domain Reference Strip -->
-          <div
-            class="mt-5 inline-flex flex-wrap items-center justify-center gap-4 bg-slate-100/80 border border-slate-200/90 px-5 py-2.5 rounded-2xl text-xs text-slate-600 shadow-2xs">
-            <div class="flex items-center gap-1.5 font-medium">
-              <span class="text-slate-400">{{ $servicesSec?->getSetting('portal_label', 'Official Portal:') }}</span>
-              <a href="{{ $servicesSec?->getSetting('portal_url', 'https://metalplusindia.com/') }}" target="_blank" rel="noopener noreferrer"
-                class="text-teal-700 font-extrabold hover:text-amber-600 hover:underline inline-flex items-center gap-1 transition">
-                <span>{{ $servicesSec?->getSetting('portal_text', 'metalplusindia.com') }}</span> <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
-              </a>
-            </div>
-            <span class="hidden sm:inline text-slate-300">|</span>
-            <div class="flex items-center gap-1.5">
-              <i class="fa-solid fa-location-dot text-teal-600"></i>
-              <span>{{ setting('office_location', 'Indore, Madhya Pradesh, India') }}</span>
-            </div>
-            <span class="hidden sm:inline text-slate-300">|</span>
-            <div class="flex items-center gap-1.5">
-              <i class="fa-solid fa-phone text-amber-500"></i>
-              <a href="tel:{{ preg_replace('/[^0-9+]/', '', setting('phone', '+919302455550')) }}" class="font-bold hover:text-teal-700 transition">
-                {{ setting('phone', '+91 93024 55550') }}
-              </a>
-            </div>
+            <!-- Main Heading -->
+            @if(!empty(trim($sTitle ?? '')))
+              <h2 id="sec-title"
+                class="text-3xl sm:text-5xl lg:text-6xl font-black text-slate-950 tracking-tight leading-tight">
+                @if(!empty(trim($sHighlight ?? '')) && str_contains($sTitle, $sHighlight))
+                  {!! str_replace($sHighlight, '<span class="text-transparent bg-clip-text bg-gradient-to-r from-teal-700 via-teal-600 to-amber-600">' . e($sHighlight) . '</span>', e($sTitle)) !!}
+                @else
+                  {{ $sTitle }}
+                @endif
+              </h2>
+            @endif
+
+            <!-- Official Domain Reference Strip -->
+            @if(!empty(trim($portalText ?? '')))
+              <div
+                class="mt-5 inline-flex flex-wrap items-center justify-center gap-4 bg-slate-100/80 border border-slate-200/90 px-5 py-2.5 rounded-2xl text-xs text-slate-600 shadow-2xs">
+                <div class="flex items-center gap-1.5 font-medium">
+                  @if(!empty(trim($portalLabel ?? '')))
+                    <span class="text-slate-400">{{ $portalLabel }}</span>
+                  @endif
+                  @if(!empty(trim($portalUrl ?? '')))
+                    <a href="{{ $portalUrl }}" target="_blank" rel="noopener noreferrer"
+                      class="text-teal-700 font-extrabold hover:text-amber-600 hover:underline inline-flex items-center gap-1 transition">
+                      <span>{{ $portalText }}</span> <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                    </a>
+                  @else
+                    <span class="text-teal-700 font-extrabold">{{ $portalText }}</span>
+                  @endif
+                </div>
+                <span class="hidden sm:inline text-slate-300">|</span>
+                <div class="flex items-center gap-1.5">
+                  <i class="fa-solid fa-location-dot text-teal-600"></i>
+                  <span>{{ setting('office_location', 'Indore, Madhya Pradesh, India') }}</span>
+                </div>
+                <span class="hidden sm:inline text-slate-300">|</span>
+                <div class="flex items-center gap-1.5">
+                  <i class="fa-solid fa-phone text-amber-500"></i>
+                  <a href="tel:{{ preg_replace('/[^0-9+]/', '', setting('phone', '+919302455550')) }}" class="font-bold hover:text-teal-700 transition">
+                    {{ setting('phone', '+91 93024 55550') }}
+                  </a>
+                </div>
+              </div>
+            @endif
           </div>
-        </div>
+        @endif
 
         <!-- 4-Pillar Capability Highlight Ribbon -->
         @php
-          $pillars = $servicesSec?->getSetting('capability_ribbon');
-          if (empty($pillars)) {
+          $pillars = $servicesSec ? $servicesSec->getSetting('capability_ribbon') : null;
+          if ($pillars === null) {
             $pillars = [
               ['icon' => 'fa-solid fa-gears', 'title' => 'CNC Stamping & Forming', 'description' => 'Heavy gauge sheet profiling', 'accent_color' => 'teal'],
               ['icon' => 'fa-solid fa-fire-extinguisher', 'title' => 'Up to 240 Mins Fire Rated', 'description' => 'Certified life-safety barrier doors', 'accent_color' => 'red'],
@@ -341,38 +386,51 @@
           }
         @endphp
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-14">
-          @foreach($pillars as $p)
-            @php
-              $pCol = $p['accent_color'] ?? 'teal';
-              $iconBox = match($pCol) {
-                'red' => 'bg-red-50 text-red-600 border-red-200/60',
-                'amber' => 'bg-amber-50 text-amber-600 border-amber-200/60',
-                'cyan' => 'bg-cyan-50 text-cyan-700 border-cyan-200/60',
-                default => 'bg-teal-50 text-teal-700 border-teal-200/60',
-              };
-              $hColor = match($pCol) {
-                'red' => 'group-hover:text-red-600',
-                'amber' => 'group-hover:text-amber-600',
-                'cyan' => 'group-hover:text-cyan-700',
-                default => 'group-hover:text-teal-700',
-              };
-            @endphp
-            <div
-              class="bg-white/90 backdrop-blur-sm p-4 rounded-2xl border border-slate-200/80 shadow-[0_4px_20px_rgba(0,0,0,0.03)] hover:border-teal-500/50 hover:shadow-md transition group">
-              <div class="flex items-center gap-3.5">
-                <div
-                  class="w-10 h-10 rounded-xl {{ $iconBox }} border flex items-center justify-center text-lg group-hover:scale-110 transition-transform">
-                  <i class="{{ $p['icon'] ?? 'fa-solid fa-gears' }}"></i>
-                </div>
-                <div>
-                  <div class="text-xs font-black text-slate-900 {{ $hColor }} transition-colors">{{ $p['title'] ?? '' }}</div>
-                  <div class="text-[11px] text-slate-500 mt-0.5">{{ $p['description'] ?? '' }}</div>
+        @if(!empty($pillars) && count($pillars) > 0)
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-14">
+            @foreach($pillars as $p)
+              @php
+                $pTitle = trim($p['title'] ?? '');
+                $pDesc = trim($p['description'] ?? '');
+                if (empty($pTitle) && empty($pDesc)) {
+                  continue;
+                }
+                $pCol = $p['accent_color'] ?? 'teal';
+                $iconBox = match($pCol) {
+                  'red' => 'bg-red-50 text-red-600 border-red-200/60',
+                  'amber' => 'bg-amber-50 text-amber-600 border-amber-200/60',
+                  'cyan' => 'bg-cyan-50 text-cyan-700 border-cyan-200/60',
+                  default => 'bg-teal-50 text-teal-700 border-teal-200/60',
+                };
+                $hColor = match($pCol) {
+                  'red' => 'group-hover:text-red-600',
+                  'amber' => 'group-hover:text-amber-600',
+                  'cyan' => 'group-hover:text-cyan-700',
+                  default => 'group-hover:text-teal-700',
+                };
+              @endphp
+              <div
+                class="bg-white/90 backdrop-blur-sm p-4 rounded-2xl border border-slate-200/80 shadow-[0_4px_20px_rgba(0,0,0,0.03)] hover:border-teal-500/50 hover:shadow-md transition group">
+                <div class="flex items-center gap-3.5">
+                  @if(!empty($p['icon']))
+                    <div
+                      class="w-10 h-10 rounded-xl {{ $iconBox }} border flex items-center justify-center text-lg group-hover:scale-110 transition-transform">
+                      <i class="{{ $p['icon'] }}"></i>
+                    </div>
+                  @endif
+                  <div>
+                    @if(!empty($pTitle))
+                      <div class="text-xs font-black text-slate-900 {{ $hColor }} transition-colors">{{ $pTitle }}</div>
+                    @endif
+                    @if(!empty($pDesc))
+                      <div class="text-[11px] text-slate-500 mt-0.5">{{ $pDesc }}</div>
+                    @endif
+                  </div>
                 </div>
               </div>
-            </div>
-          @endforeach
-        </div>
+            @endforeach
+          </div>
+        @endif
 
         <!-- Category Filter Tabs (Sleek Segmented Pill Control) -->
         @php
@@ -551,155 +609,228 @@
 
         <!-- High-Impact Engineering Consultation Command Strip -->
         @if($consultationEnabled)
-          <div
-            class="mt-16 bg-gradient-to-r from-[#041122] via-[#091b33] to-[#041122] text-white rounded-3xl p-8 sm:p-12 border border-slate-800 shadow-[0_20px_60px_rgba(0,0,0,0.4)] relative overflow-hidden flex flex-col lg:flex-row items-center justify-between gap-8">
-            <div class="absolute -right-20 -bottom-20 w-96 h-96 bg-teal-500/15 rounded-full blur-3xl pointer-events-none"></div>
-            <div class="absolute -left-20 -top-20 w-80 h-80 bg-amber-500/10 rounded-full blur-3xl pointer-events-none"></div>
+          @php
+            $cBadgeText = $consultationSec ? $consultationSec->getSetting('badge_text') : 'Direct Engineering Consultation Desk';
+            $cBadgeIcon = $consultationSec ? $consultationSec->getSetting('badge_icon') : 'fa-solid fa-headset';
+            $cTitle = $consultationSec ? $consultationSec->title : 'Need Custom Drawings or Immediate RFQ Estimation?';
+            $cSubtitle = $consultationSec ? $consultationSec->subtitle : 'Our engineering cell in Indore reviews blueprints (.dwg, .step, .pdf) for rolling shutters, certified fire doors, pressure vessels, and specialized piping networks with direct factory quotations.';
+            $cRfqText = $consultationSec ? $consultationSec->getSetting('rfq_btn_text') : 'Request Fast Quote';
+            $cPhone = $consultationSec ? $consultationSec->getSetting('phone') : setting('phone', '+91 93024 55550');
+            $cWhatsapp = $consultationSec ? $consultationSec->getSetting('whatsapp') : setting('whatsapp', '+919302455550');
+            $hasConsultationContent = !empty(trim($cBadgeText ?? '')) || !empty(trim($cTitle ?? '')) || !empty(trim($cSubtitle ?? '')) || !empty(trim($cRfqText ?? '')) || !empty(trim($cPhone ?? '')) || !empty(trim($cWhatsapp ?? ''));
+          @endphp
 
-            <div class="space-y-3 text-center lg:text-left relative z-10 max-w-2xl">
-              <div
-                class="inline-flex items-center gap-2 bg-amber-400/15 border border-amber-400/30 text-amber-300 text-[11px] font-extrabold px-3 py-1 rounded-full uppercase tracking-wider">
-                <i class="{{ $consultationSec?->getSetting('badge_icon', 'fa-solid fa-headset') }} text-amber-400"></i>
-                <span>{{ $consultationSec?->getSetting('badge_text', 'Direct Engineering Consultation Desk') }}</span>
+          @if($hasConsultationContent)
+            <div
+              class="mt-16 bg-gradient-to-r from-[#041122] via-[#091b33] to-[#041122] text-white rounded-3xl p-8 sm:p-12 border border-slate-800 shadow-[0_20px_60px_rgba(0,0,0,0.4)] relative overflow-hidden flex flex-col lg:flex-row items-center justify-between gap-8">
+              <div class="absolute -right-20 -bottom-20 w-96 h-96 bg-teal-500/15 rounded-full blur-3xl pointer-events-none"></div>
+              <div class="absolute -left-20 -top-20 w-80 h-80 bg-amber-500/10 rounded-full blur-3xl pointer-events-none"></div>
+
+              <div class="space-y-3 text-center lg:text-left relative z-10 max-w-2xl">
+                @if(!empty(trim($cBadgeText ?? '')))
+                  <div
+                    class="inline-flex items-center gap-2 bg-amber-400/15 border border-amber-400/30 text-amber-300 text-[11px] font-extrabold px-3 py-1 rounded-full uppercase tracking-wider">
+                    @if(!empty($cBadgeIcon))
+                      <i class="{{ $cBadgeIcon }} text-amber-400"></i>
+                    @endif
+                    <span>{{ $cBadgeText }}</span>
+                  </div>
+                @endif
+                @if(!empty(trim($cTitle ?? '')))
+                  <h4 class="text-2xl sm:text-4xl font-black text-white tracking-tight leading-snug">
+                    {{ $cTitle }}
+                  </h4>
+                @endif
+                @if(!empty(trim($cSubtitle ?? '')))
+                  <p class="text-xs sm:text-sm text-slate-300 leading-relaxed max-w-xl">
+                    {{ $cSubtitle }}
+                  </p>
+                @endif
               </div>
-              <h4 class="text-2xl sm:text-4xl font-black text-white tracking-tight leading-snug">
-                {{ $consultationSec?->title ?? 'Need Custom Drawings or Immediate RFQ Estimation?' }}
-              </h4>
-              <p class="text-xs sm:text-sm text-slate-300 leading-relaxed max-w-xl">
-                {{ $consultationSec?->subtitle ?? 'Our engineering cell in Indore reviews blueprints (.dwg, .step, .pdf) for rolling shutters, certified fire doors, pressure vessels, and specialized piping networks with direct factory quotations.' }}
-              </p>
-            </div>
 
-            <div class="flex flex-wrap items-center justify-center gap-3 relative z-10">
-              <button onclick="openRfqModal('Custom Engineering Requirement')"
-                class="bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-xs uppercase px-7 py-4 rounded-xl transition shadow-xl shadow-amber-500/25 flex items-center gap-2 group">
-                <span>{{ $consultationSec?->getSetting('rfq_btn_text', 'Request Fast Quote') }}</span> 
-                <i class="fa-solid fa-arrow-right group-hover:translate-x-0.5 transition-transform"></i>
-              </button>
-              @php
-                $cPhone = $consultationSec?->getSetting('phone', setting('phone', '+91 93024 55550'));
-                $cWhatsapp = $consultationSec?->getSetting('whatsapp', setting('whatsapp', '+919302455550'));
-              @endphp
-              <a href="tel:{{ preg_replace('/[^0-9+]/', '', $cPhone) }}"
-                class="border border-slate-700 bg-slate-800/80 hover:border-teal-400 hover:bg-slate-800 text-white text-xs font-extrabold uppercase px-6 py-4 rounded-xl transition flex items-center gap-2">
-                <i class="fa-solid fa-phone text-amber-400"></i> {{ $cPhone }}
-              </a>
-              <a href="https://wa.me/{{ preg_replace('/[^0-9]/', '', $cWhatsapp) }}?text=Hello%20Metal%20Plus%20India%2C%20I%20am%20interested%20in%20an%20engineering%20quotation."
-                target="_blank" rel="noopener noreferrer"
-                class="border border-emerald-600/60 bg-emerald-950/60 hover:bg-emerald-900/80 text-emerald-300 text-xs font-extrabold uppercase px-5 py-4 rounded-xl transition flex items-center gap-2">
-                <i class="fa-brands fa-whatsapp text-emerald-400 text-base"></i> WhatsApp
-              </a>
+              <div class="flex flex-wrap items-center justify-center gap-3 relative z-10">
+                @if(!empty(trim($cRfqText ?? '')))
+                  <button onclick="openRfqModal('Custom Engineering Requirement')"
+                    class="bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-xs uppercase px-7 py-4 rounded-xl transition shadow-xl shadow-amber-500/25 flex items-center gap-2 group">
+                    <span>{{ $cRfqText }}</span> 
+                    <i class="fa-solid fa-arrow-right group-hover:translate-x-0.5 transition-transform"></i>
+                  </button>
+                @endif
+                @if(!empty(trim($cPhone ?? '')))
+                  <a href="tel:{{ preg_replace('/[^0-9+]/', '', $cPhone) }}"
+                    class="border border-slate-700 bg-slate-800/80 hover:border-teal-400 hover:bg-slate-800 text-white text-xs font-extrabold uppercase px-6 py-4 rounded-xl transition flex items-center gap-2">
+                    <i class="fa-solid fa-phone text-amber-400"></i> {{ $cPhone }}
+                  </a>
+                @endif
+                @if(!empty(trim($cWhatsapp ?? '')))
+                  <a href="https://wa.me/{{ preg_replace('/[^0-9]/', '', $cWhatsapp) }}?text=Hello%20Metal%20Plus%20India%2C%20I%20am%20interested%20in%20an%20engineering%20quotation."
+                    target="_blank" rel="noopener noreferrer"
+                    class="border border-emerald-600/60 bg-emerald-950/60 hover:bg-emerald-900/80 text-emerald-300 text-xs font-extrabold uppercase px-5 py-4 rounded-xl transition flex items-center gap-2">
+                    <i class="fa-brands fa-whatsapp text-emerald-400 text-base"></i> WhatsApp
+                  </a>
+                @endif
+              </div>
             </div>
-          </div>
+          @endif
         @endif
 
       </div>
     </section>
   @elseif($consultationEnabled)
     <!-- High-Impact Engineering Consultation Command Strip (Standalone Container when Services is Disabled) -->
-    <section id="consultation"
-      class="py-16 bg-gradient-to-b from-slate-900 via-slate-950 to-slate-900 text-white relative z-20 overflow-hidden border-y border-slate-800 shadow-2xl">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 relative z-10">
-        <div
-          class="bg-gradient-to-r from-[#041122] via-[#091b33] to-[#041122] text-white rounded-3xl p-8 sm:p-12 border border-slate-800 shadow-[0_20px_60px_rgba(0,0,0,0.4)] relative overflow-hidden flex flex-col lg:flex-row items-center justify-between gap-8">
-          <div class="absolute -right-20 -bottom-20 w-96 h-96 bg-teal-500/15 rounded-full blur-3xl pointer-events-none"></div>
-          <div class="absolute -left-20 -top-20 w-80 h-80 bg-amber-500/10 rounded-full blur-3xl pointer-events-none"></div>
+    @php
+      $cBadgeText = $consultationSec ? $consultationSec->getSetting('badge_text') : 'Direct Engineering Consultation Desk';
+      $cBadgeIcon = $consultationSec ? $consultationSec->getSetting('badge_icon') : 'fa-solid fa-headset';
+      $cTitle = $consultationSec ? $consultationSec->title : 'Need Custom Drawings or Immediate RFQ Estimation?';
+      $cSubtitle = $consultationSec ? $consultationSec->subtitle : 'Our engineering cell in Indore reviews blueprints (.dwg, .step, .pdf) for rolling shutters, certified fire doors, pressure vessels, and specialized piping networks with direct factory quotations.';
+      $cRfqText = $consultationSec ? $consultationSec->getSetting('rfq_btn_text') : 'Request Fast Quote';
+      $cPhone = $consultationSec ? $consultationSec->getSetting('phone') : setting('phone', '+91 93024 55550');
+      $cWhatsapp = $consultationSec ? $consultationSec->getSetting('whatsapp') : setting('whatsapp', '+919302455550');
+      $hasConsultationContent = !empty(trim($cBadgeText ?? '')) || !empty(trim($cTitle ?? '')) || !empty(trim($cSubtitle ?? '')) || !empty(trim($cRfqText ?? '')) || !empty(trim($cPhone ?? '')) || !empty(trim($cWhatsapp ?? ''));
+    @endphp
 
-          <div class="space-y-3 text-center lg:text-left relative z-10 max-w-2xl">
-            <div
-              class="inline-flex items-center gap-2 bg-amber-400/15 border border-amber-400/30 text-amber-300 text-[11px] font-extrabold px-3 py-1 rounded-full uppercase tracking-wider">
-              <i class="{{ $consultationSec?->getSetting('badge_icon', 'fa-solid fa-headset') }} text-amber-400"></i>
-              <span>{{ $consultationSec?->getSetting('badge_text', 'Direct Engineering Consultation Desk') }}</span>
+    @if($hasConsultationContent)
+      <section id="consultation"
+        class="py-16 bg-gradient-to-b from-slate-900 via-slate-950 to-slate-900 text-white relative z-20 overflow-hidden border-y border-slate-800 shadow-2xl">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 relative z-10">
+          <div
+            class="bg-gradient-to-r from-[#041122] via-[#091b33] to-[#041122] text-white rounded-3xl p-8 sm:p-12 border border-slate-800 shadow-[0_20px_60px_rgba(0,0,0,0.4)] relative overflow-hidden flex flex-col lg:flex-row items-center justify-between gap-8">
+            <div class="absolute -right-20 -bottom-20 w-96 h-96 bg-teal-500/15 rounded-full blur-3xl pointer-events-none"></div>
+            <div class="absolute -left-20 -top-20 w-80 h-80 bg-amber-500/10 rounded-full blur-3xl pointer-events-none"></div>
+
+            <div class="space-y-3 text-center lg:text-left relative z-10 max-w-2xl">
+              @if(!empty(trim($cBadgeText ?? '')))
+                <div
+                  class="inline-flex items-center gap-2 bg-amber-400/15 border border-amber-400/30 text-amber-300 text-[11px] font-extrabold px-3 py-1 rounded-full uppercase tracking-wider">
+                  @if(!empty($cBadgeIcon))
+                    <i class="{{ $cBadgeIcon }} text-amber-400"></i>
+                  @endif
+                  <span>{{ $cBadgeText }}</span>
+                </div>
+              @endif
+              @if(!empty(trim($cTitle ?? '')))
+                <h4 class="text-2xl sm:text-4xl font-black text-white tracking-tight leading-snug">
+                  {{ $cTitle }}
+                </h4>
+              @endif
+              @if(!empty(trim($cSubtitle ?? '')))
+                <p class="text-xs sm:text-sm text-slate-300 leading-relaxed max-w-xl">
+                  {{ $cSubtitle }}
+                </p>
+              @endif
             </div>
-            <h4 class="text-2xl sm:text-4xl font-black text-white tracking-tight leading-snug">
-              {{ $consultationSec?->title ?? 'Need Custom Drawings or Immediate RFQ Estimation?' }}
-            </h4>
-            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed max-w-xl">
-              {{ $consultationSec?->subtitle ?? 'Our engineering cell in Indore reviews blueprints (.dwg, .step, .pdf) for rolling shutters, certified fire doors, pressure vessels, and specialized piping networks with direct factory quotations.' }}
-            </p>
-          </div>
 
-          <div class="flex flex-wrap items-center justify-center gap-3 relative z-10">
-            <button onclick="openRfqModal('Custom Engineering Requirement')"
-              class="bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-xs uppercase px-7 py-4 rounded-xl transition shadow-xl shadow-amber-500/25 flex items-center gap-2 group">
-              <span>{{ $consultationSec?->getSetting('rfq_btn_text', 'Request Fast Quote') }}</span> 
-              <i class="fa-solid fa-arrow-right group-hover:translate-x-0.5 transition-transform"></i>
-            </button>
-            @php
-              $cPhone = $consultationSec?->getSetting('phone', setting('phone', '+91 93024 55550'));
-              $cWhatsapp = $consultationSec?->getSetting('whatsapp', setting('whatsapp', '+919302455550'));
-            @endphp
-            <a href="tel:{{ preg_replace('/[^0-9+]/', '', $cPhone) }}"
-              class="border border-slate-700 bg-slate-800/80 hover:border-teal-400 hover:bg-slate-800 text-white text-xs font-extrabold uppercase px-6 py-4 rounded-xl transition flex items-center gap-2">
-              <i class="fa-solid fa-phone text-amber-400"></i> {{ $cPhone }}
-            </a>
-            <a href="https://wa.me/{{ preg_replace('/[^0-9]/', '', $cWhatsapp) }}?text=Hello%20Metal%20Plus%20India%2C%20I%20am%20interested%20in%20an%20engineering%20quotation."
-              target="_blank" rel="noopener noreferrer"
-              class="border border-emerald-600/60 bg-emerald-950/60 hover:bg-emerald-900/80 text-emerald-300 text-xs font-extrabold uppercase px-5 py-4 rounded-xl transition flex items-center gap-2">
-              <i class="fa-brands fa-whatsapp text-emerald-400 text-base"></i> WhatsApp
-            </a>
+            <div class="flex flex-wrap items-center justify-center gap-3 relative z-10">
+              @if(!empty(trim($cRfqText ?? '')))
+                <button onclick="openRfqModal('Custom Engineering Requirement')"
+                  class="bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-xs uppercase px-7 py-4 rounded-xl transition shadow-xl shadow-amber-500/25 flex items-center gap-2 group">
+                  <span>{{ $cRfqText }}</span> 
+                  <i class="fa-solid fa-arrow-right group-hover:translate-x-0.5 transition-transform"></i>
+                </button>
+              @endif
+              @if(!empty(trim($cPhone ?? '')))
+                <a href="tel:{{ preg_replace('/[^0-9+]/', '', $cPhone) }}"
+                  class="border border-slate-700 bg-slate-800/80 hover:border-teal-400 hover:bg-slate-800 text-white text-xs font-extrabold uppercase px-6 py-4 rounded-xl transition flex items-center gap-2">
+                  <i class="fa-solid fa-phone text-amber-400"></i> {{ $cPhone }}
+                </a>
+              @endif
+              @if(!empty(trim($cWhatsapp ?? '')))
+                <a href="https://wa.me/{{ preg_replace('/[^0-9]/', '', $cWhatsapp) }}?text=Hello%20Metal%20Plus%20India%2C%20I%20am%20interested%20in%20an%20engineering%20quotation."
+                  target="_blank" rel="noopener noreferrer"
+                  class="border border-emerald-600/60 bg-emerald-950/60 hover:bg-emerald-900/80 text-emerald-300 text-xs font-extrabold uppercase px-5 py-4 rounded-xl transition flex items-center gap-2">
+                  <i class="fa-brands fa-whatsapp text-emerald-400 text-base"></i> WhatsApp
+                </a>
+              @endif
+            </div>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
+    @endif
   @endif
 
   <!-- ===================================================================
        ABOUT SECTION
        =================================================================== -->
   @if($aboutIntroEnabled)
+    @php
+      $aBadge = $aboutIntroSec ? $aboutIntroSec->subtitle : 'About Metal Plus India';
+      $aTitle = $aboutIntroSec ? $aboutIntroSec->title : 'Your Trusted Partner in Engineered Metal Solutions';
+      $aContent = $aboutIntroSec ? $aboutIntroSec->content : 'Metal Plus India has built an industrial reputation for manufacturing excellence, integrating advanced CNC machinery, specialized stamping presses, and rigorous laboratory quality checks.';
+      $features = $aboutIntroSec ? $aboutIntroSec->getSetting('features') : null;
+      if ($features === null) {
+        $features = [
+          ['title' => 'Ultra-Tight Tolerances', 'description' => 'Accuracy up to microns with automated CMM verification.', 'accent_color' => 'teal'],
+          ['title' => 'In-House Tool Room', 'description' => 'Rapid prototyping, die maintenance, and custom tooling.', 'accent_color' => 'amber'],
+        ];
+      }
+      $pTitle = $aboutIntroSec ? $aboutIntroSec->getSetting('proposal_title') : 'Request a Custom Proposal';
+      $pSubtitle = $aboutIntroSec ? $aboutIntroSec->getSetting('proposal_subtitle') : 'Send us your technical drawings (.dwg, .dxf, .step, .pdf) for instant quotation.';
+      $pBtnText = $aboutIntroSec ? $aboutIntroSec->getSetting('proposal_button_text') : 'Send Inquiry';
+    @endphp
+
     <section id="about" class="py-20 bg-white border-t border-slate-200">
       <div class="max-w-7xl mx-auto px-4 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
         
         <!-- Left Column: Story -->
         <div class="space-y-6">
-          <span class="text-teal-700 font-bold uppercase tracking-widest text-xs">
-            {{ $aboutIntroSec?->subtitle ?? 'About Metal Plus India' }}
-          </span>
-          <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900">
-            {{ $aboutIntroSec?->title ?? 'Your Trusted Partner in Engineered Metal Solutions' }}
-          </h2>
-          <p class="text-slate-600 leading-relaxed text-sm sm:text-base">
-            {{ $aboutIntroSec?->content ?? 'Metal Plus India has built an industrial reputation for manufacturing excellence, integrating advanced CNC machinery, specialized stamping presses, and rigorous laboratory quality checks.' }}
-          </p>
+          @if(!empty(trim($aBadge ?? '')))
+            <span class="text-teal-700 font-bold uppercase tracking-widest text-xs">
+              {{ $aBadge }}
+            </span>
+          @endif
+          @if(!empty(trim($aTitle ?? '')))
+            <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900">
+              {{ $aTitle }}
+            </h2>
+          @endif
+          @if(!empty(trim($aContent ?? '')))
+            <p class="text-slate-600 leading-relaxed text-sm sm:text-base">
+              {{ $aContent }}
+            </p>
+          @endif
 
-          @php
-            $features = $aboutIntroSec?->getSetting('features');
-            if (empty($features)) {
-              $features = [
-                ['title' => 'Ultra-Tight Tolerances', 'description' => 'Accuracy up to microns with automated CMM verification.', 'accent_color' => 'teal'],
-                ['title' => 'In-House Tool Room', 'description' => 'Rapid prototyping, die maintenance, and custom tooling.', 'accent_color' => 'amber'],
-              ];
-            }
-          @endphp
-
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
-            @foreach($features as $feat)
-              @php
-                $featColor = $feat['accent_color'] ?? 'teal';
-                $borderClass = match($featColor) {
-                  'amber' => 'border-amber-500',
-                  'red' => 'border-red-600',
-                  'cyan' => 'border-cyan-600',
-                  default => 'border-teal-700',
-                };
-              @endphp
-              <div class="p-4 bg-slate-50 rounded-lg border-l-4 {{ $borderClass }}">
-                <h4 class="font-bold text-slate-900 text-sm">{{ $feat['title'] ?? '' }}</h4>
-                <p class="text-xs text-slate-500 mt-1">{{ $feat['description'] ?? '' }}</p>
-              </div>
-            @endforeach
-          </div>
+          @if(!empty($features) && count($features) > 0)
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+              @foreach($features as $feat)
+                @php
+                  $fTitle = trim($feat['title'] ?? '');
+                  $fDesc = trim($feat['description'] ?? '');
+                  if (empty($fTitle) && empty($fDesc)) {
+                    continue;
+                  }
+                  $featColor = $feat['accent_color'] ?? 'teal';
+                  $borderClass = match($featColor) {
+                    'amber' => 'border-amber-500',
+                    'red' => 'border-red-600',
+                    'cyan' => 'border-cyan-600',
+                    default => 'border-teal-700',
+                  };
+                @endphp
+                <div class="p-4 bg-slate-50 rounded-lg border-l-4 {{ $borderClass }}">
+                  @if(!empty($fTitle))
+                    <h4 class="font-bold text-slate-900 text-sm">{{ $fTitle }}</h4>
+                  @endif
+                  @if(!empty($fDesc))
+                    <p class="text-xs text-slate-500 mt-1">{{ $fDesc }}</p>
+                  @endif
+                </div>
+              @endforeach
+            </div>
+          @endif
         </div>
 
         <!-- Right Column: Interactive Proposal Request -->
         <div class="relative bg-slate-900 rounded-2xl p-8 text-white shadow-2xl">
-          <h3 class="text-2xl font-bold mb-4">
-            {{ $aboutIntroSec?->getSetting('proposal_title', 'Request a Custom Proposal') }}
-          </h3>
-          <p class="text-xs text-slate-300 mb-6">
-            {{ $aboutIntroSec?->getSetting('proposal_subtitle', 'Send us your technical drawings (.dwg, .dxf, .step, .pdf) for instant quotation.') }}
-          </p>
+          @if(!empty(trim($pTitle ?? '')))
+            <h3 class="text-2xl font-bold mb-4">
+              {{ $pTitle }}
+            </h3>
+          @endif
+          @if(!empty(trim($pSubtitle ?? '')))
+            <p class="text-xs text-slate-300 mb-6">
+              {{ $pSubtitle }}
+            </p>
+          @endif
 
           @if(session('success'))
             <div class="mb-4 p-3 bg-teal-950 border border-teal-500/60 rounded text-teal-300 text-xs">
@@ -717,7 +848,7 @@
               class="w-full bg-slate-800 border border-slate-700 rounded px-4 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-teal-400">{{ old('message') }}</textarea>
             <button type="submit"
               class="w-full bg-teal-600 hover:bg-teal-700 font-bold py-3 rounded text-xs uppercase tracking-wider transition">
-              {{ $aboutIntroSec?->getSetting('proposal_button_text', 'Send Inquiry') }}
+              {{ !empty(trim($pBtnText ?? '')) ? $pBtnText : 'Send Inquiry' }}
             </button>
           </form>
         </div>

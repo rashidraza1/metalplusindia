@@ -37,6 +37,12 @@ class HomePageCMS extends FilamentPage implements HasForms
         $consultation = $page->section('consultation');
         $aboutIntro = $page->section('about_intro');
 
+        $heroExists = $hero !== null;
+        $statsExists = $stats !== null;
+        $servicesExists = $services !== null;
+        $consultationExists = $consultation !== null;
+        $aboutIntroExists = $aboutIntro !== null;
+
         $this->form->fill([
             // SEO
             'meta_title' => $page->meta_title,
@@ -46,58 +52,58 @@ class HomePageCMS extends FilamentPage implements HasForms
             // Hero
             'hero_is_enabled' => $hero?->isEnabled() ?? true,
             'hero_is_active' => $hero?->isEnabled() ?? true,
-            'hero_badge_text' => $hero?->getSetting('badge_text', 'LIVE AUTOMATED MANUFACTURING'),
-            'hero_badge_icon' => $hero?->getSetting('badge_icon', 'fa-solid fa-circle-dot'),
-            'hero_title' => $hero?->title ?? 'Advanced Metal Fabrication & Turnkey Fire Protection',
-            'hero_description' => $hero?->subtitle ?? 'Premier heavy engineering and certified manufacturing for critical infrastructure.',
-            'hero_media_type' => $hero?->getSetting('media_type', 'video'),
-            'hero_video_file' => $hero?->getSetting('video_file', 'video/RR-PLAST-FRONT-PAGE-SLIDE-DESKTOP.mp4'),
-            'hero_video_poster' => $hero?->getSetting('video_poster', 'images/fire-hydrant.png'),
-            'hero_image' => $hero?->getSetting('image', 'images/fire-hydrant.png'),
-            'hero_button1_text' => $hero?->getSetting('button1_text', 'Explore Services'),
-            'hero_button1_url' => $hero?->getSetting('button1_url', '#services'),
-            'hero_button2_text' => $hero?->getSetting('button2_text', 'Quick RFQ'),
-            'hero_button2_url' => $hero?->getSetting('button2_url', '#contact'),
+            'hero_badge_text' => $heroExists ? $hero->getSetting('badge_text') : 'LIVE AUTOMATED MANUFACTURING',
+            'hero_badge_icon' => $heroExists ? $hero->getSetting('badge_icon') : 'fa-solid fa-circle-dot',
+            'hero_title' => $heroExists ? $hero->title : 'Advanced Metal Fabrication & Turnkey Fire Protection',
+            'hero_description' => $heroExists ? $hero->subtitle : 'Premier heavy engineering and certified manufacturing for critical infrastructure.',
+            'hero_media_type' => $heroExists ? ($hero->getSetting('media_type') ?: 'video') : 'video',
+            'hero_video_file' => $heroExists ? $hero->getSetting('video_file') : 'video/RR-PLAST-FRONT-PAGE-SLIDE-DESKTOP.mp4',
+            'hero_video_poster' => $heroExists ? $hero->getSetting('video_poster') : 'images/fire-hydrant.png',
+            'hero_image' => $heroExists ? $hero->getSetting('image') : 'images/fire-hydrant.png',
+            'hero_button1_text' => $heroExists ? $hero->getSetting('button1_text') : 'Explore Services',
+            'hero_button1_url' => $heroExists ? $hero->getSetting('button1_url') : '#services',
+            'hero_button2_text' => $heroExists ? $hero->getSetting('button2_text') : 'Quick RFQ',
+            'hero_button2_url' => $heroExists ? $hero->getSetting('button2_url') : '#contact',
 
             // Stats
             'stats_is_enabled' => $stats?->isEnabled() ?? true,
             'stats_is_active' => $stats?->isEnabled() ?? true,
-            'stats_kicker' => $stats?->getSetting('kicker', 'PROVEN INDUSTRIAL BENCHMARKS & VERIFIED TRACK RECORD'),
+            'stats_kicker' => $statsExists ? $stats->getSetting('kicker') : 'PROVEN INDUSTRIAL BENCHMARKS & VERIFIED TRACK RECORD',
             'stats_items' => $stats?->getSetting('items', []),
 
             // Services
             'services_is_enabled' => $services?->isEnabled() ?? true,
             'services_is_active' => $services?->isEnabled() ?? true,
-            'services_badge_text' => $services?->getSetting('badge_text', 'PREMIER DESTINATION FOR ADVANCED METAL FABRICATION, FIRE PROTECTION & INDUSTRIAL AUTOMATION'),
-            'services_title' => $services?->title ?? 'Specialized Industrial Services & Turnkey Solutions',
-            'services_title_highlight' => $services?->getSetting('title_highlight', 'Services & Turnkey Solutions'),
-            'services_portal_label' => $services?->getSetting('portal_label', 'Official Portal:'),
-            'services_portal_text' => $services?->getSetting('portal_text', 'metalplusindia.com'),
-            'services_portal_url' => $services?->getSetting('portal_url', 'https://metalplusindia.com/'),
-            'services_display_limit' => $services?->getSetting('display_limit', 9),
+            'services_badge_text' => $servicesExists ? $services->getSetting('badge_text') : 'PREMIER DESTINATION FOR ADVANCED METAL FABRICATION, FIRE PROTECTION & INDUSTRIAL AUTOMATION',
+            'services_title' => $servicesExists ? $services->title : 'Specialized Industrial Services & Turnkey Solutions',
+            'services_title_highlight' => $servicesExists ? $services->getSetting('title_highlight') : 'Services & Turnkey Solutions',
+            'services_portal_label' => $servicesExists ? $services->getSetting('portal_label') : 'Official Portal:',
+            'services_portal_text' => $servicesExists ? $services->getSetting('portal_text') : 'metalplusindia.com',
+            'services_portal_url' => $servicesExists ? $services->getSetting('portal_url') : 'https://metalplusindia.com/',
+            'services_display_limit' => $servicesExists ? $services->getSetting('display_limit') : 9,
             'capability_ribbon' => $services?->getSetting('capability_ribbon', []),
 
             // Consultation
             'consultation_is_enabled' => $consultation?->isEnabled() ?? true,
             'consultation_is_active' => $consultation?->isEnabled() ?? true,
-            'consultation_badge_text' => $consultation?->getSetting('badge_text', 'Direct Engineering Consultation Desk'),
-            'consultation_badge_icon' => $consultation?->getSetting('badge_icon', 'fa-solid fa-headset'),
-            'consultation_title' => $consultation?->title ?? 'Need Custom Drawings or Immediate RFQ Estimation?',
-            'consultation_description' => $consultation?->subtitle ?? 'Our engineering cell in Indore reviews blueprints (.dwg, .step, .pdf) for rolling shutters, certified fire doors, pressure vessels, and specialized piping networks with direct factory quotations.',
-            'consultation_rfq_btn_text' => $consultation?->getSetting('rfq_btn_text', 'Request Fast Quote'),
-            'consultation_phone' => $consultation?->getSetting('phone', '+91 93024 55550'),
-            'consultation_whatsapp' => $consultation?->getSetting('whatsapp', '+91 93024 55550'),
+            'consultation_badge_text' => $consultationExists ? $consultation->getSetting('badge_text') : 'Direct Engineering Consultation Desk',
+            'consultation_badge_icon' => $consultationExists ? $consultation->getSetting('badge_icon') : 'fa-solid fa-headset',
+            'consultation_title' => $consultationExists ? $consultation->title : 'Need Custom Drawings or Immediate RFQ Estimation?',
+            'consultation_description' => $consultationExists ? $consultation->subtitle : 'Our engineering cell in Indore reviews blueprints (.dwg, .step, .pdf) for rolling shutters, certified fire doors, pressure vessels, and specialized piping networks with direct factory quotations.',
+            'consultation_rfq_btn_text' => $consultationExists ? $consultation->getSetting('rfq_btn_text') : 'Request Fast Quote',
+            'consultation_phone' => $consultationExists ? $consultation->getSetting('phone') : '+91 93024 55550',
+            'consultation_whatsapp' => $consultationExists ? $consultation->getSetting('whatsapp') : '+91 93024 55550',
 
             // About Intro
             'about_intro_is_enabled' => $aboutIntro?->isEnabled() ?? true,
             'about_intro_is_active' => $aboutIntro?->isEnabled() ?? true,
-            'about_intro_badge' => $aboutIntro?->getSetting('badge', 'About Metal Plus India'),
-            'about_intro_heading' => $aboutIntro?->title ?? 'Your Trusted Partner in Engineered Metal Solutions',
-            'about_intro_description' => $aboutIntro?->content ?? 'Metal Plus India has built an industrial reputation for manufacturing excellence, integrating advanced CNC machinery, specialized stamping presses, and rigorous laboratory quality checks.',
+            'about_intro_badge' => $aboutIntroExists ? $aboutIntro->getSetting('badge') : 'About Metal Plus India',
+            'about_intro_heading' => $aboutIntroExists ? $aboutIntro->title : 'Your Trusted Partner in Engineered Metal Solutions',
+            'about_intro_description' => $aboutIntroExists ? $aboutIntro->content : 'Metal Plus India has built an industrial reputation for manufacturing excellence, integrating advanced CNC machinery, specialized stamping presses, and rigorous laboratory quality checks.',
             'about_intro_features' => $aboutIntro?->getSetting('features', []),
-            'about_intro_proposal_title' => $aboutIntro?->getSetting('proposal_title', 'Request a Custom Proposal'),
-            'about_intro_proposal_subtitle' => $aboutIntro?->getSetting('proposal_subtitle', 'Send us your technical drawings (.dwg, .dxf, .step, .pdf) for instant quotation.'),
-            'about_intro_proposal_button_text' => $aboutIntro?->getSetting('proposal_button_text', 'Send Inquiry'),
+            'about_intro_proposal_title' => $aboutIntroExists ? $aboutIntro->getSetting('proposal_title') : 'Request a Custom Proposal',
+            'about_intro_proposal_subtitle' => $aboutIntroExists ? $aboutIntro->getSetting('proposal_subtitle') : 'Send us your technical drawings (.dwg, .dxf, .step, .pdf) for instant quotation.',
+            'about_intro_proposal_button_text' => $aboutIntroExists ? $aboutIntro->getSetting('proposal_button_text') : 'Send Inquiry',
         ]);
     }
 
@@ -121,6 +127,7 @@ class HomePageCMS extends FilamentPage implements HasForms
                                     ->schema([
                                         Forms\Components\TextInput::make('hero_badge_text')
                                             ->label('Live Status Pill Text')
+                                            ->nullable()
                                             ->placeholder('e.g. LIVE AUTOMATED MANUFACTURING')
                                             ->maxLength(100),
 
@@ -129,29 +136,34 @@ class HomePageCMS extends FilamentPage implements HasForms
 
                                         Forms\Components\TextInput::make('hero_title')
                                             ->label('Main H1 Headline')
-                                            ->required()
+                                            ->nullable()
                                             ->maxLength(200)
                                             ->columnSpanFull(),
 
                                         Forms\Components\Textarea::make('hero_description')
                                             ->label('Hero Description / Subtitle')
+                                            ->nullable()
                                             ->rows(2)
                                             ->columnSpanFull(),
 
                                         Forms\Components\TextInput::make('hero_button1_text')
                                             ->label('Primary Button Label')
+                                            ->nullable()
                                             ->placeholder('Explore Services'),
 
                                         Forms\Components\TextInput::make('hero_button1_url')
                                             ->label('Primary Button URL')
+                                            ->nullable()
                                             ->placeholder('#services'),
 
                                         Forms\Components\TextInput::make('hero_button2_text')
                                             ->label('Secondary Button Label')
+                                            ->nullable()
                                             ->placeholder('Quick RFQ'),
 
                                         Forms\Components\TextInput::make('hero_button2_url')
                                             ->label('Secondary Button URL')
+                                            ->nullable()
                                             ->placeholder('#contact'),
                                     ])->columns(2),
 
@@ -163,8 +175,7 @@ class HomePageCMS extends FilamentPage implements HasForms
                                                 'image' => 'Static Image Banner',
                                             ])
                                             ->default('video')
-                                            ->live()
-                                            ->required(),
+                                            ->live(),
 
                                         MediaUpload::video('hero_video_file', 'videos/hero')
                                             ->label('Hero Background Video (MP4 / WebM)')
@@ -195,6 +206,7 @@ class HomePageCMS extends FilamentPage implements HasForms
 
                                 Forms\Components\TextInput::make('stats_kicker')
                                     ->label('Top Kicker Badge Text')
+                                    ->nullable()
                                     ->placeholder('PROVEN INDUSTRIAL BENCHMARKS & VERIFIED TRACK RECORD')
                                     ->maxLength(150)
                                     ->columnSpanFull(),
@@ -205,25 +217,29 @@ class HomePageCMS extends FilamentPage implements HasForms
                                     ->schema([
                                         Forms\Components\TextInput::make('value')
                                             ->label('Number / Metric')
-                                            ->placeholder('25+')
-                                            ->required(),
+                                            ->nullable()
+                                            ->placeholder('25+'),
                                         Forms\Components\TextInput::make('label')
                                             ->label('Title Label')
-                                            ->placeholder('Years of Excellence')
-                                            ->required(),
+                                            ->nullable()
+                                            ->placeholder('Years of Excellence'),
                                         Forms\Components\TextInput::make('sublabel')
                                             ->label('Supporting Text')
+                                            ->nullable()
                                             ->placeholder('Over two decades of precision metal engineering...'),
                                         Forms\Components\TextInput::make('badge')
                                             ->label('Corner Tag')
+                                            ->nullable()
                                             ->placeholder('Since 1999'),
                                         IconPicker::make('icon')
                                             ->label('Counter Icon'),
                                         Forms\Components\TextInput::make('footer_text')
                                             ->label('Footer Check Text')
+                                            ->nullable()
                                             ->placeholder('Central Indore HQ'),
                                         Forms\Components\TextInput::make('footer_est')
                                             ->label('Footer Est Text')
+                                            ->nullable()
                                             ->placeholder('EST. 1999'),
                                     ])
                                     ->columns(2)
@@ -246,33 +262,39 @@ class HomePageCMS extends FilamentPage implements HasForms
                                     ->schema([
                                         Forms\Components\TextInput::make('services_badge_text')
                                             ->label('Top Authority Badge')
+                                            ->nullable()
                                             ->maxLength(200)
                                             ->columnSpanFull(),
 
                                         Forms\Components\TextInput::make('services_title')
                                             ->label('Main Section Heading')
-                                            ->required()
+                                            ->nullable()
                                             ->maxLength(200),
 
                                         Forms\Components\TextInput::make('services_title_highlight')
                                             ->label('Gradient Highlight Text')
+                                            ->nullable()
                                             ->maxLength(100),
 
                                         Forms\Components\TextInput::make('services_portal_label')
                                             ->label('Portal Reference Label')
+                                            ->nullable()
                                             ->default('Official Portal:'),
 
                                         Forms\Components\TextInput::make('services_portal_text')
                                             ->label('Portal Domain Text')
+                                            ->nullable()
                                             ->default('metalplusindia.com'),
 
                                         Forms\Components\TextInput::make('services_portal_url')
                                             ->label('Portal Link URL')
+                                            ->nullable()
                                             ->default('https://metalplusindia.com/'),
 
                                         Forms\Components\TextInput::make('services_display_limit')
                                             ->label('Services Display Limit')
                                             ->numeric()
+                                            ->nullable()
                                             ->default(9)
                                             ->helperText('Maximum number of service cards to display on the homepage grid.'),
                                     ])->columns(2),
@@ -284,14 +306,13 @@ class HomePageCMS extends FilamentPage implements HasForms
                                             ->label('Capability Pillars')
                                             ->schema([
                                                 IconPicker::make('icon')
-                                                    ->label('Pillar Icon')
-                                                    ->required(),
+                                                    ->label('Pillar Icon'),
                                                 Forms\Components\TextInput::make('title')
                                                     ->label('Pillar Title')
-                                                    ->required(),
+                                                    ->nullable(),
                                                 Forms\Components\TextInput::make('description')
                                                     ->label('Brief Specification')
-                                                    ->required(),
+                                                    ->nullable(),
                                                 Forms\Components\Select::make('accent_color')
                                                     ->label('Color Accent')
                                                     ->options([
@@ -300,8 +321,7 @@ class HomePageCMS extends FilamentPage implements HasForms
                                                         'amber' => 'Amber (Automation)',
                                                         'cyan' => 'Cyan (Tanks & Vessels)',
                                                     ])
-                                                    ->default('teal')
-                                                    ->required(),
+                                                    ->default('teal'),
                                             ])
                                             ->columns(2)
                                             ->collapsible()
@@ -321,6 +341,7 @@ class HomePageCMS extends FilamentPage implements HasForms
 
                                 Forms\Components\TextInput::make('consultation_badge_text')
                                     ->label('Pill Badge Text')
+                                    ->nullable()
                                     ->maxLength(100),
 
                                 IconPicker::make('consultation_badge_icon')
@@ -328,25 +349,29 @@ class HomePageCMS extends FilamentPage implements HasForms
 
                                 Forms\Components\TextInput::make('consultation_title')
                                     ->label('Heading')
-                                    ->required()
+                                    ->nullable()
                                     ->maxLength(200)
                                     ->columnSpanFull(),
 
                                 Forms\Components\Textarea::make('consultation_description')
                                     ->label('Description')
+                                    ->nullable()
                                     ->rows(3)
                                     ->columnSpanFull(),
 
                                 Forms\Components\TextInput::make('consultation_rfq_btn_text')
                                     ->label('Fast Quote Button Text')
+                                    ->nullable()
                                     ->default('Request Fast Quote'),
 
                                 Forms\Components\TextInput::make('consultation_phone')
                                     ->label('Direct Phone Display')
+                                    ->nullable()
                                     ->placeholder('+91 93024 55550'),
 
                                 Forms\Components\TextInput::make('consultation_whatsapp')
                                     ->label('WhatsApp Number')
+                                    ->nullable()
                                     ->placeholder('+91 93024 55550'),
                             ])->columns(2),
 
@@ -364,15 +389,17 @@ class HomePageCMS extends FilamentPage implements HasForms
                                     ->schema([
                                         Forms\Components\TextInput::make('about_intro_badge')
                                             ->label('Top Kicker Badge')
+                                            ->nullable()
                                             ->default('About Metal Plus India'),
 
                                         Forms\Components\TextInput::make('about_intro_heading')
                                             ->label('Section Heading')
-                                            ->required()
+                                            ->nullable()
                                             ->maxLength(200),
 
                                         Forms\Components\Textarea::make('about_intro_description')
                                             ->label('Intro Story Paragraph')
+                                            ->nullable()
                                             ->rows(3)
                                             ->columnSpanFull(),
 
@@ -381,10 +408,10 @@ class HomePageCMS extends FilamentPage implements HasForms
                                             ->schema([
                                                 Forms\Components\TextInput::make('title')
                                                     ->label('Feature Title')
-                                                    ->required(),
+                                                    ->nullable(),
                                                 Forms\Components\TextInput::make('description')
                                                     ->label('Feature Description')
-                                                    ->required(),
+                                                    ->nullable(),
                                                 Forms\Components\Select::make('accent_color')
                                                     ->label('Border Color')
                                                     ->options([
@@ -404,15 +431,18 @@ class HomePageCMS extends FilamentPage implements HasForms
                                     ->schema([
                                         Forms\Components\TextInput::make('about_intro_proposal_title')
                                             ->label('Proposal Form Title')
+                                            ->nullable()
                                             ->default('Request a Custom Proposal'),
 
                                         Forms\Components\TextInput::make('about_intro_proposal_subtitle')
                                             ->label('Proposal Form Subtitle')
+                                            ->nullable()
                                             ->default('Send us your technical drawings (.dwg, .dxf, .step, .pdf) for instant quotation.')
                                             ->columnSpanFull(),
 
                                         Forms\Components\TextInput::make('about_intro_proposal_button_text')
                                             ->label('Submit Button Label')
+                                            ->nullable()
                                             ->default('Send Inquiry'),
                                     ])->columns(2),
                             ]),
@@ -423,12 +453,14 @@ class HomePageCMS extends FilamentPage implements HasForms
                             ->schema([
                                 Forms\Components\TextInput::make('meta_title')
                                     ->label('Homepage Meta Title')
+                                    ->nullable()
                                     ->placeholder('Metal Plus India | Precision Metal Manufacturing')
                                     ->maxLength(200)
                                     ->columnSpanFull(),
 
                                 Forms\Components\Textarea::make('meta_description')
                                     ->label('Homepage Meta Description')
+                                    ->nullable()
                                     ->rows(3)
                                     ->columnSpanFull(),
 
@@ -453,8 +485,8 @@ class HomePageCMS extends FilamentPage implements HasForms
         );
 
         $page->update([
-            'meta_title' => $data['meta_title'] ?? null,
-            'meta_description' => $data['meta_description'] ?? null,
+            'meta_title' => filled($data['meta_title'] ?? null) ? trim($data['meta_title']) : null,
+            'meta_description' => filled($data['meta_description'] ?? null) ? trim($data['meta_description']) : null,
             'og_image' => $data['og_image'] ?? null,
         ]);
 
@@ -468,22 +500,22 @@ class HomePageCMS extends FilamentPage implements HasForms
         PageSection::updateOrCreate(
             ['page_id' => $page->id, 'section_key' => 'hero'],
             [
-                'title' => $data['hero_title'] ?? 'Advanced Metal Fabrication & Turnkey Fire Protection',
-                'subtitle' => $data['hero_description'] ?? null,
+                'title' => filled($data['hero_title'] ?? null) ? trim($data['hero_title']) : null,
+                'subtitle' => filled($data['hero_description'] ?? null) ? trim($data['hero_description']) : null,
                 'is_active' => $heroEnabled,
                 'sort_order' => 1,
                 'data' => [
                     'is_enabled' => $heroEnabled,
-                    'badge_text' => $data['hero_badge_text'] ?? null,
-                    'badge_icon' => $data['hero_badge_icon'] ?? 'fa-solid fa-circle-dot',
+                    'badge_text' => filled($data['hero_badge_text'] ?? null) ? trim($data['hero_badge_text']) : null,
+                    'badge_icon' => filled($data['hero_badge_icon'] ?? null) ? trim($data['hero_badge_icon']) : null,
                     'media_type' => $data['hero_media_type'] ?? 'video',
                     'video_file' => $data['hero_video_file'] ?? null,
                     'video_poster' => $data['hero_video_poster'] ?? null,
                     'image' => $data['hero_image'] ?? null,
-                    'button1_text' => $data['hero_button1_text'] ?? null,
-                    'button1_url' => $data['hero_button1_url'] ?? null,
-                    'button2_text' => $data['hero_button2_text'] ?? null,
-                    'button2_url' => $data['hero_button2_url'] ?? null,
+                    'button1_text' => filled($data['hero_button1_text'] ?? null) ? trim($data['hero_button1_text']) : null,
+                    'button1_url' => filled($data['hero_button1_url'] ?? null) ? trim($data['hero_button1_url']) : null,
+                    'button2_text' => filled($data['hero_button2_text'] ?? null) ? trim($data['hero_button2_text']) : null,
+                    'button2_url' => filled($data['hero_button2_url'] ?? null) ? trim($data['hero_button2_url']) : null,
                 ],
             ]
         );
@@ -492,17 +524,17 @@ class HomePageCMS extends FilamentPage implements HasForms
         $primaryHero = HeroSlide::first();
         if ($primaryHero) {
             $primaryHero->update([
-                'title' => $data['hero_title'] ?? $primaryHero->title,
-                'badge_text' => $data['hero_badge_text'] ?? $primaryHero->badge_text,
-                'description' => $data['hero_description'] ?? $primaryHero->description,
-                'media_type' => $data['hero_media_type'] ?? $primaryHero->media_type,
-                'video_file' => $data['hero_video_file'] ?? $primaryHero->video_file,
-                'video_poster' => $data['hero_video_poster'] ?? $primaryHero->video_poster,
-                'image' => $data['hero_image'] ?? $primaryHero->image,
-                'button1_label' => $data['hero_button1_text'] ?? $primaryHero->button1_label,
-                'button1_url' => $data['hero_button1_url'] ?? $primaryHero->button1_url,
-                'button2_label' => $data['hero_button2_text'] ?? $primaryHero->button2_label,
-                'button2_url' => $data['hero_button2_url'] ?? $primaryHero->button2_url,
+                'title' => filled($data['hero_title'] ?? null) ? trim($data['hero_title']) : '',
+                'badge_text' => filled($data['hero_badge_text'] ?? null) ? trim($data['hero_badge_text']) : null,
+                'description' => filled($data['hero_description'] ?? null) ? trim($data['hero_description']) : null,
+                'media_type' => $data['hero_media_type'] ?? 'video',
+                'video_file' => $data['hero_video_file'] ?? null,
+                'video_poster' => $data['hero_video_poster'] ?? null,
+                'image' => $data['hero_image'] ?? null,
+                'button1_label' => filled($data['hero_button1_text'] ?? null) ? trim($data['hero_button1_text']) : null,
+                'button1_url' => filled($data['hero_button1_url'] ?? null) ? trim($data['hero_button1_url']) : null,
+                'button2_label' => filled($data['hero_button2_text'] ?? null) ? trim($data['hero_button2_text']) : null,
+                'button2_url' => filled($data['hero_button2_url'] ?? null) ? trim($data['hero_button2_url']) : null,
             ]);
         }
 
@@ -515,7 +547,7 @@ class HomePageCMS extends FilamentPage implements HasForms
                 'sort_order' => 2,
                 'data' => [
                     'is_enabled' => $statsEnabled,
-                    'kicker' => $data['stats_kicker'] ?? 'PROVEN INDUSTRIAL BENCHMARKS & VERIFIED TRACK RECORD',
+                    'kicker' => filled($data['stats_kicker'] ?? null) ? trim($data['stats_kicker']) : null,
                     'items' => $data['stats_items'] ?? [],
                 ],
             ]
@@ -525,18 +557,18 @@ class HomePageCMS extends FilamentPage implements HasForms
         PageSection::updateOrCreate(
             ['page_id' => $page->id, 'section_key' => 'services'],
             [
-                'title' => $data['services_title'] ?? 'Specialized Industrial Services & Turnkey Solutions',
-                'subtitle' => $data['services_badge_text'] ?? null,
+                'title' => filled($data['services_title'] ?? null) ? trim($data['services_title']) : null,
+                'subtitle' => filled($data['services_badge_text'] ?? null) ? trim($data['services_badge_text']) : null,
                 'is_active' => $servicesEnabled,
                 'sort_order' => 3,
                 'data' => [
                     'is_enabled' => $servicesEnabled,
-                    'badge_text' => $data['services_badge_text'] ?? null,
-                    'title_highlight' => $data['services_title_highlight'] ?? null,
-                    'portal_label' => $data['services_portal_label'] ?? 'Official Portal:',
-                    'portal_text' => $data['services_portal_text'] ?? 'metalplusindia.com',
-                    'portal_url' => $data['services_portal_url'] ?? 'https://metalplusindia.com/',
-                    'display_limit' => (int) ($data['services_display_limit'] ?? 9),
+                    'badge_text' => filled($data['services_badge_text'] ?? null) ? trim($data['services_badge_text']) : null,
+                    'title_highlight' => filled($data['services_title_highlight'] ?? null) ? trim($data['services_title_highlight']) : null,
+                    'portal_label' => filled($data['services_portal_label'] ?? null) ? trim($data['services_portal_label']) : null,
+                    'portal_text' => filled($data['services_portal_text'] ?? null) ? trim($data['services_portal_text']) : null,
+                    'portal_url' => filled($data['services_portal_url'] ?? null) ? trim($data['services_portal_url']) : null,
+                    'display_limit' => filled($data['services_display_limit'] ?? null) ? (int) $data['services_display_limit'] : null,
                     'capability_ribbon' => $data['capability_ribbon'] ?? [],
                 ],
             ]
@@ -546,17 +578,17 @@ class HomePageCMS extends FilamentPage implements HasForms
         PageSection::updateOrCreate(
             ['page_id' => $page->id, 'section_key' => 'consultation'],
             [
-                'title' => $data['consultation_title'] ?? 'Need Custom Drawings or Immediate RFQ Estimation?',
-                'subtitle' => $data['consultation_description'] ?? null,
+                'title' => filled($data['consultation_title'] ?? null) ? trim($data['consultation_title']) : null,
+                'subtitle' => filled($data['consultation_description'] ?? null) ? trim($data['consultation_description']) : null,
                 'is_active' => $consultationEnabled,
                 'sort_order' => 4,
                 'data' => [
                     'is_enabled' => $consultationEnabled,
-                    'badge_text' => $data['consultation_badge_text'] ?? null,
-                    'badge_icon' => $data['consultation_badge_icon'] ?? 'fa-solid fa-headset',
-                    'rfq_btn_text' => $data['consultation_rfq_btn_text'] ?? 'Request Fast Quote',
-                    'phone' => $data['consultation_phone'] ?? '+91 93024 55550',
-                    'whatsapp' => $data['consultation_whatsapp'] ?? '+91 93024 55550',
+                    'badge_text' => filled($data['consultation_badge_text'] ?? null) ? trim($data['consultation_badge_text']) : null,
+                    'badge_icon' => filled($data['consultation_badge_icon'] ?? null) ? trim($data['consultation_badge_icon']) : null,
+                    'rfq_btn_text' => filled($data['consultation_rfq_btn_text'] ?? null) ? trim($data['consultation_rfq_btn_text']) : null,
+                    'phone' => filled($data['consultation_phone'] ?? null) ? trim($data['consultation_phone']) : null,
+                    'whatsapp' => filled($data['consultation_whatsapp'] ?? null) ? trim($data['consultation_whatsapp']) : null,
                 ],
             ]
         );
@@ -565,18 +597,18 @@ class HomePageCMS extends FilamentPage implements HasForms
         PageSection::updateOrCreate(
             ['page_id' => $page->id, 'section_key' => 'about_intro'],
             [
-                'title' => $data['about_intro_heading'] ?? 'Your Trusted Partner in Engineered Metal Solutions',
-                'subtitle' => $data['about_intro_badge'] ?? 'About Metal Plus India',
-                'content' => $data['about_intro_description'] ?? null,
+                'title' => filled($data['about_intro_heading'] ?? null) ? trim($data['about_intro_heading']) : null,
+                'subtitle' => filled($data['about_intro_badge'] ?? null) ? trim($data['about_intro_badge']) : null,
+                'content' => filled($data['about_intro_description'] ?? null) ? trim($data['about_intro_description']) : null,
                 'is_active' => $aboutIntroEnabled,
                 'sort_order' => 5,
                 'data' => [
                     'is_enabled' => $aboutIntroEnabled,
-                    'badge' => $data['about_intro_badge'] ?? 'About Metal Plus India',
+                    'badge' => filled($data['about_intro_badge'] ?? null) ? trim($data['about_intro_badge']) : null,
                     'features' => $data['about_intro_features'] ?? [],
-                    'proposal_title' => $data['about_intro_proposal_title'] ?? 'Request a Custom Proposal',
-                    'proposal_subtitle' => $data['about_intro_proposal_subtitle'] ?? null,
-                    'proposal_button_text' => $data['about_intro_proposal_button_text'] ?? 'Send Inquiry',
+                    'proposal_title' => filled($data['about_intro_proposal_title'] ?? null) ? trim($data['about_intro_proposal_title']) : null,
+                    'proposal_subtitle' => filled($data['about_intro_proposal_subtitle'] ?? null) ? trim($data['about_intro_proposal_subtitle']) : null,
+                    'proposal_button_text' => filled($data['about_intro_proposal_button_text'] ?? null) ? trim($data['about_intro_proposal_button_text']) : null,
                 ],
             ]
         );
