@@ -15,6 +15,9 @@
   $servicesEnabled = $homePage->isSectionEnabled('services');
   $consultationEnabled = $homePage->isSectionEnabled('consultation');
   $aboutIntroEnabled = $homePage->isSectionEnabled('about_intro');
+
+  $firstCategory = $categories->first();
+  $defaultCategorySlug = $firstCategory ? $firstCategory->slug : 'all';
 @endphp
 
 @section('seo')
@@ -372,112 +375,116 @@
         </div>
 
         <!-- Category Filter Tabs (Sleek Segmented Pill Control) -->
+        @php
+          $firstCategory = $categories->first();
+          $defaultCategorySlug = $firstCategory ? $firstCategory->slug : 'all';
+        @endphp
         <div class="flex items-center justify-center mb-12">
           <div
             class="inline-flex flex-wrap items-center justify-center p-1.5 bg-slate-200/90 border border-slate-300 rounded-2xl shadow-inner gap-1.5 backdrop-blur-sm max-w-full">
             
             <button onclick="filterServices('all')" id="filter-btn-all"
-              class="service-filter-btn px-4 py-2.5 text-xs font-bold rounded-xl text-slate-700 hover:text-slate-950 hover:bg-white/80 transition flex items-center gap-2">
-              <i class="fa-solid fa-shapes text-teal-600"></i> 
+              class="service-filter-btn px-4 py-2.5 text-xs rounded-xl {{ $defaultCategorySlug === 'all' ? 'bg-slate-950 text-white shadow-md font-extrabold' : 'font-bold text-slate-700 hover:text-slate-950 hover:bg-white/80' }} transition flex items-center gap-2">
+              <i class="fa-solid fa-shapes {{ $defaultCategorySlug === 'all' ? 'text-teal-400' : 'text-teal-600' }}"></i> 
               <span>All Divisions</span> 
-              <span class="filter-badge bg-slate-300/80 text-slate-800 px-2 py-0.5 rounded-full text-[10px] font-mono">
+              <span class="filter-badge px-2 py-0.5 rounded-full text-[10px] font-mono {{ $defaultCategorySlug === 'all' ? 'bg-slate-800 text-teal-300' : 'bg-slate-300/80 text-slate-800' }}">
                 {{ $services->count() }}
               </span>
             </button>
 
-            <button onclick="filterServices('fire')" id="filter-btn-fire"
-              class="service-filter-btn px-4 py-2.5 text-xs font-extrabold rounded-xl bg-slate-950 text-white shadow-md transition flex items-center gap-2">
-              <i class="fa-solid fa-fire-extinguisher text-red-500"></i> 
-              <span>Fire Fighting</span> 
-              <span class="filter-badge bg-slate-800 text-teal-300 px-2 py-0.5 rounded-full text-[10px] font-mono">
-                {{ $services->whereIn('category.slug', ['fire', 'fire-fighting'])->count() }}
-              </span>
-            </button>
-
-            <button onclick="filterServices('shutters')" id="filter-btn-shutters"
-              class="service-filter-btn px-4 py-2.5 text-xs font-bold rounded-xl text-slate-700 hover:text-slate-950 hover:bg-white/80 transition flex items-center gap-2">
-              <i class="fa-solid fa-warehouse text-teal-600"></i> 
-              <span>Rolling Shutters</span> 
-              <span class="filter-badge bg-slate-300/80 text-slate-800 px-2 py-0.5 rounded-full text-[10px] font-mono">
-                {{ $services->where('category.slug', 'shutters')->count() }}
-              </span>
-            </button>
-
-            <button onclick="filterServices('doors')" id="filter-btn-doors"
-              class="service-filter-btn px-4 py-2.5 text-xs font-bold rounded-xl text-slate-700 hover:text-slate-950 hover:bg-white/80 transition flex items-center gap-2">
-              <i class="fa-solid fa-door-open text-teal-600"></i> 
-              <span>Doors</span> 
-              <span class="filter-badge bg-slate-300/80 text-slate-800 px-2 py-0.5 rounded-full text-[10px] font-mono">
-                {{ $services->where('category.slug', 'doors')->count() }}
-              </span>
-            </button>
-
-            <button onclick="filterServices('tanks')" id="filter-btn-tanks"
-              class="service-filter-btn px-4 py-2.5 text-xs font-bold rounded-xl text-slate-700 hover:text-slate-950 hover:bg-white/80 transition flex items-center gap-2">
-              <i class="fa-solid fa-database text-teal-600"></i> 
-              <span>Tanks & Piping</span> 
-              <span class="filter-badge bg-slate-300/80 text-slate-800 px-2 py-0.5 rounded-full text-[10px] font-mono">
-                {{ $services->where('category.slug', 'tanks')->count() }}
-              </span>
-            </button>
-
-            <button onclick="filterServices('bolts')" id="filter-btn-bolts"
-              class="service-filter-btn px-4 py-2.5 text-xs font-bold rounded-xl text-slate-700 hover:text-slate-950 hover:bg-white/80 transition flex items-center gap-2">
-              <i class="fa-solid fa-screwdriver-wrench text-amber-600"></i> 
-              <span>Foundation Bolts</span> 
-              <span class="filter-badge bg-slate-300/80 text-slate-800 px-2 py-0.5 rounded-full text-[10px] font-mono">
-                {{ $services->where('category.slug', 'bolts')->count() }}
-              </span>
-            </button>
+            @foreach($categories as $cat)
+              @php
+                $isDefault = ($cat->slug === $defaultCategorySlug);
+                $catCount = $cat->services_count ?? $services->where('category_id', $cat->id)->count();
+                $catIcon = !empty($cat->icon) ? $cat->icon : 'fa-solid fa-cube';
+              @endphp
+              <button onclick="filterServices('{{ $cat->slug }}')" id="filter-btn-{{ $cat->slug }}"
+                data-category-slug="{{ $cat->slug }}"
+                data-category-id="{{ $cat->id }}"
+                class="service-filter-btn px-4 py-2.5 text-xs rounded-xl {{ $isDefault ? 'bg-slate-950 text-white shadow-md font-extrabold' : 'font-bold text-slate-700 hover:text-slate-950 hover:bg-white/80' }} transition flex items-center gap-2">
+                <i class="{{ $catIcon }} {{ $isDefault ? 'text-teal-400' : 'text-teal-600' }}"></i> 
+                <span>{{ $cat->name }}</span> 
+                <span class="filter-badge px-2 py-0.5 rounded-full text-[10px] font-mono {{ $isDefault ? 'bg-slate-800 text-teal-300' : 'bg-slate-300/80 text-slate-800' }}">
+                  {{ $catCount }}
+                </span>
+              </button>
+            @endforeach
           </div>
         </div>
 
         <!-- Services Grid (Dynamic Services matching exact reference UI) -->
         <div id="services-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+
+          <!-- Clean Empty State Container when selected category has no services -->
+          @php
+            $initialMatchCount = $services->filter(fn($s) => $defaultCategorySlug === 'all' || $s->category?->slug === $defaultCategorySlug || (string)$s->category_id === (string)($firstCategory?->id))->count();
+          @endphp
+          <div id="services-empty-state"
+            class="col-span-full py-16 px-6 text-center bg-white/80 backdrop-blur-sm rounded-3xl border border-dashed border-slate-300 shadow-sm"
+            style="{{ $initialMatchCount === 0 ? 'display: block;' : 'display: none;' }}">
+            <div class="w-16 h-16 mx-auto mb-4 rounded-2xl bg-teal-50 border border-teal-200/60 text-teal-600 flex items-center justify-center text-2xl shadow-sm">
+              <i class="fa-solid fa-boxes-packing"></i>
+            </div>
+            <h3 class="text-lg font-black text-slate-900 tracking-tight">
+              No Services Currently Listed in this Division
+            </h3>
+            <p class="text-xs sm:text-sm text-slate-500 mt-2 max-w-md mx-auto leading-relaxed">
+              We are actively expanding our catalog for this engineering division. Technical drawings and custom RFQs are accepted directly via our consultation desk.
+            </p>
+            <div class="mt-6 flex flex-wrap items-center justify-center gap-3">
+              <button onclick="openRfqModal('Custom Engineering Inquiry')"
+                class="bg-slate-950 hover:bg-teal-700 text-white font-bold text-xs uppercase px-5 py-3 rounded-xl transition shadow flex items-center gap-2">
+                <i class="fa-solid fa-paper-plane text-[10px]"></i>
+                <span>Direct RFQ Inquiry</span>
+              </button>
+              <button onclick="filterServices('all')"
+                class="bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs uppercase px-5 py-3 rounded-xl transition flex items-center gap-2">
+                <i class="fa-solid fa-shapes text-teal-600"></i>
+                <span>View All Divisions</span>
+              </button>
+            </div>
+          </div>
           
           @foreach($services as $svc)
             @php
-              $catSlug = $svc->category ? $svc->category->slug : 'all';
-              $dataCategory = match($catSlug) {
-                'fire', 'fire-protection' => 'fire',
-                'shutters', 'rolling-shutters' => 'shutters',
-                'doors', 'industrial-doors' => 'doors',
-                'tanks', 'industrial-tanks' => 'tanks',
-                'bolts', 'foundation-bolts' => 'bolts',
-                default => $catSlug,
-              };
+              $cat = $svc->category;
+              $catSlug = $cat ? $cat->slug : 'all';
+              $catName = $cat ? $cat->name : 'Fabrication';
+              $isInitiallyVisible = ($defaultCategorySlug === 'all' || $catSlug === $defaultCategorySlug || (string)$svc->category_id === (string)($firstCategory?->id));
 
-              $accentLine = match($dataCategory) {
-                'fire' => 'from-red-600 via-amber-500 to-red-600',
-                'shutters' => 'from-teal-600 via-amber-400 to-teal-600',
-                'doors' => 'from-teal-600 via-amber-400 to-teal-600',
-                'bolts' => 'from-amber-500 via-teal-400 to-amber-500',
-                'tanks' => 'from-teal-600 via-cyan-400 to-teal-600',
+              $badgeColor = $svc->badge_color ?: ($cat?->badge_color ?: null);
+
+              $accentLine = match($catSlug) {
+                'fire', 'fire-protection' => 'from-red-600 via-amber-500 to-red-600',
+                'shutters', 'rolling-shutters' => 'from-teal-600 via-amber-400 to-teal-600',
+                'doors', 'industrial-doors' => 'from-teal-600 via-amber-400 to-teal-600',
+                'bolts', 'foundation-bolts' => 'from-amber-500 via-teal-400 to-amber-500',
+                'tanks', 'industrial-tanks' => 'from-teal-600 via-cyan-400 to-teal-600',
                 default => 'from-teal-600 via-amber-400 to-teal-600',
               };
 
-              $cardHoverBorder = match($dataCategory) {
-                'fire' => 'hover:border-red-500/60 hover:shadow-[0_25px_50px_rgba(239,68,68,0.12)]',
-                'shutters' => 'hover:border-teal-500/60 hover:shadow-[0_25px_50px_rgba(20,184,166,0.12)]',
-                'doors' => 'hover:border-teal-500/60 hover:shadow-[0_25px_50px_rgba(20,184,166,0.12)]',
-                'bolts' => 'hover:border-amber-500/60 hover:shadow-[0_25px_50px_rgba(245,158,11,0.12)]',
-                'tanks' => 'hover:border-cyan-500/60 hover:shadow-[0_25px_50px_rgba(6,182,212,0.12)]',
-                default => 'hover:border-teal-500/60',
+              $cardHoverBorder = match($catSlug) {
+                'fire', 'fire-protection' => 'hover:border-red-500/60 hover:shadow-[0_25px_50px_rgba(239,68,68,0.12)]',
+                'shutters', 'rolling-shutters' => 'hover:border-teal-500/60 hover:shadow-[0_25px_50px_rgba(20,184,166,0.12)]',
+                'doors', 'industrial-doors' => 'hover:border-teal-500/60 hover:shadow-[0_25px_50px_rgba(20,184,166,0.12)]',
+                'bolts', 'foundation-bolts' => 'hover:border-amber-500/60 hover:shadow-[0_25px_50px_rgba(245,158,11,0.12)]',
+                'tanks', 'industrial-tanks' => 'hover:border-cyan-500/60 hover:shadow-[0_25px_50px_rgba(6,182,212,0.12)]',
+                default => 'hover:border-teal-500/60 hover:shadow-[0_25px_50px_rgba(20,184,166,0.12)]',
               };
 
-              $badgeBg = match($dataCategory) {
-                'fire' => 'bg-red-600 text-white',
-                'shutters' => 'bg-teal-700 text-white',
-                'doors' => 'bg-teal-800 text-white',
-                'bolts' => 'bg-amber-600 text-white',
-                'tanks' => 'bg-cyan-700 text-white',
+              $badgeBg = $badgeColor ?: match($catSlug) {
+                'fire', 'fire-protection' => 'bg-red-600 text-white',
+                'shutters', 'rolling-shutters' => 'bg-teal-700 text-white',
+                'doors', 'industrial-doors' => 'bg-teal-800 text-white',
+                'bolts', 'foundation-bolts' => 'bg-amber-600 text-white',
+                'tanks', 'industrial-tanks' => 'bg-cyan-700 text-white',
                 default => 'bg-teal-700 text-white',
               };
 
-              $titleHover = match($dataCategory) {
-                'fire' => 'group-hover:text-red-600',
-                'bolts' => 'group-hover:text-amber-600',
-                'tanks' => 'group-hover:text-cyan-700',
+              $titleHover = match($catSlug) {
+                'fire', 'fire-protection' => 'group-hover:text-red-600',
+                'bolts', 'foundation-bolts' => 'group-hover:text-amber-600',
+                'tanks', 'industrial-tanks' => 'group-hover:text-cyan-700',
                 default => 'group-hover:text-teal-700',
               };
 
@@ -490,13 +497,15 @@
 
             <div
               class="service-card group bg-white rounded-3xl overflow-hidden border border-slate-200/90 {{ $cardHoverBorder }} shadow-[0_4px_25px_rgba(15,23,42,0.06)] hover:-translate-y-2 transition-all duration-500 flex flex-col relative"
-              data-category="{{ $dataCategory }}">
+              data-category="{{ $catSlug }}"
+              data-category-id="{{ $svc->category_id }}"
+              style="{{ $isInitiallyVisible ? 'display: flex;' : 'display: none;' }}">
               
               <div class="h-1.5 w-full bg-gradient-to-r {{ $accentLine }} opacity-90"></div>
               
               <div class="h-64 relative overflow-hidden bg-slate-950">
                 <img
-                  src="{{ media_url($svc->image ?? 'images/fire-hydrant.png') }}"
+                  src="{{ media_url($svc->card_image ?: $svc->image, 'images/fire-hydrant.png') }}"
                   onerror="this.src='{{ asset('images/fire-hydrant.png') }}'"
                   alt="{{ $svc->title }}"
                   class="w-full h-full object-cover group-hover:scale-108 transition-transform duration-700 ease-out">
@@ -504,8 +513,8 @@
                 <div class="absolute top-4 left-4">
                   <span
                     class="{{ $badgeBg }} text-[11px] font-extrabold px-3 py-1 rounded-full shadow-lg uppercase tracking-wider flex items-center gap-1.5">
-                    <i class="{{ $svc->icon ?? 'fa-solid fa-cube' }}"></i> 
-                    <span>{{ $svc->category ? $svc->category->name : 'Fabrication' }}</span>
+                    <i class="{{ $svc->icon ?: ($cat?->icon ?: 'fa-solid fa-cube') }}"></i> 
+                    <span>{{ $catName }}</span>
                   </span>
                 </div>
               </div>
@@ -517,7 +526,7 @@
                     <a href="{{ $detailUrl }}">{{ $svc->title }}</a>
                   </h3>
                   <p class="text-slate-600 text-xs sm:text-sm mt-3 leading-relaxed">
-                    {{ $svc->subtitle ?? $svc->card_description }}
+                    {{ $svc->subtitle ?: $svc->card_description }}
                   </p>
                 </div>
 
@@ -527,7 +536,7 @@
                     <span>{{ ui_trans('btn_read_more', 'Read More') }}</span> 
                     <i class="fa-solid fa-arrow-right text-[10px]"></i>
                   </a>
-                  <button onclick="openRfqModal('{{ addslashes($svc->rfq_name ?? $svc->title) }}')"
+                  <button onclick="openRfqModal('{{ addslashes($svc->rfq_name ?: $svc->title) }}')"
                     class="bg-slate-950 hover:bg-teal-700 text-white font-bold text-xs px-4 py-2 rounded-xl transition duration-200 shadow-sm flex items-center gap-1.5">
                     <span>{{ ui_trans('btn_quick_rfq', 'Quick RFQ') }}</span> 
                     <i class="fa-solid fa-paper-plane text-[10px]"></i>
@@ -737,14 +746,24 @@
         }
       }
 
-      // Initial filter apply
-      filterServices('fire');
+      // Initial filter apply: default to first category (or 'all' if none)
+      @if($servicesEnabled)
+        const urlParams = new URLSearchParams(window.location.search);
+        const catParam = urlParams.get('category');
+        const defaultCategory = '{{ $defaultCategorySlug ?? "all" }}';
+        if (catParam && (document.getElementById('filter-btn-' + catParam) || catParam === 'all')) {
+          filterServices(catParam);
+        } else {
+          filterServices(defaultCategory);
+        }
+      @endif
     });
 
     // INTERACTIVE SERVICES FILTER
     function filterServices(category) {
       const cards = document.querySelectorAll('.service-card');
       const buttons = document.querySelectorAll('.service-filter-btn');
+      const emptyState = document.getElementById('services-empty-state');
 
       // Update active filter button styling
       buttons.forEach(btn => {
@@ -754,6 +773,11 @@
         if (badge) {
           badge.classList.remove('bg-slate-800', 'text-teal-300');
           badge.classList.add('bg-slate-300/80', 'text-slate-800');
+        }
+        const icon = btn.querySelector('i');
+        if (icon) {
+          icon.classList.remove('text-teal-400');
+          icon.classList.add('text-teal-600');
         }
       });
 
@@ -766,17 +790,29 @@
           badge.classList.remove('bg-slate-300/80', 'text-slate-800');
           badge.classList.add('bg-slate-800', 'text-teal-300');
         }
+        const icon = activeBtn.querySelector('i');
+        if (icon) {
+          icon.classList.remove('text-teal-600');
+          icon.classList.add('text-teal-400');
+        }
       }
 
-      // Filter cards smoothly
+      // Filter cards smoothly and track matches
+      let matchCount = 0;
       cards.forEach(card => {
         const cardCat = card.getAttribute('data-category');
-        if (category === 'all' || cardCat === category) {
+        const cardCatId = card.getAttribute('data-category-id');
+        if (category === 'all' || cardCat === category || cardCatId === String(category)) {
           card.style.display = 'flex';
+          matchCount++;
         } else {
           card.style.display = 'none';
         }
       });
+
+      if (emptyState) {
+        emptyState.style.display = matchCount === 0 ? 'block' : 'none';
+      }
     }
 
     // FILTER AND SCROLL HELPER

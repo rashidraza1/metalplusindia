@@ -27,8 +27,10 @@ class HomeController extends Controller
         $hero = HeroSlide::active()->first();
         $miniCards = HeroMiniCard::active()->get();
         $stats = Stat::active()->get();
-        $categories = ServiceCategory::active()->withCount('services')->get();
-        $services = Service::home()->with('category')->take($displayLimit > 0 ? $displayLimit : 12)->get();
+        $categories = ServiceCategory::active()->withCount(['services' => function ($q) {
+            $q->where('is_active', true);
+        }])->get();
+        $services = Service::active()->with('category')->orderBy('sort_order', 'asc')->get();
         $clients = Client::active()->get();
 
         return view('pages.home', compact('page', 'homePage', 'hero', 'miniCards', 'stats', 'categories', 'services', 'clients', 'locale'));
