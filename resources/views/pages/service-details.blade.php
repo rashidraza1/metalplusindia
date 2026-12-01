@@ -2,9 +2,9 @@
 
 @section('seo')
   @include('components.seo', [
-    'title' => $serviceModel->title . ' | ' . setting('site_name', 'Metal Plus India'),
-    'description' => $serviceModel->subtitle ?? $serviceModel->card_description,
-    'image' => $serviceModel->image,
+    'title' => ($serviceModel->meta_title ?: ($serviceModel->title . ' | ' . setting('site_name', 'Metal Plus India'))),
+    'description' => ($serviceModel->meta_description ?: ($serviceModel->subtitle ?? $serviceModel->card_description)),
+    'image' => $serviceModel->og_image ?: $serviceModel->image,
   ])
 @endsection
 
@@ -203,15 +203,23 @@
             </h3>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
               @foreach($serviceModel->components as $cmp)
-                <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/70">
-                  <div class="text-xs font-bold text-slate-900 mb-1 flex items-center gap-2">
-                    <span class="w-2 h-2 rounded-full bg-teal-500"></span>
-                    <span>{{ $cmp->title }}</span>
+                @php
+                  $rawCmp = $cmp->text ?? '';
+                  $decodedCmp = is_string($rawCmp) ? json_decode($rawCmp, true) : (is_array($rawCmp) ? $rawCmp : null);
+                  $cmpTitle = is_array($decodedCmp) ? ($decodedCmp['title'] ?? $decodedCmp['text'] ?? '') : ($cmp->title ?: $rawCmp);
+                  $cmpDesc = is_array($decodedCmp) ? ($decodedCmp['desc'] ?? $decodedCmp['description'] ?? '') : ($cmp->description ?? '');
+                @endphp
+                @if(!empty(trim((string) $cmpTitle)))
+                  <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/70">
+                    <div class="text-xs font-bold text-slate-900 mb-1 flex items-center gap-2">
+                      <span class="w-2 h-2 rounded-full bg-teal-500"></span>
+                      <span>{{ $cmpTitle }}</span>
+                    </div>
+                    @if(!empty(trim((string) $cmpDesc)))
+                      <p class="text-[11px] text-slate-600 leading-relaxed pl-4">{{ $cmpDesc }}</p>
+                    @endif
                   </div>
-                  @if($cmp->description)
-                    <p class="text-[11px] text-slate-600 leading-relaxed pl-4">{{ $cmp->description }}</p>
-                  @endif
-                </div>
+                @endif
               @endforeach
             </div>
           </div>
@@ -261,13 +269,18 @@
             </h4>
             <div class="flex flex-wrap items-center gap-2 pt-1">
               @foreach($serviceModel->standards as $std)
-                <span class="px-3 py-1.5 rounded-xl bg-slate-100 border border-slate-200 text-xs font-mono font-bold text-slate-800 flex items-center gap-1.5">
-                  <i class="fa-solid fa-certificate text-teal-600"></i>
-                  <span>{{ $std->code }}</span>
-                  @if($std->name)
-                    <span class="text-slate-500 font-sans font-normal text-[11px]">({{ $std->name }})</span>
-                  @endif
-                </span>
+                @php
+                  $stdText = trim((string) ($std->text ?: ($std->code ?? '')));
+                @endphp
+                @if(!empty($stdText))
+                  <span class="px-3 py-1.5 rounded-xl bg-slate-100 border border-slate-200 text-xs font-mono font-bold text-slate-800 flex items-center gap-1.5">
+                    <i class="fa-solid fa-certificate text-teal-600"></i>
+                    <span>{{ $stdText }}</span>
+                    @if(!empty($std->name))
+                      <span class="text-slate-500 font-sans font-normal text-[11px]">({{ $std->name }})</span>
+                    @endif
+                  </span>
+                @endif
               @endforeach
             </div>
           </div>
@@ -285,17 +298,25 @@
             </p>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
               @foreach($serviceModel->applications as $app)
-                <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 flex items-center gap-3">
-                  <div class="w-8 h-8 rounded-lg bg-teal-100 text-teal-800 flex items-center justify-center shrink-0 text-xs">
-                    <i class="fa-solid fa-check"></i>
+                @php
+                  $rawApp = $app->text ?? '';
+                  $decodedApp = is_string($rawApp) ? json_decode($rawApp, true) : (is_array($rawApp) ? $rawApp : null);
+                  $appTitle = is_array($decodedApp) ? ($decodedApp['title'] ?? $decodedApp['text'] ?? '') : ($app->title ?: $rawApp);
+                  $appDesc = is_array($decodedApp) ? ($decodedApp['desc'] ?? $decodedApp['description'] ?? '') : ($app->description ?? '');
+                @endphp
+                @if(!empty(trim((string) $appTitle)))
+                  <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 flex items-center gap-3">
+                    <div class="w-8 h-8 rounded-lg bg-teal-100 text-teal-800 flex items-center justify-center shrink-0 text-xs">
+                      <i class="fa-solid fa-check"></i>
+                    </div>
+                    <div>
+                      <span class="text-xs font-bold text-slate-900 block">{{ $appTitle }}</span>
+                      @if(!empty(trim((string) $appDesc)))
+                        <span class="text-[11px] text-slate-500 block">{{ $appDesc }}</span>
+                      @endif
+                    </div>
                   </div>
-                  <div>
-                    <span class="text-xs font-bold text-slate-900 block">{{ $app->title }}</span>
-                    @if($app->description)
-                      <span class="text-[11px] text-slate-500 block">{{ $app->description }}</span>
-                    @endif
-                  </div>
-                </div>
+                @endif
               @endforeach
             </div>
           </div>

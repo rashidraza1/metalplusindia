@@ -147,15 +147,17 @@ class ServiceResource extends Resource
                             Forms\Components\Repeater::make('components')
                                 ->relationship('components')
                                 ->schema([
-                                    Forms\Components\TextInput::make('title')
-                                        ->label('Component Name')
+                                    Forms\Components\TextInput::make('text')
+                                        ->label('Component Name / Description')
                                         ->required(),
-                                    Forms\Components\TextInput::make('description')
-                                        ->label('Technical Description'),
+                                    Forms\Components\TextInput::make('sort_order')
+                                        ->numeric()
+                                        ->default(0),
                                 ])
                                 ->columns(2)
                                 ->defaultItems(0)
                                 ->collapsible()
+                                ->reorderable('sort_order')
                                 ->label('Precision Components List'),
                         ]),
 
@@ -166,31 +168,33 @@ class ServiceResource extends Resource
                             Forms\Components\Repeater::make('standards')
                                 ->relationship('standards')
                                 ->schema([
-                                    Forms\Components\TextInput::make('code')
-                                        ->label('Standard Code (e.g. IS 5290, NFPA 14, ASTM A36)')
+                                    Forms\Components\TextInput::make('text')
+                                        ->label('Standard Code / Description (e.g. IS 5290, NFPA 14)')
                                         ->required(),
-                                    Forms\Components\TextInput::make('name')
-                                        ->label('Standard Title / Description'),
-                                    Forms\Components\TextInput::make('organization')
-                                        ->label('Body (BIS, NFPA, ASTM, ASME)'),
+                                    Forms\Components\TextInput::make('sort_order')
+                                        ->numeric()
+                                        ->default(0),
                                 ])
-                                ->columns(3)
+                                ->columns(2)
                                 ->defaultItems(0)
                                 ->collapsible()
+                                ->reorderable('sort_order')
                                 ->label('Accredited Technical Standards'),
 
                             Forms\Components\Repeater::make('applications')
                                 ->relationship('applications')
                                 ->schema([
-                                    Forms\Components\TextInput::make('title')
+                                    Forms\Components\TextInput::make('text')
                                         ->label('Industry / Application')
                                         ->required(),
-                                    Forms\Components\TextInput::make('description')
-                                        ->label('Use Case Details'),
+                                    Forms\Components\TextInput::make('sort_order')
+                                        ->numeric()
+                                        ->default(0),
                                 ])
                                 ->columns(2)
                                 ->defaultItems(0)
                                 ->collapsible()
+                                ->reorderable('sort_order')
                                 ->label('Sector Applications'),
                         ]),
 
