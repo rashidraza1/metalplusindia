@@ -39,15 +39,24 @@
       $videoFile = $heroSec?->getSetting('video_file') ?: ($hero->video_file ?? 'video/RR-PLAST-FRONT-PAGE-SLIDE-DESKTOP.mp4');
       $videoPoster = $heroSec?->getSetting('video_poster') ?: ($hero->video_poster ?? 'images/fire-hydrant.png');
       $heroImage = $heroSec?->getSetting('image') ?: ($hero->image ?? 'images/fire-hydrant.png');
+      $heroBadgeText = $heroSec ? $heroSec->getSetting('badge_text') : ($hero->badge_text ?? null);
+      $heroBadgeIcon = $heroSec ? $heroSec->getSetting('badge_icon') : ($hero->badge_icon ?? 'fa-solid fa-circle-dot');
+      $heroTitle = $heroSec ? $heroSec->title : ($hero->title ?? null);
+      $heroSubtitle = $heroSec ? $heroSec->subtitle : ($hero->description ?? null);
+      $heroBtn1Text = $heroSec ? $heroSec->getSetting('button1_text') : ($hero->button1_label ?? null);
+      $heroBtn1Url = $heroSec ? $heroSec->getSetting('button1_url') : ($hero->button1_url ?? '#services');
+      $heroBtn2Text = $heroSec ? $heroSec->getSetting('button2_text') : ($hero->button2_label ?? null);
+      $heroBtn2Url = $heroSec ? $heroSec->getSetting('button2_url') : ($hero->button2_url ?? '#contact');
+      $hasHeroContent = !empty(trim($heroTitle ?? '')) || !empty(trim($heroBadgeText ?? '')) || !empty(trim($heroSubtitle ?? '')) || !empty(trim($heroBtn1Text ?? '')) || !empty(trim($heroBtn2Text ?? ''));
     @endphp
 
     <section id="home"
-      class="relative bg-slate-950 text-white h-[calc(100vh-var(--header-height,111px))] max-h-[calc(100vh-var(--header-height,111px))] overflow-hidden flex items-center">
+      class="relative bg-slate-950 text-white overflow-hidden flex items-center {{ ($mediaType !== 'image' && !$hasHeroContent) ? 'hero-video-showcase' : '' }}">
 
       @if($mediaType === 'image')
         <div class="absolute inset-0 bg-cover bg-center" style="background-image: url('{{ media_url($heroImage) }}');"></div>
       @else
-        <!-- Motion Video Background (Local Public Video) -->
+        <!-- Foreground Crisp Motion Video (Local / Uploaded MP4) -->
         <div class="hero-video-wrap">
           <video id="bgMotionVideo" autoplay muted loop playsinline preload="auto"
                  poster="{{ media_url($videoPoster) }}">
@@ -55,24 +64,27 @@
             Your browser does not support the video tag.
           </video>
         </div>
+
+        <!-- Visible Sound On / Sound Off Toggle Control -->
+        <button
+          type="button"
+          id="heroVideoSoundToggle"
+          data-sound-state="muted"
+          aria-label="Turn sound on for homepage video"
+          aria-pressed="false"
+          class="absolute bottom-3 right-3 sm:bottom-6 sm:right-6 z-30 inline-flex items-center gap-2 rounded-full bg-slate-950/85 hover:bg-slate-900 text-white border border-white/25 px-3.5 py-2 sm:px-4 sm:py-2.5 text-xs font-bold tracking-wide shadow-xl transition focus:outline-none focus:ring-2 focus:ring-teal-400 cursor-pointer"
+        >
+          <i id="heroVideoSoundIcon" class="fa-solid fa-volume-xmark text-teal-400 text-sm" aria-hidden="true"></i>
+          <span id="heroVideoSoundLabel">Sound Off</span>
+        </button>
       @endif
 
-      <!-- Clean, Transparent Overlay for Crystal-Clear Visibility -->
-      <div class="absolute inset-0 bg-slate-950/30 z-10 pointer-events-none"></div>
-      <div class="absolute inset-0 bg-gradient-to-t from-slate-950/70 via-transparent to-slate-950/30 z-10 pointer-events-none"></div>
+      @if($mediaType === 'image' || $hasHeroContent)
+        <!-- Contrast gradient applied only when static image or overlay copy is active -->
+        <div class="absolute inset-0 bg-gradient-to-t from-slate-950/60 via-slate-950/15 to-transparent z-10 pointer-events-none"></div>
+      @endif
 
       <!-- Hero Content Overlay -->
-      @php
-        $heroBadgeText = $heroSec ? $heroSec->getSetting('badge_text') : ($hero->badge_text ?? null);
-        $heroBadgeIcon = $heroSec ? $heroSec->getSetting('badge_icon') : ($hero->badge_icon ?? 'fa-solid fa-circle-dot');
-        $heroTitle = $heroSec ? $heroSec->title : ($hero->title ?? null);
-        $heroSubtitle = $heroSec ? $heroSec->subtitle : ($hero->description ?? null);
-        $heroBtn1Text = $heroSec ? $heroSec->getSetting('button1_text') : ($hero->button1_label ?? null);
-        $heroBtn1Url = $heroSec ? $heroSec->getSetting('button1_url') : ($hero->button1_url ?? '#services');
-        $heroBtn2Text = $heroSec ? $heroSec->getSetting('button2_text') : ($hero->button2_label ?? null);
-        $heroBtn2Url = $heroSec ? $heroSec->getSetting('button2_url') : ($hero->button2_url ?? '#contact');
-        $hasHeroContent = !empty(trim($heroTitle ?? '')) || !empty(trim($heroBadgeText ?? '')) || !empty(trim($heroSubtitle ?? '')) || !empty(trim($heroBtn1Text ?? '')) || !empty(trim($heroBtn2Text ?? ''));
-      @endphp
 
       @if($hasHeroContent)
         <div class="max-w-7xl mx-auto px-4 sm:px-6 py-12 relative z-20 w-full flex items-center">
@@ -861,20 +873,62 @@
 
 @push('scripts')
   <script>
-    // GUARANTEED VIDEO AUTOPLAY LOGIC (Bypasses browser restrictions)
+    // HERO VIDEO AUTOPLAY (INITIAL MUTED) & USER SOUND TOGGLE
     document.addEventListener('DOMContentLoaded', () => {
       const vid = document.getElementById('bgMotionVideo');
+      const soundBtn = document.getElementById('heroVideoSoundToggle');
+      const soundIcon = document.getElementById('heroVideoSoundIcon');
+      const soundLabel = document.getElementById('heroVideoSoundLabel');
+
+      function syncSoundButtonUi(isMuted) {
+        if (!soundBtn) return;
+        soundBtn.setAttribute('aria-pressed', isMuted ? 'false' : 'true');
+        soundBtn.setAttribute('data-sound-state', isMuted ? 'muted' : 'unmuted');
+        soundBtn.setAttribute('aria-label', isMuted ? 'Turn sound on for homepage video' : 'Mute homepage video');
+        if (soundIcon) {
+          soundIcon.className = isMuted
+            ? 'fa-solid fa-volume-xmark text-teal-400 text-sm'
+            : 'fa-solid fa-volume-high text-teal-400 text-sm';
+        }
+        if (soundLabel) {
+          soundLabel.textContent = isMuted ? 'Sound Off' : 'Sound On';
+        }
+      }
+
       if (vid) {
         vid.muted = true;
         vid.defaultMuted = true;
+        syncSoundButtonUi(true);
+
         const playPromise = vid.play();
         if (playPromise !== undefined) {
           playPromise.catch(() => {
             document.body.addEventListener('click', () => {
-              vid.play();
+              vid.play().catch(() => {});
             }, { once: true });
           });
         }
+
+        if (soundBtn) {
+          soundBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            if (vid.muted) {
+              vid.muted = false;
+              vid.volume = 1.0;
+              const unmutePlay = vid.play();
+              if (unmutePlay !== undefined) {
+                unmutePlay.catch(() => {});
+              }
+            } else {
+              vid.muted = true;
+            }
+            syncSoundButtonUi(vid.muted);
+          });
+        }
+
+        vid.addEventListener('volumechange', () => {
+          syncSoundButtonUi(vid.muted);
+        });
       }
 
       // Initial filter apply: default to first category (or 'all' if none)

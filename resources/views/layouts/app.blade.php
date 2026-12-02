@@ -30,14 +30,14 @@
       font-family: 'Plus Jakarta Sans', sans-serif;
     }
 
-    /* Video Hero Cover Styling */
+    /* Video Hero Cover Styling (Crisp foreground media, no blur or distortion) */
     .hero-video-wrap {
       position: absolute;
       inset: 0;
       width: 100%;
       height: 100%;
       overflow: hidden;
-      z-index: 0;
+      z-index: 1;
       background-color: #030712;
     }
 
@@ -48,16 +48,28 @@
       height: 100%;
       object-fit: cover;
       object-position: center;
-      filter: none;
+      filter: none !important;
+      -webkit-filter: none !important;
+      backdrop-filter: none !important;
+      opacity: 1;
     }
 
-    /* Hero Section Exact Viewport Height Fit */
+    /* Hero Section Responsive Height Fit */
     #home {
       height: calc(100vh - var(--header-height, 111px));
       height: calc(100dvh - var(--header-height, 111px));
       min-height: 0;
       max-height: calc(100vh - var(--header-height, 111px));
       max-height: calc(100dvh - var(--header-height, 111px));
+    }
+
+    @media (max-width: 767.98px) {
+      #home.hero-video-showcase {
+        height: auto;
+        min-height: 0;
+        max-height: none;
+        aspect-ratio: 16 / 9;
+      }
     }
   </style>
 </head>
