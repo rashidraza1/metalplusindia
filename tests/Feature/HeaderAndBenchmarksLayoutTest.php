@@ -70,11 +70,15 @@ class HeaderAndBenchmarksLayoutTest extends TestCase
         $this->assertLessThan($posLang, $posServices);
         $this->assertLessThan($posSocial, $posLang);
 
-        // All 3 existing social links remain present after language navigation
+        // All 3 existing social links remain present after language navigation with larger prominent circular buttons
         $socialSection = substr($headerHtml, $posSocial);
         $this->assertStringContainsString('https://www.linkedin.com/company/metalplusindia', $socialSection);
         $this->assertStringContainsString('https://www.facebook.com/metalplusindia', $socialSection);
         $this->assertStringContainsString('https://wa.me/', $socialSection);
+        $this->assertStringContainsString('text-[20px] sm:text-[21px]', $socialSection);
+        $this->assertStringContainsString('w-8 h-8 sm:w-9 sm:h-9', $socialSection);
+        $this->assertStringContainsString('rounded-full', $socialSection);
+        $this->assertStringContainsString('hover:bg-teal-50', $socialSection);
     }
 
     /** @test */

@@ -184,20 +184,37 @@
         </div>
       @endif
 
+      @php
+        $headerSocials = [
+          [
+            'url' => 'https://www.linkedin.com/company/metalplusindia',
+            'label' => 'LinkedIn',
+            'icon' => 'fa-brands fa-linkedin',
+            'style' => 'text-slate-700 hover:text-teal-700 hover:bg-teal-50',
+          ],
+          [
+            'url' => 'https://www.facebook.com/metalplusindia',
+            'label' => 'Facebook',
+            'icon' => 'fa-brands fa-facebook',
+            'style' => 'text-slate-700 hover:text-teal-700 hover:bg-teal-50',
+          ],
+          [
+            'url' => 'https://wa.me/' . $cleanWhatsApp . '?text=Hello%20Metal%20Plus%20India%2C%20I%20am%20interested%20in%20an%20engineering%20quotation.',
+            'label' => 'WhatsApp',
+            'icon' => 'fa-brands fa-whatsapp',
+            'style' => 'text-emerald-600 hover:text-emerald-700 hover:bg-emerald-50',
+          ],
+        ];
+      @endphp
+
       <!-- Social Media Icons (Positioned immediately AFTER Language Navigation) -->
-      <div id="header-social-links" class="flex items-center gap-0.5 sm:gap-1 pl-0.5 sm:pl-1 border-l border-slate-200 shrink-0">
-        <a href="https://www.linkedin.com/company/metalplusindia" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"
-           class="w-6 h-6 sm:w-8 sm:h-8 inline-flex items-center justify-center rounded-md text-slate-600 hover:text-teal-700 hover:bg-slate-100 transition text-xs sm:text-sm">
-          <i class="fa-brands fa-linkedin"></i>
-        </a>
-        <a href="https://www.facebook.com/metalplusindia" target="_blank" rel="noopener noreferrer" aria-label="Facebook"
-           class="w-6 h-6 sm:w-8 sm:h-8 inline-flex items-center justify-center rounded-md text-slate-600 hover:text-teal-700 hover:bg-slate-100 transition text-xs sm:text-sm">
-          <i class="fa-brands fa-facebook"></i>
-        </a>
-        <a href="https://wa.me/{{ $cleanWhatsApp }}?text=Hello%20Metal%20Plus%20India%2C%20I%20am%20interested%20in%20an%20engineering%20quotation." target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"
-           class="w-6 h-6 sm:w-8 sm:h-8 inline-flex items-center justify-center rounded-md text-emerald-600 hover:text-emerald-700 hover:bg-emerald-50 transition text-xs sm:text-sm">
-          <i class="fa-brands fa-whatsapp"></i>
-        </a>
+      <div id="header-social-links" class="flex items-center gap-1 sm:gap-1.5 pl-1 sm:pl-2 border-l border-slate-200 shrink-0">
+        @foreach($headerSocials as $social)
+          <a href="{{ $social['url'] }}" target="_blank" rel="noopener noreferrer" aria-label="{{ $social['label'] }}" title="{{ $social['label'] }}"
+             class="w-8 h-8 sm:w-9 sm:h-9 inline-flex items-center justify-center rounded-full bg-slate-100/80 text-[20px] sm:text-[21px] leading-none transition-all duration-200 hover:scale-105 {{ $social['style'] }}">
+            <i class="{{ $social['icon'] }}" aria-hidden="true"></i>
+          </a>
+        @endforeach
       </div>
 
       <!-- Mobile Hamburger Button -->
