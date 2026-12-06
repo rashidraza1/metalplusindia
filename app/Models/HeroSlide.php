@@ -40,6 +40,12 @@ class HeroSlide extends Model
         'is_active' => 'boolean',
     ];
 
+    protected static function booted(): void
+    {
+        static::saved(fn () => cache()->forget('page_content_home'));
+        static::deleted(fn () => cache()->forget('page_content_home'));
+    }
+
     public function scopeActive($query)
     {
         return $query->where('is_active', true)->orderBy('sort_order', 'asc');

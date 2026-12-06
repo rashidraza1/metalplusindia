@@ -57,8 +57,8 @@ class HomePageCMS extends FilamentPage implements HasForms
             'hero_title' => $heroExists ? $hero->title : 'Advanced Metal Fabrication & Turnkey Fire Protection',
             'hero_description' => $heroExists ? $hero->subtitle : 'Premier heavy engineering and certified manufacturing for critical infrastructure.',
             'hero_media_type' => $heroExists ? ($hero->getSetting('media_type') ?: 'video') : 'video',
-            'hero_video_file' => $heroExists ? $hero->getSetting('video_file') : 'video/RR-PLAST-FRONT-PAGE-SLIDE-DESKTOP.mp4',
-            'hero_video_poster' => $heroExists ? $hero->getSetting('video_poster') : 'images/fire-hydrant.png',
+            'hero_video_file' => $heroExists ? static::resolveEditableDiskPath($hero->getSetting('video_file')) : null,
+            'hero_video_poster' => $heroExists ? static::resolveEditableDiskPath($hero->getSetting('video_poster')) : null,
             'hero_image' => $heroExists ? $hero->getSetting('image') : 'images/fire-hydrant.png',
             'hero_button1_text' => $heroExists ? $hero->getSetting('button1_text') : 'Explore Services',
             'hero_button1_url' => $heroExists ? $hero->getSetting('button1_url') : '#services',
@@ -183,7 +183,12 @@ class HomePageCMS extends FilamentPage implements HasForms
                                             ->columnSpanFull(),
 
                                         MediaUpload::image('hero_video_poster', 'images/hero')
-                                            ->label('Video Poster Image (Fallback preview)')
+                                            ->label('Hero Video Poster Image')
+                                            ->acceptedFileTypes(['image/jpeg', 'image/png', 'image/webp'])
+                                            ->maxSize(5120)
+                                            ->imagePreviewHeight('180')
+                                            ->nullable()
+                                            ->helperText('Optional preview image displayed before video playback starts. Supports JPG, JPEG, PNG, and WebP (max 5MB). Leave empty to use the default Fire Hydrant poster.')
                                             ->visible(fn (Forms\Get $get) => $get('hero_media_type') === 'video')
                                             ->columnSpanFull(),
 
@@ -497,6 +502,23 @@ class HomePageCMS extends FilamentPage implements HasForms
         $aboutIntroEnabled = (bool) ($data['about_intro_is_enabled'] ?? $data['about_intro_is_active'] ?? true);
 
         // 2. Hero Section
+        $existingHero = $page->section('hero');
+        $previousVideoFile = $existingHero?->getSetting('video_file');
+        $previousPoster = $existingHero?->getSetting('video_poster');
+        $mediaType = $data['hero_media_type'] ?? 'video';
+
+        $uploadedVideoFile = $data['hero_video_file'] ?? null;
+        $newVideoFile = match (true) {
+            $mediaType !== 'video' => $previousVideoFile,
+            filled($uploadedVideoFile) => $uploadedVideoFile,
+            filled($previousVideoFile) && static::isNonStorageMediaPath($previousVideoFile) => $previousVideoFile,
+            default => null,
+        };
+
+        $newPoster = $mediaType === 'video'
+            ? (filled($data['hero_video_poster'] ?? null) ? $data['hero_video_poster'] : null)
+            : $previousPoster;
+
         PageSection::updateOrCreate(
             ['page_id' => $page->id, 'section_key' => 'hero'],
             [
@@ -508,9 +530,9 @@ class HomePageCMS extends FilamentPage implements HasForms
                     'is_enabled' => $heroEnabled,
                     'badge_text' => filled($data['hero_badge_text'] ?? null) ? trim($data['hero_badge_text']) : null,
                     'badge_icon' => filled($data['hero_badge_icon'] ?? null) ? trim($data['hero_badge_icon']) : null,
-                    'media_type' => $data['hero_media_type'] ?? 'video',
-                    'video_file' => $data['hero_video_file'] ?? null,
-                    'video_poster' => $data['hero_video_poster'] ?? null,
+                    'media_type' => $mediaType,
+                    'video_file' => $newVideoFile,
+                    'video_poster' => $newPoster,
                     'image' => $data['hero_image'] ?? null,
                     'button1_text' => filled($data['hero_button1_text'] ?? null) ? trim($data['hero_button1_text']) : null,
                     'button1_url' => filled($data['hero_button1_url'] ?? null) ? trim($data['hero_button1_url']) : null,
@@ -520,22 +542,37 @@ class HomePageCMS extends FilamentPage implements HasForms
             ]
         );
 
-        // Synchronize with primary HeroSlide
+        // Synchronize with all HeroSlide records so no stale slide poster conflicts with canonical CMS
         $primaryHero = HeroSlide::first();
         if ($primaryHero) {
             $primaryHero->update([
                 'title' => filled($data['hero_title'] ?? null) ? trim($data['hero_title']) : '',
                 'badge_text' => filled($data['hero_badge_text'] ?? null) ? trim($data['hero_badge_text']) : null,
                 'description' => filled($data['hero_description'] ?? null) ? trim($data['hero_description']) : null,
-                'media_type' => $data['hero_media_type'] ?? 'video',
-                'video_file' => $data['hero_video_file'] ?? null,
-                'video_poster' => $data['hero_video_poster'] ?? null,
+                'media_type' => $mediaType,
+                'video_file' => $newVideoFile,
+                'video_poster' => $newPoster,
                 'image' => $data['hero_image'] ?? null,
                 'button1_label' => filled($data['hero_button1_text'] ?? null) ? trim($data['hero_button1_text']) : null,
                 'button1_url' => filled($data['hero_button1_url'] ?? null) ? trim($data['hero_button1_url']) : null,
                 'button2_label' => filled($data['hero_button2_text'] ?? null) ? trim($data['hero_button2_text']) : null,
                 'button2_url' => filled($data['hero_button2_url'] ?? null) ? trim($data['hero_button2_url']) : null,
             ]);
+        }
+
+        // Remove superseded uploaded poster files in images/hero without touching legacy default assets
+        if (
+            filled($previousPoster) &&
+            $previousPoster !== $newPoster &&
+            str_starts_with(ltrim($previousPoster, '/\\'), 'images/hero/') &&
+            \Illuminate\Support\Facades\Storage::disk('public')->exists($previousPoster)
+        ) {
+            $usedByOtherSlide = HeroSlide::where('video_poster', $previousPoster)
+                ->when($primaryHero, fn ($q) => $q->where('id', '!=', $primaryHero->id))
+                ->exists();
+            if (!$usedByOtherSlide) {
+                \Illuminate\Support\Facades\Storage::disk('public')->delete($previousPoster);
+            }
         }
 
         // 3. Stats Section
@@ -635,5 +672,37 @@ class HomePageCMS extends FilamentPage implements HasForms
                 ->icon('heroicon-o-check')
                 ->action('save'),
         ];
+    }
+
+    /**
+     * Return stored media path for Filament FileUpload preview only when present on the public disk.
+     */
+    protected static function resolveEditableDiskPath(?string $path): ?string
+    {
+        if (!filled($path)) {
+            return null;
+        }
+
+        $trimmed = ltrim($path, '/\\');
+
+        return \Illuminate\Support\Facades\Storage::disk('public')->exists($trimmed) ? $trimmed : null;
+    }
+
+    /**
+     * Identify seeded public/ or external media URLs that live outside the public storage disk.
+     */
+    protected static function isNonStorageMediaPath(?string $path): bool
+    {
+        if (!filled($path)) {
+            return false;
+        }
+
+        if (str_starts_with($path, 'http://') || str_starts_with($path, 'https://') || str_starts_with($path, '//')) {
+            return true;
+        }
+
+        $trimmed = ltrim($path, '/\\');
+
+        return !\Illuminate\Support\Facades\Storage::disk('public')->exists($trimmed) && file_exists(public_path($trimmed));
     }
 }

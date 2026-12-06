@@ -37,7 +37,23 @@
     @php
       $mediaType = $heroSec?->getSetting('media_type', $hero->media_type ?? 'video');
       $videoFile = $heroSec?->getSetting('video_file') ?: ($hero->video_file ?? 'video/RR-PLAST-FRONT-PAGE-SLIDE-DESKTOP.mp4');
-      $videoPoster = $heroSec?->getSetting('video_poster') ?: ($hero->video_poster ?? 'images/fire-hydrant.png');
+      $configuredPoster = $heroSec !== null
+        ? $heroSec->getSetting('video_poster')
+        : ($hero?->video_poster ?? null);
+      $videoPoster = filled($configuredPoster) ? $configuredPoster : 'images/fire-hydrant.png';
+      if (
+        $videoPoster !== 'images/fire-hydrant.png' &&
+        !str_starts_with($videoPoster, 'http://') &&
+        !str_starts_with($videoPoster, 'https://') &&
+        !str_starts_with($videoPoster, '//')
+      ) {
+        $trimmedPoster = ltrim($videoPoster, '/\\');
+        $existsInPublic = file_exists(public_path($trimmedPoster));
+        $existsInStorage = \Illuminate\Support\Facades\Storage::disk('public')->exists($trimmedPoster);
+        if (!$existsInPublic && !$existsInStorage) {
+          $videoPoster = 'images/fire-hydrant.png';
+        }
+      }
       $heroImage = $heroSec?->getSetting('image') ?: ($hero->image ?? 'images/fire-hydrant.png');
       $heroBadgeText = $heroSec ? $heroSec->getSetting('badge_text') : ($hero->badge_text ?? null);
       $heroBadgeIcon = $heroSec ? $heroSec->getSetting('badge_icon') : ($hero->badge_icon ?? 'fa-solid fa-circle-dot');
@@ -59,7 +75,7 @@
         <!-- Foreground Crisp Motion Video (Local / Uploaded MP4) -->
         <div class="hero-video-wrap">
           <video id="bgMotionVideo" autoplay loop playsinline preload="auto"
-                 poster="{{ media_url($videoPoster) }}">
+                 poster="{{ media_url($videoPoster, 'images/fire-hydrant.png') }}">
             <source src="{{ media_url($videoFile) }}" type="video/mp4">
             Your browser does not support the video tag.
           </video>

@@ -57,8 +57,9 @@ class HeroSlideResource extends Resource
                         ->visible(fn (Forms\Get $get) => $get('media_type') === 'video')
                         ->columnSpanFull(),
 
-                    MediaUpload::image('video_poster', 'images/hero')
-                        ->label('Video Poster Image (Fallback preview)')
+                    Forms\Components\Placeholder::make('hero_video_poster_notice')
+                        ->label('Hero Video Poster Image')
+                        ->content('Managed centrally in Home Page CMS -> Hero Banner -> Hero Video Poster Image so the homepage always uses a single source of truth.')
                         ->visible(fn (Forms\Get $get) => $get('media_type') === 'video'),
 
                     MediaUpload::image('image', 'images/hero')
