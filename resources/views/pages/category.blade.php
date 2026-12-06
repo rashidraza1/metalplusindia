@@ -90,16 +90,11 @@
                 </p>
               </div>
 
-              <div class="pt-4 border-t border-slate-800/80 flex items-center justify-between gap-2">
+              <div class="pt-4 border-t border-slate-800/80 flex items-center justify-end">
                 <a href="{{ $detailUrl }}" class="text-xs font-bold text-teal-400 hover:text-teal-300 flex items-center gap-1.5 group/link">
                   <span>{{ ui_trans('btn_read_more', 'Read Specs') }}</span>
                   <i class="fa-solid fa-arrow-right text-[10px] transform group-hover/link:translate-x-1 transition-transform"></i>
                 </a>
-
-                <button onclick="openRfqModal('{{ addslashes($svc->rfq_name ?? $svc->title) }}')" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-amber-500/15 text-amber-300 hover:bg-amber-500 hover:text-slate-950 border border-amber-500/30 transition-all flex items-center gap-1">
-                  <i class="fa-solid fa-file-invoice text-[10px]"></i>
-                  <span>{{ ui_trans('btn_quick_rfq', 'Quick RFQ') }}</span>
-                </button>
               </div>
             </div>
 

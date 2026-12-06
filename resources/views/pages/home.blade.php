@@ -604,17 +604,12 @@
                   </p>
                 </div>
 
-                <div class="mt-6 pt-5 border-t border-slate-100 flex items-center justify-between gap-2">
+                <div class="mt-6 pt-5 border-t border-slate-100 flex items-center justify-end">
                   <a href="{{ $detailUrl }}"
                     class="inline-flex items-center gap-1.5 text-xs font-extrabold text-teal-700 hover:text-amber-600 transition uppercase tracking-wider group-hover:translate-x-1 duration-200">
                     <span>{{ ui_trans('btn_read_more', 'Read More') }}</span> 
                     <i class="fa-solid fa-arrow-right text-[10px]"></i>
                   </a>
-                  <button onclick="openRfqModal('{{ addslashes($svc->rfq_name ?: $svc->title) }}')"
-                    class="bg-slate-950 hover:bg-teal-700 text-white font-bold text-xs px-4 py-2 rounded-xl transition duration-200 shadow-sm flex items-center gap-1.5">
-                    <span>{{ ui_trans('btn_quick_rfq', 'Quick RFQ') }}</span> 
-                    <i class="fa-solid fa-paper-plane text-[10px]"></i>
-                  </button>
                 </div>
               </div>
 
