@@ -137,4 +137,48 @@ class HeaderAndBenchmarksLayoutTest extends TestCase
         // Other sections keep py-16 untouched (not overridden globally)
         $this->assertMatchesRegularExpression('/\bpy-16\b/', $html);
     }
+
+    /** @test */
+    public function navigation_active_and_hover_states_work_across_all_routes_and_dropdown()
+    {
+        $routes = [
+            '/en' => 'nav-home',
+            '/en/about-us' => 'nav-about',
+            '/en/services' => 'nav-products',
+            '/en/gallery' => 'nav-gallery',
+            '/en/clients' => 'nav-clients',
+            '/en/contact-us' => 'nav-contact',
+        ];
+
+        $allNavIds = array_values($routes);
+
+        foreach ($routes as $uri => $expectedActiveId) {
+            $resp = $this->get($uri);
+            $resp->assertStatus(200);
+            $html = $resp->getContent();
+
+            preg_match('/<header\b[^>]*id="site-header".*?<\/header>/s', $html, $matches);
+            $this->assertNotEmpty($matches);
+            $headerHtml = $matches[0];
+
+            foreach ($allNavIds as $navId) {
+                $matched = preg_match(
+                    '/<a[^>]*id="' . preg_quote($navId, '/') . '"[^>]*class="([^"]+)"/s',
+                    $headerHtml,
+                    $attrMatch
+                );
+                $this->assertSame(1, $matched, "Missing nav link #{$navId} on {$uri}");
+                $classes = $attrMatch[1];
+
+                if ($navId === $expectedActiveId) {
+                    $this->assertStringContainsString('bg-teal-600', $classes, "#{$navId} should have teal active background on {$uri}");
+                    $this->assertStringContainsString('text-white', $classes, "#{$navId} should have crisp white active text on {$uri}");
+                } else {
+                    $this->assertStringNotContainsString('bg-teal-600', $classes, "Inactive #{$navId} should not keep active bg on {$uri}");
+                    $this->assertStringContainsString('hover:bg-teal-50', $classes, "Inactive #{$navId} missing hover background on {$uri}");
+                    $this->assertStringContainsString('hover:text-teal-700', $classes, "Inactive #{$navId} missing hover text on {$uri}");
+                }
+            }
+        }
+    }
 }

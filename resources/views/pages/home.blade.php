@@ -58,7 +58,7 @@
       @else
         <!-- Foreground Crisp Motion Video (Local / Uploaded MP4) -->
         <div class="hero-video-wrap">
-          <video id="bgMotionVideo" autoplay muted loop playsinline preload="auto"
+          <video id="bgMotionVideo" autoplay loop playsinline preload="auto"
                  poster="{{ media_url($videoPoster) }}">
             <source src="{{ media_url($videoFile) }}" type="video/mp4">
             Your browser does not support the video tag.
@@ -69,13 +69,13 @@
         <button
           type="button"
           id="heroVideoSoundToggle"
-          data-sound-state="muted"
-          aria-label="Turn sound on for homepage video"
-          aria-pressed="false"
+          data-sound-state="unmuted"
+          aria-label="Mute homepage video"
+          aria-pressed="true"
           class="absolute bottom-3 right-3 sm:bottom-6 sm:right-6 z-30 inline-flex items-center gap-2 rounded-full bg-slate-950/85 hover:bg-slate-900 text-white border border-white/25 px-3.5 py-2 sm:px-4 sm:py-2.5 text-xs font-bold tracking-wide shadow-xl transition focus:outline-none focus:ring-2 focus:ring-teal-400 cursor-pointer"
         >
-          <i id="heroVideoSoundIcon" class="fa-solid fa-volume-xmark text-teal-400 text-sm" aria-hidden="true"></i>
-          <span id="heroVideoSoundLabel">Sound Off</span>
+          <i id="heroVideoSoundIcon" class="fa-solid fa-volume-high text-teal-400 text-sm" aria-hidden="true"></i>
+          <span id="heroVideoSoundLabel">Sound On</span>
         </button>
       @endif
 
@@ -874,7 +874,7 @@
 
 @push('scripts')
   <script>
-    // HERO VIDEO AUTOPLAY (INITIAL MUTED) & USER SOUND TOGGLE
+    // HERO VIDEO AUTOPLAY (SOUND ON WHEN PERMITTED, COMPLIANT MUTED FALLBACK) & USER SOUND TOGGLE
     document.addEventListener('DOMContentLoaded', () => {
       const vid = document.getElementById('bgMotionVideo');
       const soundBtn = document.getElementById('heroVideoSoundToggle');
@@ -896,24 +896,39 @@
         }
       }
 
-      if (vid) {
-        vid.muted = true;
-        vid.defaultMuted = true;
-        syncSoundButtonUi(true);
+      if (vid && !vid.dataset.heroAudioInitialized) {
+        vid.dataset.heroAudioInitialized = 'true';
+
+        // Try audible autoplay first where browser policies permit
+        vid.defaultMuted = false;
+        vid.muted = false;
+        vid.volume = 1.0;
 
         const playPromise = vid.play();
         if (playPromise !== undefined) {
-          playPromise.catch(() => {
-            document.body.addEventListener('click', () => {
-              vid.play().catch(() => {});
-            }, { once: true });
-          });
+          playPromise
+            .then(() => {
+              syncSoundButtonUi(vid.muted);
+            })
+            .catch(() => {
+              // Browser blocked unmuted autoplay: fall back cleanly to muted autoplay
+              vid.defaultMuted = true;
+              vid.muted = true;
+              syncSoundButtonUi(true);
+              const fallbackPlay = vid.play();
+              if (fallbackPlay !== undefined) {
+                fallbackPlay.catch(() => {});
+              }
+            });
+        } else {
+          syncSoundButtonUi(vid.muted);
         }
 
         if (soundBtn) {
           soundBtn.addEventListener('click', (e) => {
             e.stopPropagation();
             if (vid.muted) {
+              vid.defaultMuted = false;
               vid.muted = false;
               vid.volume = 1.0;
               const unmutePlay = vid.play();
@@ -921,6 +936,7 @@
                 unmutePlay.catch(() => {});
               }
             } else {
+              vid.defaultMuted = true;
               vid.muted = true;
             }
             syncSoundButtonUi(vid.muted);

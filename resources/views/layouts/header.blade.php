@@ -50,21 +50,30 @@
       @endif
     </a>
 
+    @php
+      $navBaseClass = 'px-2.5 xl:px-3 py-1.5 rounded-lg transition-all duration-200 whitespace-nowrap';
+      $navActiveClass = 'bg-teal-600 text-white shadow-sm hover:bg-teal-700 hover:text-white';
+      $navInactiveClass = 'text-slate-700 hover:bg-teal-50 hover:text-teal-700';
+      $servicesActive = request()->routeIs('services.*');
+    @endphp
+
     <!-- 2. Main Navigation -->
-    <nav class="hidden lg:flex items-center gap-4 xl:gap-7 font-semibold text-sm xl:text-[15px] text-slate-700 whitespace-nowrap">
-      <a href="{{ $homeUrl }}#home" id="nav-home" class="hover:text-teal-700 transition {{ request()->routeIs('home') ? 'text-teal-700' : '' }}">
+    <nav class="hidden lg:flex items-center gap-1 xl:gap-2 font-semibold text-sm xl:text-[15px] text-slate-700 whitespace-nowrap">
+      <a href="{{ $homeUrl }}#home" id="nav-home"
+         class="{{ $navBaseClass }} {{ request()->routeIs('home') ? $navActiveClass : $navInactiveClass }}">
         {{ ui_trans('nav_home', 'Home') }}
       </a>
-      <a href="{{ route('about', ['locale' => $currentLocale]) }}" id="nav-about" class="hover:text-teal-700 transition {{ request()->routeIs('about') ? 'text-teal-700' : '' }}">
+      <a href="{{ route('about', ['locale' => $currentLocale]) }}" id="nav-about"
+         class="{{ $navBaseClass }} {{ request()->routeIs('about') ? $navActiveClass : $navInactiveClass }}">
         {{ ui_trans('nav_about', 'About Us') }}
       </a>
 
       <!-- OUR SERVICES MEGA DROPDOWN (Reference metalplusindia.com) -->
-      <div class="relative group py-2">
+      <div class="relative group py-1.5">
         <a href="{{ route('services.index', ['locale' => $currentLocale]) }}" id="nav-products"
-          class="hover:text-teal-700 transition flex items-center gap-1.5 cursor-pointer {{ request()->routeIs('services.*') ? 'text-teal-700 font-bold' : '' }}">
+          class="{{ $navBaseClass }} flex items-center gap-1.5 cursor-pointer {{ $servicesActive ? $navActiveClass . ' font-bold' : $navInactiveClass }}">
           <span>{{ ui_trans('nav_services', 'Our Services') }}</span> 
-          <i class="fa-solid fa-chevron-down text-[10px] text-slate-400 group-hover:text-teal-700 transition duration-200 group-hover:rotate-180"></i>
+          <i class="fa-solid fa-chevron-down text-[10px] transition duration-200 group-hover:rotate-180 {{ $servicesActive ? 'text-white/90' : 'text-slate-400 group-hover:text-teal-700' }}"></i>
         </a>
         <!-- Dropdown Menu -->
         <div
@@ -75,16 +84,19 @@
             </div>
             
             @foreach($categories as $cat)
+              @php
+                $isCatActive = request()->routeIs('services.category') && request()->route('category') === $cat->slug;
+              @endphp
               <a href="{{ route('services.category', ['locale' => $currentLocale, 'category' => $cat->slug]) }}"
-                class="flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-teal-50 transition text-slate-700 hover:text-teal-800 text-xs font-semibold">
-                <i class="{{ $cat->icon ?? 'fa-solid fa-cube' }} text-teal-600 w-4"></i>
+                class="flex items-center gap-3 px-3 py-2 rounded-lg transition-all duration-150 text-xs {{ $isCatActive ? 'bg-teal-600 text-white font-bold shadow-sm' : 'text-slate-700 hover:bg-teal-50 hover:text-teal-800 font-semibold' }}">
+                <i class="{{ $cat->icon ?? 'fa-solid fa-cube' }} w-4 {{ $isCatActive ? 'text-white' : 'text-teal-600' }}"></i>
                 <span>{{ $cat->name }}</span>
               </a>
             @endforeach
 
-            <div class="border-t border-slate-100 my-1 pt-1.5 px-3">
+            <div class="border-t border-slate-100 my-1 pt-1.5 px-1">
               <a href="{{ route('services.index', ['locale' => $currentLocale]) }}"
-                class="flex items-center justify-between text-[11px] font-bold text-teal-700 hover:text-teal-900 transition">
+                class="flex items-center justify-between px-2 py-1.5 rounded-lg text-[11px] font-bold transition-all duration-150 {{ request()->routeIs('services.index') ? 'bg-teal-600 text-white' : 'text-teal-700 hover:bg-teal-50 hover:text-teal-900' }}">
                 <span>{{ ui_trans('explore_all_services', 'Explore All Divisions & Specs') }}</span> 
                 <i class="fa-solid fa-arrow-right text-[10px]"></i>
               </a>
@@ -93,13 +105,16 @@
         </div>
       </div>
 
-      <a href="{{ route('gallery', ['locale' => $currentLocale]) }}" id="nav-gallery" class="hover:text-teal-700 transition {{ request()->routeIs('gallery') ? 'text-teal-700' : '' }}">
+      <a href="{{ route('gallery', ['locale' => $currentLocale]) }}" id="nav-gallery"
+         class="{{ $navBaseClass }} {{ request()->routeIs('gallery') ? $navActiveClass : $navInactiveClass }}">
         {{ ui_trans('nav_gallery', 'Gallery') }}
       </a>
-      <a href="{{ route('clients', ['locale' => $currentLocale]) }}" id="nav-clients" class="hover:text-teal-700 transition {{ request()->routeIs('clients') ? 'text-teal-700' : '' }}">
+      <a href="{{ route('clients', ['locale' => $currentLocale]) }}" id="nav-clients"
+         class="{{ $navBaseClass }} {{ request()->routeIs('clients') ? $navActiveClass : $navInactiveClass }}">
         {{ ui_trans('nav_clients', 'Clients') }}
       </a>
-      <a href="{{ route('contact', ['locale' => $currentLocale]) }}" id="nav-contact" class="hover:text-teal-700 transition {{ request()->routeIs('contact') ? 'text-teal-700' : '' }}">
+      <a href="{{ route('contact', ['locale' => $currentLocale]) }}" id="nav-contact"
+         class="{{ $navBaseClass }} {{ request()->routeIs('contact') ? $navActiveClass : $navInactiveClass }}">
         {{ ui_trans('nav_contact', 'Contact Us') }}
       </a>
     </nav>
@@ -203,29 +218,46 @@
        x-transition:leave-end="opacity-0 -translate-y-4"
        class="lg:hidden bg-white border-b border-slate-200 px-4 py-4 space-y-3 shadow-xl"
        style="display: none;">
-    <a href="{{ $homeUrl }}#home" @click="mobileOpen = false" class="block py-2 text-sm font-semibold text-slate-800 hover:text-teal-700 border-b border-slate-100">
+    @php
+      $mobileBaseClass = 'block px-3 py-2 rounded-lg text-sm font-semibold transition-all duration-150';
+      $mobileActiveClass = 'bg-teal-600 text-white font-bold shadow-sm';
+      $mobileInactiveClass = 'text-slate-800 hover:bg-teal-50 hover:text-teal-700';
+    @endphp
+    <a href="{{ $homeUrl }}#home" @click="mobileOpen = false"
+       class="{{ $mobileBaseClass }} {{ request()->routeIs('home') ? $mobileActiveClass : $mobileInactiveClass }}">
       {{ ui_trans('nav_home', 'Home') }}
     </a>
-    <a href="{{ route('about', ['locale' => $currentLocale]) }}" @click="mobileOpen = false" class="block py-2 text-sm font-semibold text-slate-800 hover:text-teal-700 border-b border-slate-100">
+    <a href="{{ route('about', ['locale' => $currentLocale]) }}" @click="mobileOpen = false"
+       class="{{ $mobileBaseClass }} {{ request()->routeIs('about') ? $mobileActiveClass : $mobileInactiveClass }}">
       {{ ui_trans('nav_about', 'About Us') }}
     </a>
-    <div class="py-2 border-b border-slate-100">
-      <span class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">{{ ui_trans('nav_services', 'Our Services') }}</span>
-      <div class="grid grid-cols-1 gap-2 pl-2">
+    <div class="py-2 border-y border-slate-100">
+      <a href="{{ route('services.index', ['locale' => $currentLocale]) }}" @click="mobileOpen = false"
+         class="{{ $mobileBaseClass }} mb-2 {{ $servicesActive ? $mobileActiveClass : 'text-slate-800 hover:bg-teal-50 hover:text-teal-700' }}">
+        {{ ui_trans('nav_services', 'Our Services') }}
+      </a>
+      <div class="grid grid-cols-1 gap-1 pl-2">
         @foreach($categories as $cat)
-          <a href="{{ route('services.category', ['locale' => $currentLocale, 'category' => $cat->slug]) }}" @click="mobileOpen = false" class="text-xs text-slate-700 hover:text-teal-700 py-1 flex items-center gap-2">
-            <i class="{{ $cat->icon ?? 'fa-solid fa-cube' }} text-teal-600 text-[10px]"></i> {{ $cat->name }}
+          @php
+            $isCatActive = request()->routeIs('services.category') && request()->route('category') === $cat->slug;
+          @endphp
+          <a href="{{ route('services.category', ['locale' => $currentLocale, 'category' => $cat->slug]) }}" @click="mobileOpen = false"
+             class="px-3 py-1.5 rounded-lg text-xs flex items-center gap-2 transition-all duration-150 {{ $isCatActive ? 'bg-teal-600 text-white font-bold' : 'text-slate-700 hover:bg-teal-50 hover:text-teal-700' }}">
+            <i class="{{ $cat->icon ?? 'fa-solid fa-cube' }} text-[10px] {{ $isCatActive ? 'text-white' : 'text-teal-600' }}"></i> {{ $cat->name }}
           </a>
         @endforeach
       </div>
     </div>
-    <a href="{{ route('gallery', ['locale' => $currentLocale]) }}" @click="mobileOpen = false" class="block py-2 text-sm font-semibold text-slate-800 hover:text-teal-700 border-b border-slate-100">
+    <a href="{{ route('gallery', ['locale' => $currentLocale]) }}" @click="mobileOpen = false"
+       class="{{ $mobileBaseClass }} {{ request()->routeIs('gallery') ? $mobileActiveClass : $mobileInactiveClass }}">
       {{ ui_trans('nav_gallery', 'Gallery') }}
     </a>
-    <a href="{{ route('clients', ['locale' => $currentLocale]) }}" @click="mobileOpen = false" class="block py-2 text-sm font-semibold text-slate-800 hover:text-teal-700 border-b border-slate-100">
+    <a href="{{ route('clients', ['locale' => $currentLocale]) }}" @click="mobileOpen = false"
+       class="{{ $mobileBaseClass }} {{ request()->routeIs('clients') ? $mobileActiveClass : $mobileInactiveClass }}">
       {{ ui_trans('nav_clients', 'Clients') }}
     </a>
-    <a href="{{ route('contact', ['locale' => $currentLocale]) }}" @click="mobileOpen = false" class="block py-2 text-sm font-semibold text-slate-800 hover:text-teal-700">
+    <a href="{{ route('contact', ['locale' => $currentLocale]) }}" @click="mobileOpen = false"
+       class="{{ $mobileBaseClass }} {{ request()->routeIs('contact') ? $mobileActiveClass : $mobileInactiveClass }}">
       {{ ui_trans('nav_contact', 'Contact Us') }}
     </a>
   </div>
