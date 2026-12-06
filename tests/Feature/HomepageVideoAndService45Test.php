@@ -45,16 +45,20 @@ class HomepageVideoAndService45Test extends TestCase
         $response->assertStatus(200);
         $html = $response->getContent();
 
-        // Foreground video defaults to unmuted autoplay where permitted, with compliant muted fallback & bottom-left Sound On/Off button
+        // Foreground video defaults to unmuted autoplay where permitted, never falsely indicates Sound On pre-playback,
+        // displays Volume 2 / Volume X icons, keeps bottom-left positioning, and enables sound cleanly after interaction if blocked
         $this->assertStringContainsString('<video id="bgMotionVideo" autoplay loop playsinline', $html);
         $this->assertSame(1, substr_count($html, 'id="heroVideoSoundToggle"'));
         $this->assertStringContainsString('bottom-3 left-3 sm:bottom-6 sm:left-6 z-30', $html);
         $this->assertStringNotContainsString('bottom-3 right-3 sm:bottom-6 sm:right-6', $html);
-        $this->assertStringContainsString('Sound On', $html);
+        $this->assertStringContainsString('id="heroVideoSoundIconOn" data-icon="volume-2"', $html);
+        $this->assertStringContainsString('id="heroVideoSoundIconOff" data-icon="volume-x"', $html);
+        $this->assertStringContainsString('id="heroVideoSoundPrompt"', $html);
+        $this->assertStringContainsString('aria-pressed="false"', $html);
         $this->assertStringContainsString('vid.defaultMuted = false;', $html);
         $this->assertStringContainsString('vid.muted = false;', $html);
-        $this->assertStringContainsString('Sound Off', $html);
-        $this->assertStringNotContainsString('document.body.addEventListener', $html);
+        $this->assertStringContainsString('showSoundPrompt();', $html);
+        $this->assertStringContainsString('handleFirstInteraction', $html);
         $this->assertStringContainsString('hero-video-showcase', $html);
         $this->assertStringContainsString('filter: none !important;', $html);
 

@@ -65,18 +65,41 @@
           </video>
         </div>
 
-        <!-- Visible Sound On / Sound Off Toggle Control (Bottom-Left) -->
-        <button
-          type="button"
-          id="heroVideoSoundToggle"
-          data-sound-state="unmuted"
-          aria-label="Mute homepage video"
-          aria-pressed="true"
-          class="absolute bottom-3 left-3 sm:bottom-6 sm:left-6 z-30 inline-flex items-center gap-2 rounded-full bg-slate-950/85 hover:bg-slate-900 text-white border border-white/25 px-3.5 py-2 sm:px-4 sm:py-2.5 text-xs font-bold tracking-wide shadow-xl transition focus:outline-none focus:ring-2 focus:ring-teal-400 cursor-pointer"
-        >
-          <i id="heroVideoSoundIcon" class="fa-solid fa-volume-high text-teal-400 text-sm" aria-hidden="true"></i>
-          <span id="heroVideoSoundLabel">Sound On</span>
-        </button>
+        <!-- Visible Sound On / Sound Off Toggle & Policy Fallback Prompt (Bottom-Left) -->
+        <div class="absolute bottom-3 left-3 sm:bottom-6 sm:left-6 z-30 flex flex-wrap items-center gap-2 max-w-[calc(100%-1.5rem)]">
+          <button
+            type="button"
+            id="heroVideoSoundToggle"
+            data-sound-state="muted"
+            aria-label="Turn sound on for homepage video"
+            aria-pressed="false"
+            class="inline-flex items-center gap-2 rounded-full bg-slate-950/85 hover:bg-slate-900 text-white border border-white/25 px-3.5 py-2 sm:px-4 sm:py-2.5 text-xs font-bold tracking-wide shadow-xl transition focus:outline-none focus:ring-2 focus:ring-teal-400 cursor-pointer"
+          >
+            <!-- Volume 2 SVG (Shown only when audio is actually active) -->
+            <svg id="heroVideoSoundIconOn" data-icon="volume-2" class="hidden w-4 h-4 text-teal-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z"/>
+              <path d="M16 9a5 5 0 0 1 0 6"/>
+              <path d="M19.364 18.364a9 9 0 0 0 0-12.728"/>
+            </svg>
+            <!-- Volume X SVG (Shown when muted or awaiting activation) -->
+            <svg id="heroVideoSoundIconOff" data-icon="volume-x" class="w-4 h-4 text-teal-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z"/>
+              <line x1="22" x2="16" y1="9" y2="15"/>
+              <line x1="16" x2="22" y1="9" y2="15"/>
+            </svg>
+            <span id="heroVideoSoundLabel">Sound Off</span>
+          </button>
+
+          <!-- Clear activation prompt shown only if browser blocks initial audible autoplay -->
+          <span
+            id="heroVideoSoundPrompt"
+            role="status"
+            aria-live="polite"
+            class="hidden rounded-full bg-teal-600/95 text-white border border-teal-400/50 px-3 py-1.5 text-[11px] sm:text-xs font-semibold shadow-lg pointer-events-none"
+          >
+            Tap or click anywhere to enable sound
+          </span>
+        </div>
       @endif
 
       @if($mediaType === 'image' || $hasHeroContent)
@@ -874,32 +897,90 @@
 
 @push('scripts')
   <script>
-    // HERO VIDEO AUTOPLAY (SOUND ON WHEN PERMITTED, COMPLIANT MUTED FALLBACK) & USER SOUND TOGGLE
+    // HERO VIDEO AUTOPLAY (DEFAULT SOUND ON WHEN PERMITTED, COMPLIANT POLICY FALLBACK + FIRST-INTERACTION UNLOCK)
     document.addEventListener('DOMContentLoaded', () => {
       const vid = document.getElementById('bgMotionVideo');
       const soundBtn = document.getElementById('heroVideoSoundToggle');
-      const soundIcon = document.getElementById('heroVideoSoundIcon');
+      const soundIconOn = document.getElementById('heroVideoSoundIconOn');
+      const soundIconOff = document.getElementById('heroVideoSoundIconOff');
       const soundLabel = document.getElementById('heroVideoSoundLabel');
+      const soundPrompt = document.getElementById('heroVideoSoundPrompt');
 
-      function syncSoundButtonUi(isMuted) {
+      function isAudioActive() {
+        return Boolean(vid && !vid.muted && !vid.paused && vid.volume > 0);
+      }
+
+      function syncSoundButtonUi() {
         if (!soundBtn) return;
-        soundBtn.setAttribute('aria-pressed', isMuted ? 'false' : 'true');
-        soundBtn.setAttribute('data-sound-state', isMuted ? 'muted' : 'unmuted');
-        soundBtn.setAttribute('aria-label', isMuted ? 'Turn sound on for homepage video' : 'Mute homepage video');
-        if (soundIcon) {
-          soundIcon.className = isMuted
-            ? 'fa-solid fa-volume-xmark text-teal-400 text-sm'
-            : 'fa-solid fa-volume-high text-teal-400 text-sm';
+        const audioActive = isAudioActive();
+        soundBtn.setAttribute('aria-pressed', audioActive ? 'true' : 'false');
+        soundBtn.setAttribute('data-sound-state', audioActive ? 'unmuted' : 'muted');
+        soundBtn.setAttribute('aria-label', audioActive ? 'Mute homepage video' : 'Turn sound on for homepage video');
+        if (soundIconOn) {
+          soundIconOn.classList.toggle('hidden', !audioActive);
+        }
+        if (soundIconOff) {
+          soundIconOff.classList.toggle('hidden', audioActive);
         }
         if (soundLabel) {
-          soundLabel.textContent = isMuted ? 'Sound Off' : 'Sound On';
+          soundLabel.textContent = audioActive ? 'Sound On' : 'Sound Off';
+        }
+      }
+
+      function hideSoundPrompt() {
+        if (soundPrompt) {
+          soundPrompt.classList.add('hidden');
+        }
+      }
+
+      function showSoundPrompt() {
+        if (soundPrompt) {
+          soundPrompt.classList.remove('hidden');
         }
       }
 
       if (vid && !vid.dataset.heroAudioInitialized) {
         vid.dataset.heroAudioInitialized = 'true';
 
-        // Try audible autoplay first where browser policies permit
+        let awaitingFirstInteraction = false;
+
+        function detachFirstInteractionListeners() {
+          awaitingFirstInteraction = false;
+          document.removeEventListener('click', handleFirstInteraction, true);
+          document.removeEventListener('keydown', handleFirstInteraction, true);
+        }
+
+        function enableAudiblePlayback() {
+          vid.defaultMuted = false;
+          vid.muted = false;
+          vid.volume = 1.0;
+          const p = vid.play();
+          if (p !== undefined) {
+            return p.then(() => {
+              hideSoundPrompt();
+              syncSoundButtonUi();
+            }).catch(() => {
+              vid.defaultMuted = true;
+              vid.muted = true;
+              syncSoundButtonUi();
+            });
+          }
+          hideSoundPrompt();
+          syncSoundButtonUi();
+          return Promise.resolve();
+        }
+
+        function handleFirstInteraction(e) {
+          if (!awaitingFirstInteraction) return;
+          detachFirstInteractionListeners();
+          // Let the toggle button click handler perform the unmute cleanly when clicked directly
+          if (soundBtn && soundBtn.contains(e.target)) {
+            return;
+          }
+          enableAudiblePlayback();
+        }
+
+        // Intended initial state: unmuted playback attempt on page load
         vid.defaultMuted = false;
         vid.muted = false;
         vid.volume = 1.0;
@@ -908,44 +989,45 @@
         if (playPromise !== undefined) {
           playPromise
             .then(() => {
-              syncSoundButtonUi(vid.muted);
+              hideSoundPrompt();
+              syncSoundButtonUi();
             })
             .catch(() => {
-              // Browser blocked unmuted autoplay: fall back cleanly to muted autoplay
+              // Browser autoplay policy blocked audio: start muted cleanly and prompt visitor
               vid.defaultMuted = true;
               vid.muted = true;
-              syncSoundButtonUi(true);
+              syncSoundButtonUi();
+              showSoundPrompt();
+              awaitingFirstInteraction = true;
+              document.addEventListener('click', handleFirstInteraction, { capture: true, once: true });
+              document.addEventListener('keydown', handleFirstInteraction, { capture: true, once: true });
               const fallbackPlay = vid.play();
               if (fallbackPlay !== undefined) {
                 fallbackPlay.catch(() => {});
               }
             });
         } else {
-          syncSoundButtonUi(vid.muted);
+          syncSoundButtonUi();
         }
 
         if (soundBtn) {
           soundBtn.addEventListener('click', (e) => {
             e.stopPropagation();
-            if (vid.muted) {
-              vid.defaultMuted = false;
-              vid.muted = false;
-              vid.volume = 1.0;
-              const unmutePlay = vid.play();
-              if (unmutePlay !== undefined) {
-                unmutePlay.catch(() => {});
-              }
+            detachFirstInteractionListeners();
+            hideSoundPrompt();
+            if (vid.muted || vid.paused) {
+              enableAudiblePlayback();
             } else {
               vid.defaultMuted = true;
               vid.muted = true;
+              syncSoundButtonUi();
             }
-            syncSoundButtonUi(vid.muted);
           });
         }
 
-        vid.addEventListener('volumechange', () => {
-          syncSoundButtonUi(vid.muted);
-        });
+        vid.addEventListener('volumechange', syncSoundButtonUi);
+        vid.addEventListener('play', syncSoundButtonUi);
+        vid.addEventListener('pause', syncSoundButtonUi);
       }
 
       // Initial filter apply: default to first category (or 'all' if none)
