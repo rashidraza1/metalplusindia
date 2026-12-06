@@ -139,7 +139,8 @@
        =================================================================== -->
   @if($statsEnabled)
     <section
-      class="py-16 bg-gradient-to-b from-slate-900 via-slate-950 to-slate-900 text-white relative z-20 overflow-hidden border-y border-slate-800 shadow-2xl">
+      id="proven-benchmarks-section"
+      class="py-8 bg-gradient-to-b from-slate-900 via-slate-950 to-slate-900 text-white relative z-20 overflow-hidden border-y border-slate-800 shadow-2xl">
       <!-- Ambient Glow Orbs -->
       <div class="absolute -top-24 left-1/4 w-96 h-96 bg-teal-500/10 rounded-full blur-3xl pointer-events-none"></div>
       <div class="absolute -bottom-24 right-1/4 w-96 h-96 bg-amber-500/10 rounded-full blur-3xl pointer-events-none"></div>

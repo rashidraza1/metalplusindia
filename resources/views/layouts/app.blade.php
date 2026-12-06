@@ -22,8 +22,8 @@
 
   <style>
     :root {
-      /* Dynamic calculated baseline: Top Bar (~38px) + Navbar (~73px) = ~111px */
-      --header-height: 111px;
+      /* Dynamic calculated baseline matching single-row compact header */
+      --header-height: 52px;
     }
 
     body {
@@ -76,9 +76,6 @@
 
 <body class="bg-slate-50 text-slate-800 antialiased selection:bg-teal-600 selection:text-white">
 
-  <!-- TOP BAR -->
-  @include('layouts.topbar')
-
   <!-- STICKY NAVBAR -->
   @include('layouts.header')
 
@@ -102,9 +99,8 @@
       function syncHeaderHeight() {
         try {
           var h = document.querySelector('header');
-          var t = h ? h.previousElementSibling : null;
-          if (h && t) {
-            var total = Math.round(t.getBoundingClientRect().height + h.getBoundingClientRect().height);
+          if (h) {
+            var total = Math.round(h.getBoundingClientRect().height);
             if (total > 0) document.documentElement.style.setProperty('--header-height', total + 'px');
           }
         } catch (e) { }

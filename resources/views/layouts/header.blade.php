@@ -2,23 +2,29 @@
     $categories = \App\Models\ServiceCategory::active()->with('activeServices')->get();
     $currentLocale = current_locale();
     $homeUrl = route('home', ['locale' => $currentLocale]);
+    $activeLangs = active_languages();
+    $visibleLangs = $activeLangs->take(4);
+    $dropdownLangs = $activeLangs->slice(4);
+    $isDropdownLangActive = $dropdownLangs->contains(fn ($l) => $l->code === $currentLocale);
+    $whatsapp = setting('whatsapp', '+919302455550');
+    $cleanWhatsApp = preg_replace('/[^0-9]/', '', $whatsapp);
 @endphp
 
 <!-- ================= NAVBAR ================= -->
-<header class="bg-white/95 backdrop-blur-md sticky top-[37px] z-40 border-b border-slate-200 shadow-md" x-data="{ mobileOpen: false }">
-  <div class="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between">
+<header id="site-header" class="bg-white/95 backdrop-blur-md sticky top-0 z-40 border-b border-slate-200 shadow-md" x-data="{ mobileOpen: false, langDropdownOpen: false }">
+  <div class="max-w-7xl mx-auto px-2.5 sm:px-4 py-0 flex items-center justify-between gap-2 sm:gap-3 lg:gap-4">
 
     @php
       $customLogo = setting('site_logo');
       $customLogoUrl = !empty($customLogo) ? media_url($customLogo) : null;
       $headerTitle = setting('header_title');
     @endphp
-    <!-- Shield Logo & Brand -->
-    <a href="{{ $homeUrl }}" class="flex items-center gap-3 group">
+    <!-- 1. Logo & Branding -->
+    <a href="{{ $homeUrl }}" class="flex items-center gap-2 sm:gap-3 group shrink-0 min-w-0">
       @if(!empty($customLogoUrl))
-        <img src="{{ $customLogoUrl }}" alt="{{ !empty($headerTitle) ? $headerTitle : setting('site_name', 'Metal Plus India') }}" class="h-11 sm:h-12 w-auto object-contain">
+        <img src="{{ $customLogoUrl }}" alt="{{ !empty($headerTitle) ? $headerTitle : setting('site_name', 'Metal Plus India') }}" class="h-9 sm:h-11 lg:h-12 w-auto max-w-[96px] sm:max-w-[180px] object-contain">
       @else
-        <div class="h-11 w-11 sm:h-12 sm:w-12 flex items-center justify-center">
+        <div class="h-9 w-9 sm:h-11 sm:w-11 lg:h-12 lg:w-12 flex items-center justify-center shrink-0">
           <svg viewBox="0 0 100 100" class="w-full h-full drop-shadow">
             <defs>
               <linearGradient id="shieldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
@@ -36,16 +42,16 @@
       @endif
 
       @if(!empty(trim($headerTitle ?? '')))
-        <div>
-          <span class="block text-xl sm:text-2xl font-black tracking-tight text-slate-950 group-hover:text-teal-700 transition">
+        <div class="min-w-0">
+          <span class="block text-xl sm:text-2xl font-black tracking-tight text-slate-950 group-hover:text-teal-700 transition truncate max-w-[110px] sm:max-w-none">
             {{ $headerTitle }}
           </span>
         </div>
       @endif
     </a>
 
-    <!-- Menu Navigation matching metalplusindia.com -->
-    <nav class="hidden lg:flex items-center gap-8 font-semibold text-base text-slate-700">
+    <!-- 2. Main Navigation -->
+    <nav class="hidden lg:flex items-center gap-4 xl:gap-7 font-semibold text-sm xl:text-[15px] text-slate-700 whitespace-nowrap">
       <a href="{{ $homeUrl }}#home" id="nav-home" class="hover:text-teal-700 transition {{ request()->routeIs('home') ? 'text-teal-700' : '' }}">
         {{ ui_trans('nav_home', 'Home') }}
       </a>
@@ -98,16 +104,90 @@
       </a>
     </nav>
 
-    <!-- CTA & Mobile Toggle -->
-    <div class="flex items-center gap-3">
-      <button onclick="openRfqModal()" id="btn-quote"
-        class="bg-teal-700 hover:bg-teal-800 text-white px-4 sm:px-5 py-2.5 rounded font-bold text-xs uppercase tracking-wider transition shadow flex items-center gap-2">
-        <span>{{ ui_trans('btn_quote', 'REQUEST A QUOTE') }}</span> <i class="fa-solid fa-arrow-right"></i>
-      </button>
+    <!-- 3. Language Navigation -> 4. Social Media Icons -> Mobile Toggle -->
+    <div class="flex items-center gap-1.5 sm:gap-2.5 lg:gap-3 shrink-0">
+
+      <!-- Language Navigation (First 4 direct + remaining in dropdown) -->
+      @if($activeLangs->isNotEmpty())
+        <div id="header-lang-nav" class="relative flex items-center bg-slate-100 border border-slate-200 rounded-lg p-0.5" @click.outside="langDropdownOpen = false" @keydown.escape.window="langDropdownOpen = false">
+          <div class="flex items-center gap-0.5">
+            @foreach($visibleLangs as $lang)
+              @php
+                $isActive = ($currentLocale === $lang->code);
+              @endphp
+              <a href="{{ localized_url($lang->code) }}"
+                 id="lang-btn-{{ $lang->code }}"
+                 title="{{ $lang->name }}"
+                 class="lang-pill px-1.5 sm:px-2 py-1 text-[11px] sm:text-xs font-bold rounded-md transition whitespace-nowrap {{ $isActive ? 'bg-teal-600 text-white shadow-sm' : 'text-slate-700 hover:bg-white hover:text-teal-700' }}">
+                {{ strtoupper($lang->code) }}
+              </a>
+            @endforeach
+          </div>
+
+          @if($dropdownLangs->isNotEmpty())
+            <button
+              type="button"
+              id="lang-dropdown-toggle"
+              @click="langDropdownOpen = !langDropdownOpen"
+              :aria-expanded="langDropdownOpen.toString()"
+              aria-haspopup="true"
+              aria-label="More languages"
+              class="ml-0.5 px-1.5 py-1 rounded-md text-[11px] sm:text-xs font-bold transition flex items-center gap-1 {{ $isDropdownLangActive ? 'bg-teal-600 text-white shadow-sm' : 'text-slate-600 hover:bg-white hover:text-teal-700' }}">
+              @if($isDropdownLangActive)
+                <span>{{ strtoupper($currentLocale) }}</span>
+              @endif
+              <i class="fa-solid fa-chevron-down text-[9px] transition-transform duration-200" :class="langDropdownOpen ? 'rotate-180' : ''"></i>
+            </button>
+
+            <div
+              id="lang-dropdown-menu"
+              x-show="langDropdownOpen"
+              x-transition:enter="transition ease-out duration-150"
+              x-transition:enter-start="opacity-0 scale-95"
+              x-transition:enter-end="opacity-100 scale-100"
+              x-transition:leave="transition ease-in duration-100"
+              x-transition:leave-start="opacity-100 scale-100"
+              x-transition:leave-end="opacity-0 scale-95"
+              class="absolute ltr:right-0 rtl:left-0 top-full mt-2 w-44 bg-white rounded-xl shadow-xl border border-slate-200 py-1.5 z-50"
+              style="display: none;">
+              @foreach($dropdownLangs as $lang)
+                @php
+                  $isActive = ($currentLocale === $lang->code);
+                @endphp
+                <a href="{{ localized_url($lang->code) }}"
+                   id="lang-btn-{{ $lang->code }}"
+                   @click="langDropdownOpen = false"
+                   class="flex items-center justify-between px-3 py-2 text-xs transition {{ $isActive ? 'bg-teal-50 text-teal-700 font-bold' : 'text-slate-700 hover:bg-slate-50 hover:text-teal-700 font-medium' }}">
+                  <span>{{ $lang->native_name ?: $lang->name }}</span>
+                  <span class="px-1.5 py-0.5 rounded text-[10px] font-bold uppercase {{ $isActive ? 'bg-teal-600 text-white' : 'bg-slate-100 text-slate-600' }}">
+                    {{ strtoupper($lang->code) }}
+                  </span>
+                </a>
+              @endforeach
+            </div>
+          @endif
+        </div>
+      @endif
+
+      <!-- Social Media Icons (Positioned immediately AFTER Language Navigation) -->
+      <div id="header-social-links" class="flex items-center gap-0.5 sm:gap-1 pl-0.5 sm:pl-1 border-l border-slate-200 shrink-0">
+        <a href="https://www.linkedin.com/company/metalplusindia" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"
+           class="w-6 h-6 sm:w-8 sm:h-8 inline-flex items-center justify-center rounded-md text-slate-600 hover:text-teal-700 hover:bg-slate-100 transition text-xs sm:text-sm">
+          <i class="fa-brands fa-linkedin"></i>
+        </a>
+        <a href="https://www.facebook.com/metalplusindia" target="_blank" rel="noopener noreferrer" aria-label="Facebook"
+           class="w-6 h-6 sm:w-8 sm:h-8 inline-flex items-center justify-center rounded-md text-slate-600 hover:text-teal-700 hover:bg-slate-100 transition text-xs sm:text-sm">
+          <i class="fa-brands fa-facebook"></i>
+        </a>
+        <a href="https://wa.me/{{ $cleanWhatsApp }}?text=Hello%20Metal%20Plus%20India%2C%20I%20am%20interested%20in%20an%20engineering%20quotation." target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"
+           class="w-6 h-6 sm:w-8 sm:h-8 inline-flex items-center justify-center rounded-md text-emerald-600 hover:text-emerald-700 hover:bg-emerald-50 transition text-xs sm:text-sm">
+          <i class="fa-brands fa-whatsapp"></i>
+        </a>
+      </div>
 
       <!-- Mobile Hamburger Button -->
-      <button @click="mobileOpen = !mobileOpen" type="button" class="lg:hidden p-2 text-slate-700 hover:text-teal-700 focus:outline-none" aria-label="Toggle navigation">
-        <i class="fa-solid text-xl" :class="mobileOpen ? 'fa-xmark' : 'fa-bars'"></i>
+      <button @click="mobileOpen = !mobileOpen" type="button" class="lg:hidden p-1.5 sm:p-2 text-slate-700 hover:text-teal-700 focus:outline-none shrink-0" aria-label="Toggle navigation">
+        <i class="fa-solid text-lg sm:text-xl" :class="mobileOpen ? 'fa-xmark' : 'fa-bars'"></i>
       </button>
     </div>
 
