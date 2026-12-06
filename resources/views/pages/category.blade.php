@@ -73,12 +73,6 @@
                    class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500">
               <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/30 to-transparent"></div>
               
-              <div class="absolute top-3 left-3">
-                <span class="px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider text-white shadow-md flex items-center gap-1.5 {{ $svc->badge_color }}">
-                  <i class="{{ $svc->icon }}"></i> {{ $categoryModel->name }}
-                </span>
-              </div>
-
               <div class="absolute top-3 right-3">
                 <span class="px-2 py-0.5 rounded bg-slate-950/80 text-[10px] font-mono text-teal-300 border border-slate-700 backdrop-blur">
                   ISO Certified

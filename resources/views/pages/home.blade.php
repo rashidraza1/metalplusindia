@@ -543,10 +543,7 @@
             @php
               $cat = $svc->category;
               $catSlug = $cat ? $cat->slug : 'all';
-              $catName = $cat ? $cat->name : 'Fabrication';
               $isInitiallyVisible = ($defaultCategorySlug === 'all' || $catSlug === $defaultCategorySlug || (string)$svc->category_id === (string)($firstCategory?->id));
-
-              $badgeColor = $svc->badge_color ?: ($cat?->badge_color ?: null);
 
               $accentLine = match($catSlug) {
                 'fire', 'fire-protection' => 'from-red-600 via-amber-500 to-red-600',
@@ -564,15 +561,6 @@
                 'bolts', 'foundation-bolts' => 'hover:border-amber-500/60 hover:shadow-[0_25px_50px_rgba(245,158,11,0.12)]',
                 'tanks', 'industrial-tanks' => 'hover:border-cyan-500/60 hover:shadow-[0_25px_50px_rgba(6,182,212,0.12)]',
                 default => 'hover:border-teal-500/60 hover:shadow-[0_25px_50px_rgba(20,184,166,0.12)]',
-              };
-
-              $badgeBg = $badgeColor ?: match($catSlug) {
-                'fire', 'fire-protection' => 'bg-red-600 text-white',
-                'shutters', 'rolling-shutters' => 'bg-teal-700 text-white',
-                'doors', 'industrial-doors' => 'bg-teal-800 text-white',
-                'bolts', 'foundation-bolts' => 'bg-amber-600 text-white',
-                'tanks', 'industrial-tanks' => 'bg-cyan-700 text-white',
-                default => 'bg-teal-700 text-white',
               };
 
               $titleHover = match($catSlug) {
@@ -603,14 +591,6 @@
                   onerror="this.src='{{ asset('images/fire-hydrant.png') }}'"
                   alt="{{ $svc->title }}"
                   class="w-full h-full object-cover group-hover:scale-108 transition-transform duration-700 ease-out">
-
-                <div class="absolute top-4 left-4">
-                  <span
-                    class="{{ $badgeBg }} text-[11px] font-extrabold px-3 py-1 rounded-full shadow-lg uppercase tracking-wider flex items-center gap-1.5">
-                    <i class="{{ $svc->icon ?: ($cat?->icon ?: 'fa-solid fa-cube') }}"></i> 
-                    <span>{{ $catName }}</span>
-                  </span>
-                </div>
               </div>
 
               <div class="p-7 flex-1 flex flex-col justify-between">
