@@ -38,3 +38,10 @@
     display: flex;
     width: 200%;
 }
+
+@layer utilities {
+    .py-24 {
+        padding-top: 2rem;
+        padding-bottom: 2rem;
+    }
+}
