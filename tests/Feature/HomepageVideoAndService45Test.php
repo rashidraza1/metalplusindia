@@ -45,9 +45,11 @@ class HomepageVideoAndService45Test extends TestCase
         $response->assertStatus(200);
         $html = $response->getContent();
 
-        // Foreground video defaults to unmuted autoplay where permitted, with compliant muted fallback & Sound On/Off button
+        // Foreground video defaults to unmuted autoplay where permitted, with compliant muted fallback & bottom-left Sound On/Off button
         $this->assertStringContainsString('<video id="bgMotionVideo" autoplay loop playsinline', $html);
-        $this->assertStringContainsString('id="heroVideoSoundToggle"', $html);
+        $this->assertSame(1, substr_count($html, 'id="heroVideoSoundToggle"'));
+        $this->assertStringContainsString('bottom-3 left-3 sm:bottom-6 sm:left-6 z-30', $html);
+        $this->assertStringNotContainsString('bottom-3 right-3 sm:bottom-6 sm:right-6', $html);
         $this->assertStringContainsString('Sound On', $html);
         $this->assertStringContainsString('vid.defaultMuted = false;', $html);
         $this->assertStringContainsString('vid.muted = false;', $html);

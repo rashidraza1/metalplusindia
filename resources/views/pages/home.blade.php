@@ -65,14 +65,14 @@
           </video>
         </div>
 
-        <!-- Visible Sound On / Sound Off Toggle Control -->
+        <!-- Visible Sound On / Sound Off Toggle Control (Bottom-Left) -->
         <button
           type="button"
           id="heroVideoSoundToggle"
           data-sound-state="unmuted"
           aria-label="Mute homepage video"
           aria-pressed="true"
-          class="absolute bottom-3 right-3 sm:bottom-6 sm:right-6 z-30 inline-flex items-center gap-2 rounded-full bg-slate-950/85 hover:bg-slate-900 text-white border border-white/25 px-3.5 py-2 sm:px-4 sm:py-2.5 text-xs font-bold tracking-wide shadow-xl transition focus:outline-none focus:ring-2 focus:ring-teal-400 cursor-pointer"
+          class="absolute bottom-3 left-3 sm:bottom-6 sm:left-6 z-30 inline-flex items-center gap-2 rounded-full bg-slate-950/85 hover:bg-slate-900 text-white border border-white/25 px-3.5 py-2 sm:px-4 sm:py-2.5 text-xs font-bold tracking-wide shadow-xl transition focus:outline-none focus:ring-2 focus:ring-teal-400 cursor-pointer"
         >
           <i id="heroVideoSoundIcon" class="fa-solid fa-volume-high text-teal-400 text-sm" aria-hidden="true"></i>
           <span id="heroVideoSoundLabel">Sound On</span>
